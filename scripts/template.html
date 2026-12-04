@@ -39,7 +39,8 @@ button{font:inherit;color:inherit}
 .m{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
 .mh{display:block;width:100%;background:none;border:0;text-align:left;padding:14px 14px 10px;cursor:pointer}
 .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:10px;gap:8px}
-.meta .dz{color:#ffb547;font-weight:600}
+.meta .dz{color:#ffb547;font-weight:600}.meta .ia{color:var(--acc2);font-weight:600}
+.nota{font-size:13px;color:var(--mut);background:var(--card2);border-radius:10px;padding:10px 12px}
 .teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
 .tm{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;line-height:1.2}
 .tm.r{flex-direction:row-reverse;text-align:right}
@@ -106,6 +107,7 @@ details{margin-top:18px;color:var(--mut);font-size:13px}summary{cursor:pointer;f
  <p><b>Goles:</b> modelo Dixon-Coles entrenado con esta temporada y la anterior; los partidos recientes pesan más.</p>
  <p><b>Córners y tarjetas:</b> lo que genera y concede cada equipo, el historial del árbitro y si es un clásico.</p>
  <p><b>Destacado:</b> la opción más probable de cada partido; las muy fáciles (doble oportunidad, +1.5 goles) cuentan un poco menos.</p>
+ <p><b>Liga BetPlay (IA):</b> no hay una fuente gratis con estadísticas de la liga colombiana, así que esos partidos los analiza la IA con información pública (tabla, forma, contexto) y estima goles, córners y tarjetas.</p>
  <p>Son probabilidades, no certezas. Apuesta solo lo que estés dispuesto a perder.</p>
  <p id="info"></p>
 </details>
@@ -127,7 +129,7 @@ function seg(v,c){return v>0?`<div class="${c}" style="width:${+v}%">${v>=12?Mat
 function card(m,i){
   const s=m.src||{};const cm=(k,lb)=>s[k]?`<div class="lb">${lb}</div>${s[k].map(x=>`<div>${+x}%</div>`).join('')}`:'';
   return `<div class="m" id="m${i}"><button class="mh" aria-expanded="false">
-  <div class="meta"><span>${esc(m.liga)} · ${esc(m.hour)}</span>${m.derby?'<span class="dz">Clásico</span>':''}</div>
+  <div class="meta"><span>${esc(m.liga)} · ${esc(m.hour)}</span><span>${m.ia?'<span class="ia">Análisis IA</span> ':''}${m.derby?'<span class="dz">Clásico</span>':''}</span></div>
   <div class="teams"><div class="tm">${badge(m.home)}<div>${esc(m.home)}${frm(m.form&&m.form[0])}</div></div><span class="vs">vs</span>
   <div class="tm r">${badge(m.away)}<div>${esc(m.away)}${frm(m.form&&m.form[1])}</div></div></div>
   <div class="bar">${seg(m.p[0],'H')}${seg(m.p[1],'D')}${seg(m.p[2],'A')}</div>
@@ -136,7 +138,8 @@ function card(m,i){
   <div class="det">
    <div class="sec"><h4>Resultado <span>local · empate · visita</span></h4>
     <div class="cmp"><div class="hd"></div><div class="hd">Local</div><div class="hd">Empate</div><div class="hd">Visita</div>
-    ${cm('model','Modelo')}${cm('market','Casas')}${cm('elo','Elo')}<div class="lb"><b style="color:var(--tx)">Final</b></div>${m.p.map(x=>`<div><b>${Math.round(x)}%</b></div>`).join('')}</div></div>
+    ${cm('model','Modelo')}${cm('market','Casas')}${cm('elo','Elo')}${cm('ia','IA')}<div class="lb"><b style="color:var(--tx)">Final</b></div>${m.p.map(x=>`<div><b>${Math.round(x)}%</b></div>`).join('')}</div></div>
+   ${m.nota?`<div class="sec nota">${esc(m.nota)}</div>`:''}
    <div class="sec"><h4>Goles <span>esperados ${+m.xg[0]} – ${+m.xg[1]}</span></h4>
     ${row('Más de 1.5',m.over15)}${row('Más de 2.5',m.over25)}${row('Más de 3.5',m.over35)}${row('Ambos anotan',m.btts)}
     <div class="scores" style="margin-top:8px">${m.scores.map(x=>`<div><b>${esc(x.s)}</b>${+x.p}%</div>`).join('')}</div></div>

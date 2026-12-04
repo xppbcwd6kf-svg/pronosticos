@@ -1,0 +1,18 @@
+{
+  "nota": "Análisis hecho por IA con información pública (tabla, forma, contexto). No hay fuente gratuita con estadísticas de la liga colombiana.",
+  "actualizado": "2026-12-04",
+  "partidos": [
+    {"home": "Deportivo Cali", "away": "América de Cali", "fecha": "2026-12-05", "hora": "19:00",
+     "xg": [1.05, 1.25], "corners": [4.6, 4.8], "cards": [3.1, 2.9],
+     "nota": "Clásico vallecaucano, fecha 5 del grupo B. América está obligado a ganar para seguir con opción de final."},
+    {"home": "Atlético Bucaramanga", "away": "Millonarios", "fecha": "2026-12-05", "hora": "19:00",
+     "xg": [1.15, 1.05], "corners": [4.8, 4.2], "cards": [2.8, 2.7],
+     "nota": "Millonarios lidera el grupo B: si gana y América no le gana a Cali, clasifica a la final. Bucaramanga es fuerte de local."},
+    {"home": "Once Caldas", "away": "Independiente Santa Fe", "fecha": "2026-12-06", "hora": "18:30",
+     "xg": [1.25, 1.05], "corners": [5.0, 4.3], "cards": [2.6, 2.8],
+     "nota": "Grupo A muy apretado: Santa Fe llega con 5 puntos y necesita ganar para alcanzar a Nacional y Medellín."},
+    {"home": "Independiente Medellín", "away": "Atlético Nacional", "fecha": "2026-12-06", "hora": "18:30",
+     "xg": [1.2, 1.25], "corners": [4.9, 4.7], "cards": [3.3, 3.1],
+     "nota": "Clásico paisa entre los dos líderes del grupo A, ambos con 6 puntos. Partido de mucha fricción."}
+  ]
+}
