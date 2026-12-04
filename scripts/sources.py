@@ -143,7 +143,15 @@ def _gd(col):
 
 
 def clubelo_fixtures():
-    rows = _csv(_get("http://api.clubelo.com/Fixtures").text)
+    last = None
+    for url in ("http://api.clubelo.com/Fixtures", "https://api.clubelo.com/Fixtures") * 2:
+        try:
+            rows = _csv(_get(url).text)
+            break
+        except Exception as e:   # el servidor de ClubElo a veces tarda: se reintenta
+            last = e
+    else:
+        raise last
     out = []
     countries = {v[2]: k for k, v in LEAGUES.items()}
     for row in rows:
