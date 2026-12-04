@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pronósticos fútbol</title>
+<style>
+:root{--bg:#0f1115;--card:#171a20;--line:#252932;--tx:#e9ecf1;--mut:#8b93a3;--acc:#3ddc84;--soft:#1f232b}
+@media (prefers-color-scheme:light){:root{--bg:#f4f5f7;--card:#fff;--line:#e5e7eb;--tx:#14171c;--mut:#6b7280;--acc:#0f9d58;--soft:#f1f3f5}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:21px;margin:0}.sub{color:var(--mut);font-size:13px;margin:2px 0 14px}
+.bar{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips+.chips{margin-top:6px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--tx);padding:8px 13px;border-radius:999px;font-size:13px;cursor:pointer;min-height:36px}
+.chip.on{background:var(--tx);color:var(--bg);border-color:var(--tx);font-weight:600}
+.day{font-size:13px;color:var(--mut);margin:18px 2px 8px;font-weight:600}
+.m{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.hd{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:12px;cursor:pointer;width:100%;background:none;border:0;color:inherit;text-align:left;font:inherit}
+.tm{font-size:12px;color:var(--mut);line-height:1.2}
+.tt{font-weight:600;font-size:15px}.tt small{display:block;font-weight:400;color:var(--mut);font-size:12px;margin-top:2px}
+.fav{text-align:right;font-size:12px;color:var(--mut)}.fav b{display:block;font-size:17px;color:var(--acc)}
+.sum{display:flex;gap:6px;padding:0 12px 12px;flex-wrap:wrap}
+.tag{background:var(--soft);border-radius:6px;padding:4px 8px;font-size:12px;color:var(--mut)}.tag b{color:var(--tx);font-weight:600}
+.det{display:none;border-top:1px solid var(--line);padding:12px}.m.open .det{display:block}
+.prob{display:flex;height:6px;border-radius:4px;overflow:hidden;margin-bottom:4px}
+.lab{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:7px 0;border-top:1px solid var(--line)}td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+tr:first-child td{border-top:0}.hi{color:var(--acc)}
+.note{margin-top:22px;color:var(--mut);font-size:13px}.note summary{cursor:pointer}.note p{margin:8px 0}
+#gate{position:fixed;inset:0;background:var(--bg);display:none;align-items:center;justify-content:center;z-index:9;padding:20px}
+#gate form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;width:100%;max-width:340px}
+#gate h2{margin:0 0 4px;font-size:19px}#gate p{color:var(--mut);font-size:13px;margin:0 0 14px}
+#gate input{width:100%;font-size:16px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx);margin-bottom:10px}
+#gate button{width:100%;font-size:16px;padding:11px;border-radius:10px;border:0;background:var(--acc);color:#04130a;font-weight:600;cursor:pointer}
+#err{color:#ff6b6b;font-size:13px;min-height:18px;margin-top:8px}
+</style></head><body>
+<div id="gate"><form id="gf"><h2>Pronósticos</h2><p>Ingresa la clave de acceso.</p>
+<input id="pw" type="password" autocomplete="current-password" placeholder="Clave" required>
+<button>Entrar</button><div id="err"></div></form></div>
+<div class="wrap" id="app" style="display:none">
+<h1>Pronósticos · Grandes ligas</h1>
+<p class="sub" id="sub"></p>
+<div class="bar"><div class="chips" id="lig"></div><div class="chips" id="dia"></div></div>
+<div id="list"></div>
+<details class="note"><summary>¿Cómo se calcula?</summary>
+<p>Los datos vienen de API-Football y se actualizan solos todos los días.</p>
+<p><b>Goles y resultado:</b> modelo Dixon-Coles entrenado con los resultados de esta temporada y la anterior (los partidos recientes pesan más). Calcula la fuerza de ataque y defensa de cada equipo y la ventaja de jugar en casa.</p>
+<p><b>Córners:</b> cuántos genera y cuántos concede cada equipo, combinados con el promedio de la liga.</p>
+<p><b>Tarjetas:</b> las que recibe cada equipo, las que provoca en el rival, el historial del árbitro designado y si es un clásico.</p>
+<p>Son probabilidades, no certezas.</p>
+<p id="info"></p></details>
+</div>
+<script>
+{
+const D=[], META={"updated": "4 dic 2026, 5:43 pm", "info": {}}, GATE="", SALT="pronosticos-v1";
+const LIG=[["Todas","Todas"],["Premier League","Premier"],["LaLiga","LaLiga"],["Serie A","Serie A"],["Bundesliga","Bundesliga"],["Ligue 1","Ligue 1"]];
+let L="Todas",Dy="Todos";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const C=v=>v>=65?' class="hi"':'';
+function chips(id,arr,cur,set){$(id).innerHTML=arr.map(([k,t])=>`<button class="chip${k===cur?' on':''}" data-k="${esc(k)}">${esc(t)}</button>`).join('');
+  $(id).onclick=e=>{const b=e.target.closest('button');if(b){set(b.dataset.k);render()}}}
+function fav(m){const[h,d,a]=m.p;if(h>=a&&h>=40)return[m.home,h];if(a>h&&a>=40)return[m.away,a];return[null,Math.max(h,d,a)]}
+function goalTag(m){return m.over25>=55?`+2.5 goles <b>${m.over25}%</b>`:`−2.5 goles <b>${100-m.over25}%</b>`}
+function row(m){const[f,fp]=fav(m);
+return `<div class="m"><button class="hd" aria-expanded="false"><div class="tm">${esc(m.hour)}</div>
+<div class="tt">${esc(m.home)} – ${esc(m.away)}<small>${esc(m.liga)}${m.derby?' · clásico':''}</small></div>
+<div class="fav">${f?'Favorito':'Parejo'}<b>${fp}%</b></div></button>
+<div class="sum"><span class="tag">${f?esc(f):'Sin favorito claro'}</span><span class="tag">${goalTag(m)}</span><span class="tag">Córners <b>≈${m.corners.total}</b></span><span class="tag">Tarjetas <b>≈${m.cards.total}</b></span></div>
+<div class="det"><div class="prob"><i style="width:${m.p[0]}%;background:#4ea1ff"></i><i style="width:${m.p[1]}%;background:#8b93a3"></i><i style="width:${m.p[2]}%;background:#ff6b6b"></i></div>
+<div class="lab"><span>Local ${m.p[0]}%</span><span>Empate ${m.p[1]}%</span><span>Visita ${m.p[2]}%</span></div>
+<table>
+<tr><td>Goles esperados</td><td>${m.xg[0]} – ${m.xg[1]}</td></tr>
+<tr><td>Marcador más probable</td><td>${esc(m.scores[0].s)} (${m.scores[0].p}%)</td></tr>
+<tr><td>Más de 1.5 goles</td><td${C(m.over15)}>${m.over15}%</td></tr>
+<tr><td>Más de 2.5 goles</td><td${C(m.over25)}>${m.over25}%</td></tr>
+<tr><td>Ambos anotan</td><td${C(m.btts)}>${m.btts}%</td></tr>
+<tr><td>Córners (local – visita)</td><td>${m.corners.home} – ${m.corners.away}</td></tr>
+<tr><td>Más de 8.5 córners</td><td${C(m.corners.o85)}>${m.corners.o85}%</td></tr>
+<tr><td>Más de 9.5 córners</td><td${C(m.corners.o95)}>${m.corners.o95}%</td></tr>
+<tr><td>Tarjetas (local – visita)</td><td>${m.cards.home} – ${m.cards.away}</td></tr>
+<tr><td>Más de 3.5 tarjetas</td><td${C(m.cards.o35)}>${m.cards.o35}%</td></tr>
+<tr><td>Más de 4.5 tarjetas</td><td${C(m.cards.o45)}>${m.cards.o45}%</td></tr>
+${m.ref?`<tr><td>Árbitro</td><td>${esc(m.ref)}${m.ref_factor>=1.08?' · tarjetero':m.ref_factor<=0.92?' · permisivo':''}</td></tr>`:''}
+</table></div></div>`}
+function render(){
+  const days=[...new Set(D.map(m=>m.day))];
+  chips('lig',LIG,L,k=>L=k);chips('dia',[["Todos","Todos"],...days.map(d=>[d,d])],Dy,k=>Dy=k);
+  const f=D.filter(m=>(L==="Todas"||m.liga===L)&&(Dy==="Todos"||m.day===Dy));
+  let h='',last='';f.forEach(m=>{if(m.day!==last){h+=`<div class="day">${esc(m.day)}</div>`;last=m.day}h+=row(m)});
+  $('list').innerHTML=h||'<p class="sub">No hay partidos en los próximos días con ese filtro.</p>'}
+$('list').onclick=e=>{const b=e.target.closest('.hd');if(!b)return;const m=b.parentElement;m.classList.toggle('open');b.setAttribute('aria-expanded',m.classList.contains('open'))};
+$('sub').textContent='Próximos 8 días · hora Colombia · actualizado '+META.updated;
+$('info').textContent='Datos usados: '+Object.entries(META.info).map(([k,v])=>`${k} ${v.partidos} partidos (${v.estadisticas} con córners y tarjetas)`).join(' · ');
+function show(){$('gate').style.display='none';$('app').style.display='block';render()}
+async function hash(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(SALT+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+let saved=null;try{saved=localStorage.getItem('pron_ok')}catch(e){}
+if(!GATE||saved===GATE)show();else{$('gate').style.display='flex';$('pw').focus()}
+$('gf').onsubmit=async e=>{e.preventDefault();try{const h=await hash($('pw').value);
+  if(h===GATE){try{localStorage.setItem('pron_ok',h)}catch(e){}show()}else{$('err').textContent='Clave incorrecta';$('pw').select()}}
+  catch(err){$('err').textContent='Tu navegador no pudo validar la clave'}};
+}
+</script></body></html>
