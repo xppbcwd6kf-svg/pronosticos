@@ -4,7 +4,7 @@ import json
 import os
 import sys
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -44,7 +44,11 @@ def api(path, **params):
             if "rateLimit" in json.dumps(errs):
                 time.sleep(65)
                 continue
-            raise RuntimeError(f"API-Football: {errs}")
+            txt = json.dumps(errs, ensure_ascii=False)
+            if any(k in txt for k in ('"token"', '"requests"', '"plan"', '"access"')):
+                # clave mala, límite diario agotado o plan sin acceso: no tiene sentido seguir gastando consultas
+                raise SystemExit(f"ERROR API-Football: {txt}")
+            raise RuntimeError(f"API-Football: {txt}")
         time.sleep(7)  # máximo 10 por minuto en el plan gratis
         return j.get("response", [])
     raise RuntimeError("API-Football: demasiados intentos")
@@ -83,6 +87,7 @@ def load_cache():
 
 def refresh(cache):
     season = season_now()
+    ok = 0
     for lid, name in LEAGUES.items():
         for s in (season - 1, season):
             key = f"{lid}-{s}"
@@ -92,6 +97,7 @@ def refresh(cache):
             try:
                 cache["fixtures"][key] = [slim(f) for f in api("/fixtures", league=lid, season=s)]
                 print(f"{name} {s}: {len(cache['fixtures'][key])} partidos")
+                ok += 1
             except Exception as e:  # una liga con error no tumba a las demás
                 print(f"ERROR {name} {s}: {e}")
     # estadísticas pendientes: primero la temporada actual, después la anterior
@@ -102,6 +108,9 @@ def refresh(cache):
                 fid = str(f["id"])
                 if f["status"] in FINISHED and fid not in cache["stats"] and cache["tries"].get(fid, 0) < 3:
                     pending.append(fid)
+    if ok == 0:
+        # sin datos nuevos: se avisa con error para que GitHub mande correo y la página no se toque
+        raise SystemExit("ERROR: API-Football no devolvió datos. Revisa la clave API_FOOTBALL_KEY o el límite diario.")
     budget = MAX_STAT_CALLS
     for i in range(0, len(pending), 20):
         if budget <= 0:
@@ -119,7 +128,8 @@ def refresh(cache):
                 cache["stats"][fid] = st
             else:
                 cache["tries"][fid] = cache["tries"].get(fid, 0) + 1
-    print(f"Estadísticas guardadas: {len(cache['stats'])} · pendientes: {max(0, len(pending) - (MAX_STAT_CALLS - budget) * 20)}")
+    left = sum(1 for fid in pending if fid not in cache["stats"] and cache["tries"].get(fid, 0) < 3)
+    print(f"Estadísticas guardadas: {len(cache['stats'])} · pendientes para próximos días: {left}")
 
 
 def build_predictions(cache):
