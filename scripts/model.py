@@ -20,24 +20,21 @@ DEFAULTS = {
     "Ligue 1": dict(ch=5.1, ca=4.1, kh=1.9, ka=2.1),
 }
 
-DERBIES = [
-    ("Arsenal", "Tottenham"), ("Liverpool", "Everton"), ("Manchester United", "Manchester City"),
+DERBIES = {frozenset(p) for p in [
+    ("Arsenal", "Tottenham"), ("Liverpool", "Everton"), ("Man United", "Man City"),
     ("Newcastle", "Sunderland"), ("Chelsea", "Tottenham"), ("Arsenal", "Chelsea"),
-    ("Real Madrid", "Atletico Madrid"), ("Barcelona", "Real Madrid"), ("Barcelona", "Espanyol"),
-    ("Sevilla", "Real Betis"), ("Athletic Club", "Real Sociedad"), ("Valencia", "Levante"),
-    ("Inter", "AC Milan"), ("Lazio", "AS Roma"), ("Juventus", "Torino"), ("Genoa", "Sampdoria"),
-    ("Juventus", "Inter"), ("Borussia Dortmund", "Schalke 04"), ("Bayern München", "Borussia Dortmund"),
-    ("Hamburger SV", "Werder Bremen"), ("1. FC Köln", "Borussia Mönchengladbach"),
-    ("Paris Saint Germain", "Marseille"), ("Lyon", "Saint Etienne"), ("Rennes", "Nantes"),
+    ("Real Madrid", "Ath Madrid"), ("Barcelona", "Real Madrid"), ("Barcelona", "Espanol"),
+    ("Sevilla", "Betis"), ("Ath Bilbao", "Sociedad"), ("Valencia", "Levante"),
+    ("Inter", "Milan"), ("Lazio", "Roma"), ("Juventus", "Torino"), ("Genoa", "Sampdoria"),
+    ("Juventus", "Inter"), ("Dortmund", "Schalke 04"), ("Bayern Munich", "Dortmund"),
+    ("Hamburg", "Werder Bremen"), ("FC Koln", "M'gladbach"),
+    ("Paris SG", "Marseille"), ("Lyon", "St Etienne"), ("Rennes", "Nantes"),
     ("Nice", "Monaco"), ("Lens", "Lille"),
-]
+]}
 
 
 def is_derby(h, a):
-    for x, y in DERBIES:
-        if (x in h and y in a) or (y in h and x in a):
-            return True
-    return False
+    return frozenset((h, a)) in DERBIES
 
 
 def _weight(ts, now):
@@ -164,7 +161,7 @@ def ref_key(name):
     return (name or "").split(",")[0].strip()
 
 
-def predict(fx, gm, cm, liga):
+def predict(fx, gm, cm, liga, market=None):
     h, a = fx["home"], fx["away"]
     if h not in gm["att"] or a not in gm["att"]:
         return None
@@ -174,6 +171,8 @@ def predict(fx, gm, cm, liga):
     N = g.shape[0]
     tri = np.add.outer(np.arange(N), np.arange(N))
     pH = float(np.tril(g, -1).sum()); pD = float(np.trace(g)); pA = 1 - pH - pD
+    if market:  # mitad modelo, mitad lo que dicen las casas de apuestas
+        pH, pD, pA = [(m + k) / 2 for m, k in zip((pH, pD, pA), market)]
     over = lambda k: round(float(g[tri > k].sum()) * 100)
     btts = round(float(g[1:, 1:].sum()) * 100)
     flat = sorted(((g[i, j], i, j) for i in range(6) for j in range(6)), reverse=True)[:3]
@@ -201,7 +200,7 @@ def predict(fx, gm, cm, liga):
                    o35=round(nb_over(kt, 3.5, cm["disp_k"]) * 100),
                    o45=round(nb_over(kt, 4.5, cm["disp_k"]) * 100),
                    o55=round(nb_over(kt, 5.5, cm["disp_k"]) * 100)),
-        ref_factor=round(rf, 2),
+        ref_factor=round(rf, 2), market=bool(market),
     )
 
 
