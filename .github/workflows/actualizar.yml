@@ -28,6 +28,7 @@ jobs:
       - name: Descargar datos y recalcular
         env:
           ACCESS_PASSWORD: ${{ secrets.ACCESS_PASSWORD }}
+          FOOTBALL_DATA_ORG_KEY: ${{ secrets.FOOTBALL_DATA_ORG_KEY }}
         run: python scripts/update.py
       - name: Publicar cambios
         run: |

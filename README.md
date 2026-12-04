@@ -4,12 +4,21 @@ Página con pronósticos de goles, córners y tarjetas para Premier League, LaLi
 
 ## Cómo funciona
 
-- `scripts/update.py` descarga resultados, córners, tarjetas, árbitros, próximos partidos y cuotas de [football-data.co.uk](https://www.football-data.co.uk) (gratis, sin clave), recalcula y genera `index.html`.
-- `scripts/model.py` tiene los modelos: Dixon-Coles para goles; tasas por equipo y por árbitro para córners y tarjetas.
-- `.github/workflows/actualizar.yml` corre todo a las 6:17 a. m. (hora Colombia).
+`scripts/update.py` corre solo todos los días (6:17 a. m., hora Colombia) y junta varias fuentes. Si una falla, sigue con las demás:
+
+| Fuente | Qué aporta | Clave |
+|---|---|---|
+| [football-data.co.uk](https://www.football-data.co.uk) | Resultados, córners, tarjetas, árbitros, próximos partidos y cuotas | No |
+| [ClubElo](http://clubelo.com) | Pronóstico propio por ranking Elo | No |
+| [football-data.org](https://www.football-data.org) | Respaldo de partidos y resultados | Sí, gratis (opcional) |
+
+- `scripts/model.py`: Dixon-Coles para goles; tasas por equipo y árbitro para córners y tarjetas.
+- El resultado 1X2 mezcla modelo (40 %), casas de apuestas (40 %) y Elo (20 %).
+- `data/history.json` guarda los pronósticos y los califica con los resultados reales (pestaña "Aciertos").
 
 ## Secretos (Settings → Secrets and variables → Actions)
 
-- `ACCESS_PASSWORD`: la clave que se pide para entrar a la página. Sin ella la página queda abierta.
+- `ACCESS_PASSWORD`: clave para entrar a la página. Sin ella la página queda abierta.
+- `FOOTBALL_DATA_ORG_KEY` (opcional): clave gratis de football-data.org para tener respaldo.
 
 La clave de acceso es una barrera sencilla, no seguridad fuerte: los datos van dentro de la página.

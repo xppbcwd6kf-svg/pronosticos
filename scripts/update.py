@@ -1,7 +1,5 @@
-"""Robot diario: descarga datos de football-data.co.uk (gratis, sin clave), recalcula y genera index.html."""
-import csv
+"""Robot diario: junta varias fuentes, recalcula pronósticos, califica los anteriores y genera index.html."""
 import hashlib
-import io
 import json
 import os
 import sys
@@ -9,130 +7,266 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-import requests
-
 sys.path.insert(0, str(Path(__file__).parent))
 import model  # noqa: E402
+import sources as S  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = "https://www.football-data.co.uk"
+HIST = ROOT / "data" / "history.json"
 PASSWORD = os.environ.get("ACCESS_PASSWORD", "").strip()
 TZ = ZoneInfo("America/Bogota")
-UK = ZoneInfo("Europe/London")   # las horas del archivo vienen en hora del Reino Unido
-LEAGUES = {"E0": "Premier League", "SP1": "LaLiga", "I1": "Serie A", "D1": "Bundesliga", "F1": "Ligue 1"}
 SALT = "pronosticos-v1"
-HEADERS = {"User-Agent": "Mozilla/5.0 (pronosticos robot)"}
+DAYS_AHEAD = 8
+WEIGHTS = {"model": 0.4, "market": 0.4, "elo": 0.2}   # cómo se mezclan las probabilidades 1X2
+
+status = {}   # estado de cada fuente para mostrarlo en la página
 
 
-def season_codes():
+def note(src, ok, detail=""):
+    prev = status.get(src)
+    if prev and prev["ok"] and not ok:
+        return
+    status[src] = dict(ok=ok, detail=detail)
+    print(f"[{src}] {'OK' if ok else 'FALLÓ'} {detail}")
+
+
+def seasons():
     t = datetime.now(TZ)
     y = t.year if t.month >= 7 else t.year - 1
     code = lambda a: f"{a % 100:02d}{(a + 1) % 100:02d}"
-    return code(y - 1), code(y)
+    return code(y - 1), code(y), y
 
 
-def get_csv(path):
-    r = requests.get(f"{BASE}/{path}", headers=HEADERS, timeout=60)
-    if r.status_code == 404:
-        return []
-    r.raise_for_status()
-    raw = r.content
-    try:
-        text = raw.decode("utf-8-sig")
-    except UnicodeDecodeError:
-        text = raw.decode("latin-1")
-    return [row for row in csv.DictReader(io.StringIO(text)) if row.get("HomeTeam")]
+# ---------- datos ----------
 
-
-def ts_of(row):
-    d = row["Date"].strip()
-    fmt = "%d/%m/%Y" if len(d.split("/")[-1]) == 4 else "%d/%m/%y"
-    t = (row.get("Time") or "15:00").strip() or "15:00"
-    return datetime.strptime(f"{d} {t}", f"{fmt} %H:%M").replace(tzinfo=UK).timestamp()
-
-
-def to_int(v):
-    try:
-        return int(float(v))
-    except (TypeError, ValueError):
-        return None
-
-
-def to_float(v):
-    try:
-        return float(v)
-    except (TypeError, ValueError):
-        return None
-
-
-def results():
-    prev, cur = season_codes()
+def load_results(prev, cur, year):
     out = {}
-    for div, name in LEAGUES.items():
-        rows = []
-        for code in (prev, cur):
+    for code, (name, *_rest) in S.LEAGUES.items():
+        rows, cur_rows = [], []
+        for s in (prev, cur):
             try:
-                got = get_csv(f"mmz4281/{code}/{div}.csv")
-            except Exception as e:  # una liga con error no tumba a las demás
-                print(f"ERROR {name} {code}: {e}")
-                got = []
-            print(f"{name} {code}: {len(got)} partidos")
-            for r in got:
-                hg, ag = to_int(r.get("FTHG")), to_int(r.get("FTAG"))
-                if hg is None or ag is None or not r.get("Date"):
-                    continue
-                m = dict(home=r["HomeTeam"].strip(), away=r["AwayTeam"].strip(), hg=hg, ag=ag, ts=ts_of(r),
-                         ref=model.ref_key(r.get("Referee")))
-                c = [to_int(r.get(k)) for k in ("HC", "AC", "HY", "AY", "HR", "AR")]
-                if None not in c[:4]:
-                    m.update(c_h=c[0], c_a=c[1], k_h=c[2] + (c[4] or 0), k_a=c[3] + (c[5] or 0))
-                rows.append(m)
-        out[div] = rows
+                got = S.fdco_results(code, s)
+                rows += got
+                if s == cur:
+                    cur_rows = got
+                note("football-data.co.uk", True, "resultados, córners, tarjetas y cuotas")
+            except Exception as e:
+                note("football-data.co.uk", False, str(e)[:120])
+        if not cur_rows:   # respaldo: resultados de la temporada actual desde la API oficial
+            try:
+                fm = S.fdorg_matches(code, year)
+                if fm is not None:
+                    names = {r["home"] for r in rows} | {r["away"] for r in rows}
+                    for m in fm:
+                        if m["status"] == "FINISHED" and m["hg"] is not None:
+                            m["home"] = S.best_match(m["home"], names)[0] or m["home"]
+                            m["away"] = S.best_match(m["away"], names)[0] or m["away"]
+                            rows.append(m)
+                    note("football-data.org", True, f"respaldo de resultados en {name}")
+            except Exception as e:
+                note("football-data.org", False, str(e)[:120])
+        rows.sort(key=lambda r: r["ts"])
+        out[code] = rows
+        print(f"{name}: {len(rows)} partidos jugados")
     return out
 
 
-def market_probs(r):
-    for keys in (("AvgH", "AvgD", "AvgA"), ("B365H", "B365D", "B365A")):
-        odds = [to_float(r.get(k)) for k in keys]
-        if None not in odds and min(odds) > 1:
-            inv = [1 / o for o in odds]
-            s = sum(inv)
-            return [x / s for x in inv]   # se quita el margen de la casa
-    return None
+def load_fixtures(results, year):
+    now = S.now_utc().timestamp()
+    end = now + DAYS_AHEAD * 86400
+    fx = []
+    try:
+        fx = [f for f in S.fdco_fixtures() if now - 3 * 3600 <= f["ts"] <= end]
+        note("football-data.co.uk", True, "resultados, córners, tarjetas y cuotas")
+    except Exception as e:
+        note("football-data.co.uk", False, str(e)[:120])
+    # respaldo y días adicionales desde la API oficial
+    for code in S.LEAGUES:
+        try:
+            fm = S.fdorg_matches(code, year)
+            if fm is None:
+                continue
+            names = {r["home"] for r in results[code]} | {r["away"] for r in results[code]}
+            for m in fm:
+                if m["status"] not in ("SCHEDULED", "TIMED") or not (now - 3 * 3600 <= m["ts"] <= end):
+                    continue
+                h, a = S.best_match(m["home"], names)[0], S.best_match(m["away"], names)[0]
+                if not h or not a:
+                    continue
+                dup = any(f["code"] == code and f["home"] == h and f["away"] == a for f in fx)
+                if not dup:
+                    fx.append(dict(m, home=h, away=a))
+            note("football-data.org", True, "partidos de los próximos días")
+        except Exception as e:
+            note("football-data.org", False, str(e)[:120])
+    if "football-data.org" not in status:
+        status["football-data.org"] = dict(ok=None, detail="sin clave (opcional)")
+    return fx
 
 
-def build_predictions():
+def attach_elo(fixtures):
+    try:
+        elo = S.clubelo_fixtures()
+        note("ClubElo", True, "pronóstico por ranking Elo")
+    except Exception as e:
+        note("ClubElo", False, str(e)[:120])
+        return
+    for f in fixtures:
+        cands = [e for e in elo if e["code"] == f["code"] and S.near(f["ts"], e["date"])]
+        best, score = None, 0
+        for e in cands:
+            sh = S.best_match(f["home"], [e["home"]], 0)[1]
+            sa = S.best_match(f["away"], [e["away"]], 0)[1]
+            if min(sh, sa) > score:
+                best, score = e, min(sh, sa)
+        if best and score >= 0.6:
+            f["elo"] = best["probs"]
+
+
+def form(rows, team, n=5):
+    out = []
+    for r in reversed(rows):
+        if team in (r["home"], r["away"]):
+            gf, ga = (r["hg"], r["ag"]) if r["home"] == team else (r["ag"], r["hg"])
+            out.append("G" if gf > ga else "E" if gf == ga else "P")
+            if len(out) == n:
+                break
+    return out
+
+
+# ---------- pronósticos ----------
+
+def blend(parts):
+    tot = sum(WEIGHTS[k] for k, v in parts.items() if v)
+    return [round(sum(WEIGHTS[k] * v[i] for k, v in parts.items() if v) / tot * 100, 1) for i in range(3)]
+
+
+def candidates(p):
+    h, a = p["home"], p["away"]
+    P = p["p"]
+    c = [("win_h", f"Gana {h}", P[0]), ("win_a", f"Gana {a}", P[2]),
+         ("dc_h", f"{h} o empate", P[0] + P[1]), ("dc_a", f"{a} o empate", P[2] + P[1]),
+         ("o15", "Más de 1.5 goles", p["over15"]), ("o25", "Más de 2.5 goles", p["over25"]),
+         ("u25", "Menos de 2.5 goles", 100 - p["over25"]), ("u35", "Menos de 3.5 goles", 100 - p["over35"]),
+         ("btts", "Ambos anotan", p["btts"]), ("nobtts", "No anotan ambos", 100 - p["btts"])]
+    if p["counts_ok"]:
+        c += [("c85", "Más de 8.5 córners", p["corners"]["o85"]), ("c95", "Más de 9.5 córners", p["corners"]["o95"]),
+              ("uc105", "Menos de 10.5 córners", 100 - p["corners"]["o105"]),
+              ("k35", "Más de 3.5 tarjetas", p["cards"]["o35"]), ("k45", "Más de 4.5 tarjetas", p["cards"]["o45"]),
+              ("uk55", "Menos de 5.5 tarjetas", 100 - p["cards"]["o55"])]
+    return c
+
+
+def best_pick(p):
+    # las apuestas "fáciles" (doble oportunidad, +1.5, menos de 3.5) cuentan un poco menos
+    easy = {"dc_h", "dc_a", "o15", "u35", "uc105", "uk55"}
+    ok = [(k, l, v) for k, l, v in candidates(p) if v <= 93]
+    k, l, v = max(ok, key=lambda x: x[2] - (6 if x[0] in easy else 0))
+    return dict(key=k, label=l, p=round(v))
+
+
+def grade(key, hg, ag, corners, cards):
+    t = hg + ag
+    g = {"win_h": hg > ag, "win_a": ag > hg, "dc_h": hg >= ag, "dc_a": ag >= hg,
+         "o15": t > 1.5, "o25": t > 2.5, "u25": t < 2.5, "u35": t < 3.5,
+         "btts": hg > 0 and ag > 0, "nobtts": not (hg > 0 and ag > 0)}
+    if corners is not None:
+        g.update(c85=corners > 8.5, c95=corners > 9.5, uc105=corners < 10.5)
+    if cards is not None:
+        g.update(k35=cards > 3.5, k45=cards > 4.5, uk55=cards < 5.5)
+    return g.get(key)
+
+
+def predictions(results, fixtures):
     now = model.now_ts()
-    data = results()
-    upcoming = [r for r in get_csv("fixtures.csv") if r.get("Div") in LEAGUES]
-    print(f"Próximos partidos en el archivo: {len(upcoming)}")
     preds, info = [], {}
-    for div, name in LEAGUES.items():
-        rows = data[div]
+    for code, (name, *_r) in S.LEAGUES.items():
+        rows = results[code]
         if len(rows) < 30:
-            print(f"{name}: pocos partidos ({len(rows)}), se omite")
+            print(f"{name}: pocos datos, se omite")
             continue
         gm = model.fit_goals(rows, now)
         cm = model.fit_counts([r for r in rows if "c_h" in r], name, now)
         n = 0
-        for r in upcoming:
-            if r["Div"] != div or not r.get("Date"):
+        for f in fixtures:
+            if f["code"] != code:
                 continue
-            ts = ts_of(r)
-            if ts < now - 3 * 3600:
+            p = model.predict(f, gm, cm, name)
+            if not p:
+                print(f"  sin datos para {f['home']} - {f['away']}")
                 continue
-            fx = dict(home=r["HomeTeam"].strip(), away=r["AwayTeam"].strip(), ts=ts, ref=r.get("Referee"))
-            p = model.predict(fx, gm, cm, name, market_probs(r))
-            if p:
-                preds.append(p)
-                n += 1
-            else:
-                print(f"  sin datos para {fx['home']} - {fx['away']}")
+            pm = [x / 100 for x in p["p"]]
+            p["src"] = {"model": [round(x * 100) for x in pm],
+                        "market": [round(x * 100) for x in f["market"]] if f.get("market") else None,
+                        "elo": [round(x * 100) for x in f["elo"]] if f.get("elo") else None}
+            p["p"] = blend({"model": pm, "market": f.get("market"), "elo": f.get("elo")})
+            p["code"] = code
+            p["counts_ok"] = cm["n"] >= 15
+            p["form"] = [form(rows, p["home"]), form(rows, p["away"])]
+            p["pick"] = best_pick(p)
+            preds.append(p)
+            n += 1
         info[name] = dict(partidos=len(rows), estadisticas=cm["n"], proximos=n)
-        print(f"{name}: modelo con {len(rows)} partidos ({cm['n']} con córners/tarjetas) · {n} próximos")
     preds.sort(key=lambda p: p["ts"])
     return preds, info
 
+
+# ---------- historial de aciertos ----------
+
+def hkey(code, home, away, ts):
+    return f"{code}|{datetime.fromtimestamp(ts, TZ).date()}|{home}|{away}"
+
+
+def update_history(preds, results):
+    hist = json.loads(HIST.read_text(encoding="utf-8")) if HIST.exists() else {}
+    now = model.now_ts()
+    for p in preds:
+        k = hkey(p["code"], p["home"], p["away"], p["ts"])
+        if k in hist and hist[k].get("result"):
+            continue
+        if p["ts"] > now:   # solo se guarda lo pronosticado antes del partido
+            hist[k] = dict(liga=p["liga"], home=p["home"], away=p["away"], ts=p["ts"], p=p["p"],
+                           over25=p["over25"], btts=p["btts"], pick=p["pick"])
+    for code, rows in results.items():
+        recent = [r for r in rows if r["ts"] > now - 40 * 86400]
+        for k, h in hist.items():
+            if h.get("result") or not k.startswith(code + "|"):
+                continue
+            for r in recent:
+                if r["home"] == h["home"] and r["away"] == h["away"] and abs(r["ts"] - h["ts"]) < 2 * 86400:
+                    corners = r["c_h"] + r["c_a"] if "c_h" in r else None
+                    cards = r["k_h"] + r["k_a"] if "k_h" in r else None
+                    hg, ag = r["hg"], r["ag"]
+                    real = 0 if hg > ag else 1 if hg == ag else 2
+                    h["result"] = dict(hg=hg, ag=ag, corners=corners, cards=cards,
+                                       hit_1x2=max(range(3), key=lambda i: h["p"][i]) == real,
+                                       hit_o25=(h["over25"] >= 50) == (hg + ag > 2.5),
+                                       hit_btts=(h["btts"] >= 50) == (hg > 0 and ag > 0),
+                                       hit_pick=grade(h["pick"]["key"], hg, ag, corners, cards))
+                    break
+    # se guardan los últimos 120 días
+    hist = {k: v for k, v in hist.items() if v["ts"] > now - 120 * 86400}
+    HIST.parent.mkdir(exist_ok=True)
+    HIST.write_text(json.dumps(hist, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    done = sorted((h for h in hist.values() if h.get("result")), key=lambda h: -h["ts"])
+
+    def rate(items, key):
+        v = [h["result"][key] for h in items if h["result"].get(key) is not None]
+        return dict(n=len(v), pct=round(100 * sum(v) / len(v)) if v else None)
+
+    last30 = [h for h in done if h["ts"] > now - 30 * 86400]
+    summary = {k: rate(last30, f"hit_{k}") for k in ("pick", "1x2", "o25", "btts")}
+    recent = []
+    for h in done[:25]:
+        t = datetime.fromtimestamp(h["ts"], TZ)
+        recent.append(dict(liga=h["liga"], home=h["home"], away=h["away"], date=f"{t.day}/{t.month}",
+                           score=f"{h['result']['hg']}-{h['result']['ag']}", pick=h["pick"]["label"],
+                           pp=h["pick"]["p"], hit=h["result"]["hit_pick"]))
+    return dict(summary=summary, recent=recent, total=len(done))
+
+
+# ---------- página ----------
 
 DIAS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"]
 MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
@@ -142,14 +276,14 @@ def hour(t):
     return f"{t.hour % 12 or 12}:{t.minute:02d} {'am' if t.hour < 12 else 'pm'}"
 
 
-def render(preds, info):
+def render(preds, info, track):
     for p in preds:
         t = datetime.fromtimestamp(p["ts"], TZ)
         p.update(day=f"{DIAS[t.weekday()]} {t.day} {MESES[t.month - 1]}", hour=hour(t))
-    tpl = (ROOT / "scripts" / "template.html").read_text(encoding="utf-8")
     upd = datetime.now(TZ)
-    meta = dict(updated=f"{upd.day} {MESES[upd.month - 1]} {upd.year}, {hour(upd)}", info=info)
+    meta = dict(updated=f"{upd.day} {MESES[upd.month - 1]}, {hour(upd)}", info=info, sources=status, track=track)
     gate = hashlib.sha256((SALT + PASSWORD).encode()).hexdigest() if PASSWORD else ""
+    tpl = (ROOT / "scripts" / "template.html").read_text(encoding="utf-8")
     html = (tpl.replace("__DATA__", json.dumps(preds, ensure_ascii=False))
                .replace("__META__", json.dumps(meta, ensure_ascii=False))
                .replace("__GATE__", gate).replace("__SALT__", SALT))
@@ -158,10 +292,17 @@ def render(preds, info):
 
 
 def main():
-    preds, info = build_predictions()
-    if not info:
-        raise SystemExit("ERROR: no se pudieron descargar datos de ninguna liga; la página no se toca.")
-    render(preds, info)
+    prev, cur, year = seasons()
+    results = load_results(prev, cur, year)
+    if not any(len(v) >= 30 for v in results.values()):
+        raise SystemExit("ERROR: ninguna fuente dio resultados; la página no se toca.")
+    fixtures = load_fixtures(results, year)
+    attach_elo(fixtures)
+    print(f"Próximos partidos: {len(fixtures)} · con Elo: {sum(1 for f in fixtures if f.get('elo'))} · "
+          f"con cuotas: {sum(1 for f in fixtures if f.get('market'))}")
+    preds, info = predictions(results, fixtures)
+    track = update_history(preds, results)
+    render(preds, info, track)
 
 
 if __name__ == "__main__":
