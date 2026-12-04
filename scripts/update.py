@@ -43,7 +43,14 @@ def load_results(prev, cur, year):
     out = {}
     for code, (name, *_rest) in S.LEAGUES.items():
         rows, cur_rows = [], []
-        for s in (prev, cur):
+        if S.LEAGUES[code][3] == "extra":
+            try:
+                rows = S.fdco_extra_results(code)
+                cur_rows = [r for r in rows if r["ts"] > S.now_utc().timestamp() - 200 * 86400]
+                note("football-data.co.uk", True, "resultados, córners, tarjetas y cuotas")
+            except Exception as e:
+                note("football-data.co.uk", False, str(e)[:120])
+        for s in (() if S.LEAGUES[code][3] == "extra" else (prev, cur)):
             try:
                 got = S.fdco_results(code, s)
                 rows += got
@@ -80,6 +87,10 @@ def load_fixtures(results, year):
         note("football-data.co.uk", True, "resultados, córners, tarjetas y cuotas")
     except Exception as e:
         note("football-data.co.uk", False, str(e)[:120])
+    try:
+        fx += [f for f in S.fdco_extra_fixtures() if now - 3 * 3600 <= f["ts"] <= end]
+    except Exception as e:
+        print(f"Ligas adicionales sin próximos partidos: {e}")
     # respaldo y días adicionales desde la API oficial
     for code in S.LEAGUES:
         try:
@@ -112,7 +123,7 @@ def attach_elo(fixtures):
         note("ClubElo", False, str(e)[:120])
         return
     for f in fixtures:
-        cands = [e for e in elo if e["code"] == f["code"] and S.near(f["ts"], e["date"])]
+        cands = [e for e in elo if e["country"] == S.LEAGUES[f["code"]][1] and S.near(f["ts"], e["date"])]
         best, score = None, 0
         for e in cands:
             sh = S.best_match(f["home"], [e["home"]], 0)[1]

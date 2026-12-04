@@ -127,7 +127,7 @@ def _dispersion(values, lo=1.05, hi=2.0):
 
 def fit_counts(stats_rows, liga, now):
     """stats_rows: partidos con córners (c_h, c_a) y tarjetas (k_h, k_a). Devuelve modelo de conteos."""
-    d = DEFAULTS[liga]
+    d = DEFAULTS.get(liga, dict(ch=5.2, ca=4.3, kh=2.0, ka=2.3))
     rows = [r for r in stats_rows if r.get("c_h") is not None]
     if len(rows) < 15:
         return dict(n=len(rows), ch=d["ch"], ca=d["ca"], kh=d["kh"], ka=d["ka"],

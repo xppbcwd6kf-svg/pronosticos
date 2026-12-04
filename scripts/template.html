@@ -116,7 +116,7 @@ details{margin-top:18px;color:var(--mut);font-size:13px}summary{cursor:pointer;f
 const D=__DATA__, META=__META__, GATE="__GATE__", SALT="__SALT__";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const LIG=[["Todas","Todas"],["Premier League","Premier"],["LaLiga","LaLiga"],["Serie A","Serie A"],["Bundesliga","Bundesliga"],["Ligue 1","Ligue 1"]];
+const LIG=[["Todas","Todas"],...[...new Set(D.map(m=>m.liga))].map(l=>[l,l])];
 let L="Todas",Dy="Todos",Q="";
 function hue(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h}
 function badge(n){const w=n.replace(/[^A-Za-zÀ-ÿ0-9 ]/g,'').split(' ').filter(Boolean);const t=(w.length>1?w[0][0]+w[1][0]:n.slice(0,3)).toUpperCase();
@@ -140,7 +140,7 @@ function card(m,i){
    <div class="sec"><h4>Goles <span>esperados ${+m.xg[0]} – ${+m.xg[1]}</span></h4>
     ${row('Más de 1.5',m.over15)}${row('Más de 2.5',m.over25)}${row('Más de 3.5',m.over35)}${row('Ambos anotan',m.btts)}
     <div class="scores" style="margin-top:8px">${m.scores.map(x=>`<div><b>${esc(x.s)}</b>${+x.p}%</div>`).join('')}</div></div>
-   <div class="sec"><h4>Córners <span>≈ ${+m.corners.home} – ${+m.corners.away}</span></h4>${row('Más de 8.5',m.corners.o85)}${row('Más de 9.5',m.corners.o95)}${row('Más de 10.5',m.corners.o105)}</div>
+   <div class="sec"><h4>Córners${m.counts_ok?'':' <span>(promedio de la liga)</span>'} <span>≈ ${+m.corners.home} – ${+m.corners.away}</span></h4>${row('Más de 8.5',m.corners.o85)}${row('Más de 9.5',m.corners.o95)}${row('Más de 10.5',m.corners.o105)}</div>
    <div class="sec"><h4>Tarjetas <span>≈ ${+m.cards.home} – ${+m.cards.away}</span></h4>${row('Más de 3.5',m.cards.o35)}${row('Más de 4.5',m.cards.o45)}${row('Más de 5.5',m.cards.o55)}
     ${m.ref?`<div class="row"><span>Árbitro: ${esc(m.ref)}</span><span></span><b style="font-weight:500;color:var(--mut)">${m.ref_factor>=1.08?'tarjetero':m.ref_factor<=0.92?'permisivo':'normal'}</b></div>`:''}</div>
   </div></div>`}

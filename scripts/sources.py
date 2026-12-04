@@ -13,14 +13,26 @@ import requests
 HEADERS = {"User-Agent": "Mozilla/5.0 (pronosticos robot)"}
 UK = ZoneInfo("Europe/London")
 
-# código de liga: (nombre, football-data.co.uk, ClubElo, football-data.org)
+# código: (nombre, país en ClubElo, competición en football-data.org, tipo)
+# tipo "main": archivos por temporada con córners/tarjetas; "extra": un archivo por país, solo resultados y cuotas
 LEAGUES = {
-    "E0": ("Premier League", "E0", "ENG", "PL"),
-    "SP1": ("LaLiga", "SP1", "ESP", "PD"),
-    "I1": ("Serie A", "I1", "ITA", "SA"),
-    "D1": ("Bundesliga", "D1", "GER", "BL1"),
-    "F1": ("Ligue 1", "F1", "FRA", "FL1"),
+    "E0": ("Premier League", "ENG", "PL", "main"),
+    "SP1": ("LaLiga", "ESP", "PD", "main"),
+    "I1": ("Serie A", "ITA", "SA", "main"),
+    "D1": ("Bundesliga", "GER", "BL1", "main"),
+    "F1": ("Ligue 1", "FRA", "FL1", "main"),
+    "E1": ("Championship", "ENG", "ELC", "main"),
+    "D2": ("2. Bundesliga", "GER", None, "main"),
+    "I2": ("Serie B", "ITA", None, "main"),
+    "F2": ("Ligue 2", "FRA", None, "main"),
+    "N1": ("Eredivisie", "NED", "DED", "main"),
+    "P1": ("Liga Portugal", "POR", "PPL", "main"),
+    "T1": ("Süper Lig", "TUR", None, "main"),
+    "DNK": ("Superliga Dinamarca", "DEN", None, "extra"),
+    "NOR": ("Eliteserien Noruega", "NOR", None, "extra"),
+    "SWZ": ("Super League Suiza", "SUI", None, "extra"),
 }
+EXTRA_COUNTRY = {"DNK": "Denmark", "NOR": "Norway", "SWZ": "Switzerland"}
 
 
 # ---------- utilidades ----------
@@ -94,7 +106,9 @@ def _fdco_ts(row):
 
 
 def fdco_results(code, season):
-    r = requests.get(f"{FDCO}/mmz4281/{season}/{LEAGUES[code][1]}.csv", headers=HEADERS, timeout=60)
+    if LEAGUES[code][3] == "extra":
+        return []   # estas ligas se leen todas juntas con fdco_extra_results
+    r = requests.get(f"{FDCO}/mmz4281/{season}/{code}.csv", headers=HEADERS, timeout=60)
     if r.status_code == 404:
         return []
     r.raise_for_status()
@@ -112,6 +126,21 @@ def fdco_results(code, season):
     return out
 
 
+def fdco_extra_results(code, days=500):
+    """Dinamarca, Noruega, Suiza: un solo archivo con todas las temporadas (sin córners ni tarjetas)."""
+    rows = _csv(_decode(_get(f"{FDCO}/new/{code}.csv").content))
+    limit = datetime.now(timezone.utc).timestamp() - days * 86400
+    out = []
+    for row in rows:
+        hg, ag = _int(row.get("HG")), _int(row.get("AG"))
+        if not row.get("Home") or not row.get("Date") or hg is None or ag is None:
+            continue
+        ts = _fdco_ts(row)
+        if ts >= limit:
+            out.append(dict(home=row["Home"].strip(), away=row["Away"].strip(), hg=hg, ag=ag, ts=ts, ref=""))
+    return out
+
+
 def _odds(row):
     for keys in (("AvgH", "AvgD", "AvgA"), ("B365H", "B365D", "B365A"), ("MaxH", "MaxD", "MaxA")):
         o = [_float(row.get(k)) for k in keys]
@@ -126,9 +155,21 @@ def fdco_fixtures():
     rows = _csv(_decode(_get(f"{FDCO}/fixtures.csv").content))
     out = []
     for row in rows:
-        if row.get("Div") in LEAGUES and row.get("HomeTeam") and row.get("Date"):
+        if row.get("Div") in LEAGUES and LEAGUES[row["Div"]][3] == "main" and row.get("HomeTeam") and row.get("Date"):
             out.append(dict(code=row["Div"], home=row["HomeTeam"].strip(), away=row["AwayTeam"].strip(),
                             ts=_fdco_ts(row), ref=ref_key(row.get("Referee")), market=_odds(row), src="fdco"))
+    return out
+
+
+def fdco_extra_fixtures():
+    rows = _csv(_decode(_get(f"{FDCO}/new_league_fixtures.csv").content))
+    by_country = {v: k for k, v in EXTRA_COUNTRY.items()}
+    out = []
+    for row in rows:
+        code = by_country.get((row.get("Country") or "").strip())
+        if code and row.get("Home") and row.get("Date"):
+            out.append(dict(code=code, home=row["Home"].strip(), away=row["Away"].strip(), ts=_fdco_ts(row),
+                            ref="", market=_odds(row), src="fdco"))
     return out
 
 
@@ -153,10 +194,10 @@ def clubelo_fixtures():
     else:
         raise last
     out = []
-    countries = {v[2]: k for k, v in LEAGUES.items()}
+    countries = {v[1] for v in LEAGUES.values()}
     for row in rows:
-        code = countries.get(row.get("Country"))
-        if not code:
+        country = row.get("Country")
+        if country not in countries:
             continue
         ph = pd = pa = 0.0
         for col, v in row.items():
@@ -173,7 +214,7 @@ def clubelo_fixtures():
         s = ph + pd + pa
         if s <= 0:
             continue
-        out.append(dict(code=code, home=row["Home"], away=row["Away"], date=row["Date"],
+        out.append(dict(country=country, home=row["Home"], away=row["Away"], date=row["Date"],
                         probs=[ph / s, pd / s, pa / s]))
     return out
 
@@ -184,9 +225,9 @@ FDORG_KEY = os.environ.get("FOOTBALL_DATA_ORG_KEY", "").strip()
 
 
 def fdorg_matches(code, season_year):
-    if not FDORG_KEY:
+    comp = LEAGUES[code][2]
+    if not FDORG_KEY or not comp:
         return None
-    comp = LEAGUES[code][3]
     j = _get(f"https://api.football-data.org/v4/competitions/{comp}/matches",
              params={"season": season_year}, headers={"X-Auth-Token": FDORG_KEY}).json()
     out = []
@@ -216,5 +257,5 @@ def near(ts, date_str, days=1):
     return abs((day_of(ts) - d).days) <= days
 
 
-__all__ = ["LEAGUES", "best_match", "fdco_results", "fdco_fixtures", "clubelo_fixtures", "fdorg_matches",
+__all__ = ["LEAGUES", "best_match", "fdco_results", "fdco_extra_results", "fdco_fixtures", "fdco_extra_fixtures", "clubelo_fixtures", "fdorg_matches",
            "now_utc", "near", "ref_key", "timedelta"]
