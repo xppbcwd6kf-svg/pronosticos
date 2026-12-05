@@ -405,12 +405,25 @@ def hour(t):
     return f"{t.hour % 12 or 12}:{t.minute:02d} {'am' if t.hour < 12 else 'pm'}"
 
 
+def kits():
+    """Colores de camiseta por equipo (scripts/teams.txt), con nombre normalizado para emparejar."""
+    out = {}
+    f = ROOT / "scripts" / "teams.txt"
+    if f.exists():
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if line.strip() and not line.startswith("#"):
+                parts = line.split("|")
+                if len(parts) == 4:
+                    out[S.norm(parts[0])] = parts[1:]
+    return out
+
+
 def render(preds, info, track):
     for p in preds:
         t = datetime.fromtimestamp(p["ts"], TZ)
         p.update(day=f"{DIAS[t.weekday()]} {t.day} {MESES[t.month - 1]}", hour=hour(t))
     upd = datetime.now(TZ)
-    meta = dict(updated=f"{upd.day} {MESES[upd.month - 1]}, {hour(upd)}", info=info, sources=status, track=track)
+    meta = dict(updated=f"{upd.day} {MESES[upd.month - 1]}, {hour(upd)}", info=info, sources=status, track=track, kits=kits())
     gate = hashlib.sha256((SALT + PASSWORD).encode()).hexdigest() if PASSWORD else ""
     tpl = (ROOT / "scripts" / "template.html").read_text(encoding="utf-8")
     html = (tpl.replace("__DATA__", json.dumps(preds, ensure_ascii=False))

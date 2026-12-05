@@ -38,7 +38,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .teams{display:grid;grid-template-columns:1fr 34px 1fr;align-items:center;gap:6px;margin:14px 0 12px}
 .tm{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;line-height:1.15}
 .tm.r{flex-direction:row-reverse;text-align:right}
-.badge{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+.kit{flex:none;width:54px;height:54px;filter:drop-shadow(0 2px 2px rgba(11,42,74,.18))}
 .vs{text-align:center;color:var(--mut);font-weight:700;font-size:14px}
 .frm{display:flex;gap:3px;margin-top:5px}.tm.r .frm{justify-content:flex-end}
 .frm i{width:7px;height:7px;border-radius:50%;background:var(--d)}.frm i.G{background:var(--ok)}.frm i.P{background:var(--bad)}
@@ -153,9 +153,22 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 let L="Todas",Dy="Todos",Q="";
 const ARROW='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>';
 function hue(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h}
-function badge(n){const w=n.replace(/[^A-Za-zÀ-ÿ0-9 ]/g,'').split(' ').filter(x=>x&&!/^(fc|cf|ac|as|sc|de|club|deportivo|atlético|atletico|independiente|real)$/i.test(x));
-  const t=(w.length>1?w[0][0]+w[1][0]:(w[0]||n).slice(0,2)).toUpperCase();
-  return `<span class="badge" style="background:hsl(${hue(n)} 60% 42%)">${esc(t)}</span>`}
+const KITS=META.kits||{};let kitN=0;
+function norm(n){let s=(n||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  s=s.replace(/\b(fc|cf|afc|ac|as|ssc|sc|rc|cd|ud|sv|vfb|vfl|tsg|fsv|club|de|calcio|ogc|olympique|stade|rcd)\b/g,' ').replace(/munchen/g,'munich').replace(/koln/g,'koeln').replace(/utd/g,'united');
+  return s.replace(/[^a-z0-9]/g,'')}
+function kitOf(n){const k=KITS[norm(n)];if(k)return k;const h=hue(n);return[`hsl(${h} 62% 42%)`,'#ffffff',['s','v','h','m'][h%4]]}
+const SHIRT="M23 7 L13 10 L3 20 L10 30 L17 25 L17 59 L47 59 L47 25 L54 30 L61 20 L51 10 L41 7 Q32 15 23 7Z";
+function badge(n){const[c1,c2,pt]=kitOf(n),id='k'+(kitN++);let o='';
+  if(pt==='v')for(let x=20;x<46;x+=7)o+=`<rect x="${x}" y="0" width="3.5" height="64" fill="${c2}"/>`;
+  else if(pt==='h')for(let y=18;y<60;y+=9)o+=`<rect x="0" y="${y}" width="64" height="4.5" fill="${c2}"/>`;
+  else if(pt==='d')o=`<rect x="32" y="0" width="32" height="64" fill="${c2}"/>`;
+  else if(pt==='x')o=`<polygon points="12,14 22,10 52,52 42,58" fill="${c2}"/>`;
+  else if(pt==='m')o=`<polygon points="0,0 17,0 17,25 10,30 0,22" fill="${c2}"/><polygon points="47,0 64,0 64,22 54,30 47,25" fill="${c2}"/>`;
+  return `<svg class="kit" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="${id}"><path d="${SHIRT}"/></clipPath></defs>
+   <g clip-path="url(#${id})"><rect width="64" height="64" fill="${c1}"/>${o}</g>
+   <path d="M23 7 Q32 15 41 7" fill="none" stroke="${c2==='#ffffff'&&c1==='#ffffff'?'#0b2a4a':c2}" stroke-width="2.5"/>
+   <path d="${SHIRT}" fill="none" stroke="rgba(11,42,74,.28)" stroke-width="1.2" stroke-linejoin="round"/></svg>`}
 function frm(f){return f&&f.length?`<div class="frm">${f.slice().reverse().map(x=>`<i class="${esc(x)}"></i>`).join('')}</div>`:''}
 function conf(p){return p>=75?['Alta confianza','']:p>=62?['Confianza media','mid']:['Confianza baja','low']}
 function row(l,v){return `<div class="row${v>=65?' hi':''}"><span>${esc(l)}</span><div class="tr"><i style="width:${+v}%"></i></div><b>${+v}%</b></div>`}
