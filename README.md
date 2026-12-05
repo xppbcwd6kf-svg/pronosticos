@@ -23,3 +23,14 @@ Página con pronósticos de goles, córners y tarjetas para Premier League, LaLi
 - `FOOTBALL_DATA_ORG_KEY` (opcional): clave gratis de football-data.org para tener respaldo.
 
 La clave de acceso es una barrera sencilla, no seguridad fuerte: los datos van dentro de la página.
+
+## Análisis propio por partido
+
+La ficha compara los últimos partidos del local en casa y del visitante fuera, muestra cuántos respaldan la lectura y señala desacuerdos relevantes entre el modelo y Elo. Usa solo resultados anteriores al inicio y disponibles al generar el análisis. Las estimaciones de entrada por IA aparecen identificadas y no se muestran como probabilidades de córners o tarjetas sin respaldo histórico. La mejora no agrega servicios, claves ni suscripciones.
+
+Pruebas con datos ficticios, sin consultar proveedores:
+
+```sh
+pip install numpy scipy requests
+python -m unittest discover -s tests
+```

@@ -10,6 +10,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).parent))
+import match_analysis  # noqa: E402
 import model  # noqa: E402
 import sources as S  # noqa: E402
 
@@ -216,6 +217,7 @@ def predictions(results, fixtures):
             p["code"] = code
             p["counts_ok"] = cm["n"] >= 15
             p["form"] = [form(rows, p["home"]), form(rows, p["away"])]
+            p["analysis"] = match_analysis.describe(p, rows, as_of=now)
             p["pick"] = best_pick(p)
             preds.append(p)
             n += 1
@@ -259,10 +261,11 @@ def ia_matches():
                 continue
             try:
                 lh, la = (float(x) for x in m["xg"])
-                ch, ca = (float(x) for x in m["corners"])
-                kh, ka = (float(x) for x in m["cards"])
             except (KeyError, TypeError, ValueError):
                 print(f"IA: partido incompleto, se omite: {m.get('home')} - {m.get('away')}")
+                continue
+            if not all(np.isfinite(x) and x > 0 for x in (lh, la)):
+                print(f"IA: goles proyectados inválidos, se omite: {m.get('home')} - {m.get('away')}")
                 continue
             g = model.goal_grid(lh, la, -0.05)
             N = g.shape[0]
@@ -270,74 +273,18 @@ def ia_matches():
             pH = float(np.tril(g, -1).sum()); pD = float(np.trace(g)); pA = 1 - pH - pD
             over = lambda k: round(float(g[tri > k].sum()) * 100)
             flat = sorted(((g[i, j], i, j) for i in range(6) for j in range(6)), reverse=True)[:3]
-            ct, kt = ch + ca, kh + ka
-            nb = lambda mean, line, d: round(model.nb_over(mean, line, d) * 100)
             p = dict(liga=liga, code=code, home=m["home"], away=m["away"], ts=ts,
                      derby="clásico" in (m.get("nota") or "").lower(), ref=None, ref_factor=1.0,
                      p=[round(pH * 100, 1), round(pD * 100, 1), round(pA * 100, 1)], xg=[lh, la],
                      over15=over(1), over25=over(2), over35=over(3), btts=round(float(g[1:, 1:].sum()) * 100),
                      scores=[dict(s=f"{i}-{j}", p=round(float(v) * 100, 1)) for v, i, j in flat],
-                     corners=dict(total=round(ct, 1), home=ch, away=ca, o85=nb(ct, 8.5, 1.35), o95=nb(ct, 9.5, 1.35), o105=nb(ct, 10.5, 1.35)),
-                     cards=dict(total=round(kt, 1), home=kh, away=ka, o35=nb(kt, 3.5, 1.3), o45=nb(kt, 4.5, 1.3), o55=nb(kt, 5.5, 1.3)),
-                     counts_ok=True, form=[[], []],
+                     counts_ok=False, form=[[], []],
                      src={"model": None, "market": None, "elo": None, "ia": [round(pH * 100), round(pD * 100), round(pA * 100)]},
-                     ia=True, nota=m.get("nota"))
+                     ia=True)
+            p["analysis"] = match_analysis.describe(p)
             p["pick"] = best_pick(p)
             preds.append(p)
     return preds, played
-
-
-# ---------- análisis escrito para los partidos con datos ----------
-
-def pct(x):
-    return f"{round(x)} %"
-
-
-def write_analysis(p):
-    h, a, P = p["home"], p["away"], p["p"]
-    out = []
-    if P[0] >= 50:
-        out.append(f"{h} llega como favorito en casa ({pct(P[0])}).")
-    elif P[2] >= 45:
-        out.append(f"{a} es favorito aun jugando de visitante ({pct(P[2])}).")
-    else:
-        out.append(f"Partido parejo: local {pct(P[0])}, empate {pct(P[1])} y visita {pct(P[2])}.")
-    fh, fa = p.get("form") or ([], [])
-    def forma(team, f):
-        if len(f) < 3:
-            return None
-        g, e = f.count("G"), f.count("E")
-        v = "victoria" if g == 1 else "victorias"
-        em = "empate" if e == 1 else "empates"
-        return f"{team} suma {g} {v} y {e} {em} en sus últimos {len(f)} partidos"
-    fr = [x for x in (forma(h, fh), forma(a, fa)) if x]
-    if fr:
-        out.append("; ".join(fr) + ".")
-    tot = p["xg"][0] + p["xg"][1]
-    if p["over25"] >= 58:
-        out.append(f"Se espera un partido abierto, con unos {tot:.1f} goles (más de 2.5: {p['over25']} %).")
-    elif p["over25"] <= 42:
-        out.append(f"Se espera un partido cerrado, con unos {tot:.1f} goles (menos de 2.5: {100 - p['over25']} %).")
-    else:
-        out.append(f"Se esperan unos {tot:.1f} goles; ambos anotan tiene {p['btts']} %.")
-    if p.get("counts_ok"):
-        s = f"Proyección de {p['corners']['total']} córners y {p['cards']['total']} tarjetas"
-        if p.get("ref") and p.get("ref_factor", 1) >= 1.08:
-            s += f"; el árbitro {p['ref']} saca más tarjetas que el promedio"
-        elif p.get("ref") and p.get("ref_factor", 1) <= 0.92:
-            s += f"; el árbitro {p['ref']} saca menos tarjetas que el promedio"
-        out.append(s + ".")
-    src = p.get("src") or {}
-    if src.get("model") and src.get("market"):
-        dh = src["model"][0] - src["market"][0]
-        da = src["model"][2] - src["market"][2]
-        if dh >= 8:
-            out.append(f"Ojo: el modelo ve a {h} mejor que las casas de apuestas ({src['model'][0]} % contra {src['market'][0]} %).")
-        elif da >= 8:
-            out.append(f"Ojo: el modelo ve a {a} mejor que las casas de apuestas ({src['model'][2]} % contra {src['market'][2]} %).")
-    if p.get("derby"):
-        out.append("Es clásico: suelen ser más cerrados y con más tarjetas.")
-    return " ".join(out)
 
 
 # ---------- historial de aciertos ----------
@@ -413,8 +360,11 @@ def render(preds, info, track):
     meta = dict(updated=f"{upd.day} {MESES[upd.month - 1]}, {hour(upd)}", info=info, sources=status, track=track)
     gate = hashlib.sha256((SALT + PASSWORD).encode()).hexdigest() if PASSWORD else ""
     tpl = (ROOT / "scripts" / "template.html").read_text(encoding="utf-8")
-    html = (tpl.replace("__DATA__", json.dumps(preds, ensure_ascii=False))
-               .replace("__META__", json.dumps(meta, ensure_ascii=False))
+    def script_json(value):
+        return json.dumps(value, ensure_ascii=False).replace("<", r"\u003c")
+
+    html = (tpl.replace("__DATA__", script_json(preds))
+               .replace("__META__", script_json(meta))
                .replace("__GATE__", gate).replace("__SALT__", SALT))
     (ROOT / "index.html").write_text(html, encoding="utf-8")
     print(f"index.html generado con {len(preds)} partidos")
@@ -430,8 +380,6 @@ def main():
     print(f"Próximos partidos: {len(fixtures)} · con Elo: {sum(1 for f in fixtures if f.get('elo'))} · "
           f"con cuotas: {sum(1 for f in fixtures if f.get('market'))}")
     preds, info = predictions(results, fixtures)
-    for p in preds:
-        p["nota"] = write_analysis(p)
     ia_preds, ia_played = ia_matches()
     preds = sorted(preds + ia_preds, key=lambda p: p["ts"])
     for code, rows in ia_played.items():

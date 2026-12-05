@@ -1,0 +1,79 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import match_analysis as analysis
+import update
+
+
+def score(ts, home, away, hg, ag):
+    return dict(ts=ts, home=home, away=away, hg=hg, ag=ag)
+
+
+class MatchAnalysisTest(unittest.TestCase):
+    def setUp(self):
+        self.match = dict(
+            home="Azules", away="Rojos", ts=10, p=[54, 26, 20], xg=[1.6, 0.8],
+            counts_ok=False, src={"model": [55, 25, 20], "elo": [44, 28, 28]},
+        )
+        self.rows = [
+            score(1, "Azules", "Uno", 2, 0), score(2, "Azules", "Dos", 1, 0),
+            score(3, "Azules", "Tres", 0, 1), score(4, "Uno", "Rojos", 2, 0),
+            score(5, "Dos", "Rojos", 1, 2), score(6, "Tres", "Rojos", 1, 1),
+            score(7, "Uno", "Azules", 0, 5), score(8, "Rojos", "Dos", 5, 0),
+            score(9, "Azules", "Rojos", 9, 9), score(10, "Azules", "Rojos", 9, 9),
+        ]
+
+    def test_prior_known_results_in_correct_venue(self):
+        home, away = analysis.recent_split(self.rows, "Azules", "Rojos", 9)
+        self.assertEqual(home, {"n": 3, "wins": 2, "gf": 1, "ga": 1/3})
+        self.assertEqual(away, {"n": 3, "wins": 1, "gf": 1, "ga": 4/3})
+        sections = dict(analysis.describe(self.match, self.rows, as_of=8))
+        self.assertIn("2 de sus últimos 3", sections["Azules en casa"])
+        self.assertIn("55 % y Elo 44 %", sections["Señales distintas"])
+        self.assertIn("no respalda", sections["Datos insuficientes"])
+
+    def test_handles_empty_history(self):
+        sections = dict(analysis.describe(self.match))
+        self.assertIn("No hay suficientes", sections["Azules en casa"])
+        self.assertIn("No hay suficientes", sections["Rojos fuera"])
+
+    def test_ai_input_only_needs_goals_and_is_labeled(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ia.json"
+            path.write_text(json.dumps({"partidos": [
+                dict(home="Azules", away="Rojos", fecha="2026-12-05", xg=[1.2, 0.9]),
+                dict(home="Verdes", away="Grises", fecha="2026-12-05", xg=[-1, 0.9]),
+            ]}))
+            with patch.object(update, "IA_FILES", [path]), patch.object(update.model, "now_ts", return_value=0):
+                predictions, _ = update.ia_matches()
+        self.assertEqual(len(predictions), 1)
+        p = predictions[0]
+        self.assertFalse(p["counts_ok"])
+        self.assertNotIn("corners", p)
+        self.assertIn("estimaciones de IA", dict(p["analysis"])["Base del análisis"])
+        self.assertNotIn(p["pick"]["key"], {"c85", "c95", "uc105", "k35", "k45", "uk55"})
+
+    def test_generate_html_without_live_fixtures(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "scripts").mkdir()
+            template = update.ROOT / "scripts" / "template.html"
+            (root / "scripts" / "template.html").write_text(template.read_text())
+            with patch.object(update, "ROOT", root):
+                update.render([], {}, {})
+                self.assertIn("const D=[]", (root / "index.html").read_text())
+                p = dict(self.match, analysis=[("Prueba", "<dato>")])
+                update.render([p], {}, {})
+                html = (root / "index.html").read_text()
+                self.assertIn("const D=[", html)
+                self.assertIn(r"\u003cdato>", html)
+                self.assertNotIn("<dato>", html)
+
+
+if __name__ == "__main__":
+    unittest.main()
