@@ -385,6 +385,7 @@ function renderAcie(){
    <div class="real">${esc(h)} - ${esc(a)} <span class="pts${r.hit===false?' no':''}">${r.hit===true?'✓ Acertó':r.hit===false?'✗ Falló':'Sin dato'}</span></div>
    <div class="pred"><small>Pronóstico:</small><span style="font-weight:800">${esc(r.pick)} · ${+r.pp}%</span></div>
    ${r.safe?`<div class="safe">Más seguro: <b>${esc(r.safe)} · ${+r.sp}%</b> ${r.hit_safe===true?'✓':r.hit_safe===false?'✗':''}</div>`:''}${tri(r.three)}
+   ${r.ts?resultLink(r.home,r.away,r.ts):''}
    ${r.manual?`<span class="manual">Resultado ingresado a mano en este celular · <a href="#" data-del="${id}">corregir</a></span>`:''}</article>`}).join('')
    ||'<div class="empty">Aquí verás qué tanto acierta el bot. Se llena solo a medida que se juegan los partidos pronosticados.</div>'}
 function ligasOrd(){const ORD=["Champions League","Europa League","Conference League","Premier League","LaLiga","Serie A","Bundesliga","Ligue 1","Liga BetPlay","Liga Portugal","Eredivisie","Süper Lig","Championship","2. Bundesliga","Serie B","Ligue 2"];
