@@ -213,7 +213,7 @@ function card(m){
   return `<article class="m">
   <div class="when">${esc(m.day)} · ${esc(m.hour)}</div>
   ${teams(m)}
-  <div class="pred"><small>Pronóstico:</small><b>${esc(m.scores[0].s.replace('-',' - '))}</b></div>
+  <div class="pred"><small>Pronóstico:</small><b>${esc((m.pred_score||m.scores[0]).s.replace('-',' - '))}</b></div>
   <div class="probs"><i class="H" style="width:${+m.p[0]}%"></i><i class="D" style="width:${+m.p[1]}%"></i><i class="A" style="width:${+m.p[2]}%"></i></div>
   <div class="plab"><span>Local ${Math.round(m.p[0])}%</span><span>Empate ${Math.round(m.p[1])}%</span><span>Visita ${Math.round(m.p[2])}%</span></div>
   <div class="conf"><span class="chip ${cc}">${cl}</span><span class="chip pk">${esc(m.pick.label)} · ${+m.pick.p}%</span></div>
@@ -224,6 +224,7 @@ function card(m){
    <div class="blk"><h4>Resultado <span>local · empate · visita</span></h4>
     <div class="cmp"><div class="hd"></div><div class="hd">Local</div><div class="hd">Empate</div><div class="hd">Visita</div>${cm('model','Modelo')}${cm('market','Casas')}${cm('elo','Elo')}${cm('ia','IA')}</div></div>
    <div class="blk"><h4>Goles <span>esperados ${+m.xg[0]} – ${+m.xg[1]}</span></h4>${row('Más de 1.5',m.over15)}${row('Más de 2.5',m.over25)}${row('Más de 3.5',m.over35)}${row('Ambos anotan',m.btts)}
+    <div style="font-size:12.5px;color:var(--mut);font-weight:700;margin-top:8px">Marcadores exactos más probables</div>
     <div class="scores">${m.scores.map(x=>`<div><b>${esc(x.s)}</b>${+x.p}%</div>`).join('')}</div></div>
    ${m.counts_ok||m.counts_ia||m.counts_est?`<div class="blk"><h4>Córners${m.counts_ia?' (IA)':m.counts_est?' (estimado)':''} <span>≈ ${+m.corners.home} – ${+m.corners.away}</span></h4>${row('Más de 8.5',m.corners.o85)}${row('Más de 9.5',m.corners.o95)}${row('Más de 10.5',m.corners.o105)}</div>
    <div class="blk"><h4>Tarjetas${m.counts_ia?' (IA)':m.counts_est?' (estimado)':''} <span>≈ ${+m.cards.home} – ${+m.cards.away}</span></h4>${row('Más de 3.5',m.cards.o35)}${row('Más de 4.5',m.cards.o45)}${row('Más de 5.5',m.cards.o55)}

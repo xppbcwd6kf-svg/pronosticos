@@ -163,6 +163,18 @@ def rate_means(rm, h, a, ref=None):
             math.exp(rm["base"] + rm["fo"][a] + rm["ag"][h] + re))
 
 
+def predicted_score(g, p3):
+    """Marcador pronosticado: el más probable DENTRO del resultado más probable (local, empate o visita).
+    Evita que casi todo salga 1-1 aunque haya un favorito claro."""
+    k = max(range(3), key=lambda i: p3[i])
+    best, bp = (1, 1), -1.0
+    for i in range(7):
+        for j in range(7):
+            if (0 if i > j else 1 if i == j else 2) == k and g[i, j] > bp:
+                best, bp = (i, j), float(g[i, j])
+    return dict(s=f"{best[0]}-{best[1]}", p=round(bp * 100, 1))
+
+
 def goal_grid(lh, la, rho):
     x = np.arange(MAX_GOALS + 1)
     g = np.outer(poisson.pmf(x, lh), poisson.pmf(x, la))

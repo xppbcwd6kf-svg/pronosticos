@@ -200,6 +200,28 @@ def evaluate(recs):
         res["goles_fuente"] = dict(scores=gs, best=min(gs, key=gs.get), n=len(sub))
         res["acierto_btts_casas"] = pct(np.mean([int((r["mkt_lam"]["btts"] >= 0.5) == (r["hg"] > 0 and r["ag"] > 0)) for r in sub]))
 
+    # 5b) marcador: el exacto más probable contra el más probable dentro del resultado favorito
+    sub = [r for r in recs if "mkt_lam" in r]
+    if sub:
+        from collections import Counter
+        hit = {"moda": 0, "dentro_del_resultado": 0}
+        res_ok = {"moda": 0, "dentro_del_resultado": 0}
+        shown = Counter()
+        for r in sub:
+            g = model.goal_grid(r["mkt_lam"]["lh"], r["mkt_lam"]["la"], -0.05)
+            i, j = np.unravel_index(int(np.argmax(g[:7, :7])), (7, 7))
+            ps = model.predicted_score(g, r["market"])
+            a, b = map(int, ps["s"].split("-"))
+            for k, (x, y) in (("moda", (i, j)), ("dentro_del_resultado", (a, b))):
+                hit[k] += int((x, y) == (r["hg"], r["ag"]))
+                res_ok[k] += int((0 if x > y else 1 if x == y else 2) == real(r))
+            shown[ps["s"]] += 1
+        real_sc = Counter(f"{r['hg']}-{r['ag']}" for r in recs)
+        res["marcador"] = dict(n=len(sub), exacto={k: pct(v / len(sub)) for k, v in hit.items()},
+                               resultado={k: pct(v / len(sub)) for k, v in res_ok.items()},
+                               mas_mostrados=shown.most_common(6),
+                               reales_mas_frecuentes=[(s_, pct(c / len(recs))) for s_, c in real_sc.most_common(8)])
+
     # 6) córners y tarjetas: método simple contra el modelo por equipos (y contra usar solo el promedio)
     sub = [r for r in recs if "counts" in r and "equipos" in r["counts"] and r["corners"] is not None and r["cards"] is not None]
     if sub:
@@ -262,7 +284,7 @@ def main():
     res.update(generado=t.strftime("%Y-%m-%d"), temporada=f"20{prev[:2]}-20{prev[2:]}")
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(json.dumps({k: res.get(k) for k in ("n", "xg", "market", "over", "goles_fuente", "conteos", "acierto_ganador",
+    print(json.dumps({k: res.get(k) for k in ("n", "xg", "market", "over", "goles_fuente", "marcador", "conteos", "acierto_ganador",
                                               "acierto_o25", "acierto_btts", "acierto_btts_casas", "destacados_total")},
                      ensure_ascii=False, indent=1))
 

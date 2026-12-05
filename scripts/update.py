@@ -265,6 +265,7 @@ def predictions(results, fixtures):
                         "market": [round(x * 100) for x in f["market"]] if f.get("market") else None,
                         "elo": [round(x * 100) for x in f["elo"]] if f.get("elo") else None}
             p["p"] = blend({"model": pm, "market": f.get("market"), "elo": f.get("elo")})
+            p["pred_score"] = model.predicted_score(model.goal_grid(p["xg"][0], p["xg"][1], gm["rho"]), p["p"])
             p["code"] = code
             p["counts_ok"] = cm["n"] >= 15
             if not p["counts_ok"]:
@@ -334,6 +335,7 @@ def ia_matches():
                      counts_ok=False, form=[[], []],
                      src={"model": None, "market": None, "elo": None, "ia": [round(pH * 100), round(pD * 100), round(pA * 100)]},
                      ia=True, nota=m.get("nota"))
+            p["pred_score"] = model.predicted_score(g, p["p"])
             try:  # córners y tarjetas de la IA: se muestran como orientación, no entran en los destacados
                 ch, ca = (float(x) for x in m["corners"])
                 kh, ka = (float(x) for x in m["cards"])
