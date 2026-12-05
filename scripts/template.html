@@ -142,7 +142,7 @@ details{margin:8px 20px 20px;color:var(--mut);font-size:13.5px}summary{font-weig
   <p><b>Córners y tarjetas:</b> lo que genera y concede cada equipo, el árbitro y si es clásico.</p>
   <p><b>Marcados con IA</b> (Champions, Europa League, Conference League, Liga BetPlay y otros torneos sin estadísticas gratis): la proyección de goles usa estimaciones de entrada generadas por IA. No sustituye a un histórico verificable.</p>
   <p><b>Torneos:</b> cada liga aparece cuando tiene partidos y desaparece sola cuando termina.</p>
-  <p><b>Pesos actuales</b> (elegidos por la prueba con la temporada pasada): <span id="pesos"></span></p>
+  <p><b>Ajuste automático:</b> cada mes el bot se prueba con la temporada pasada y usa lo que mejor funciona.<span id="btline"></span> Pesos actuales: <span id="pesos"></span></p>
   <p><b>Probabilidad:</b> estimación del modelo, no garantía de acierto.</p>
   <p id="info"></p>
  </details>
@@ -236,7 +236,7 @@ function renderBt(){
     <h4>Por liga (destacado)</h4><div class="btr hd"><span>Liga</span><span>Partidos</span><b>Acierto</b></div>
     ${Object.entries(b.ligas||{}).map(([k,v])=>`<div class="btr"><span>${esc(k)}</span><span>${+v.n}</span><b>${+v.destacado}%</b></div>`).join('')}
    </div></section>`}
-function renderAcie(){renderBt();
+function renderAcie(){
   const t=META.track||{},rs=(t.recent||[]).filter(r=>L==="Todas"||r.liga===L);
   $('acie-t').textContent=t.total?`Resultados recientes · ${t.total} calificados`:'Resultados recientes';
   $('acie').innerHTML=rs.map(r=>{const[h,a]=String(r.score).split('-');return `<article class="m"><div class="when">${esc(r.date)} · ${esc(r.liga)}</div>
@@ -271,7 +271,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('.open-b');if(!b)
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));window.scrollTo(0,0)};
 $('upd').innerHTML='Actualizado<br>'+esc(META.updated);
-{const w=META.pesos||{};$('pesos').textContent=`casas de apuestas ${w.casas??'—'} % en el resultado, xG ${w.xg??'—'} % en la fuerza de los equipos y casas ${w.goles_casas??'—'} % en los goles totales.`}
+{const b=META.backtest;if(b&&b.n)$('btline').textContent=` En la última prueba (${b.n} partidos de ${b.temporada}) el favorito ganó el ${b.acierto_ganador} % y el destacado acertó el ${(b.destacados_total||{}).pct} %.`;
+ const w=META.pesos||{};$('pesos').textContent=`casas de apuestas ${w.casas??'—'} % en el resultado, xG ${w.xg??'—'} % en la fuerza de los equipos y casas ${w.goles_casas??'—'} % en los goles totales.`}
 $('src').innerHTML=Object.entries(META.sources||{}).map(([k,v])=>`<span class="${v.ok===true?'ok':v.ok===false?'ko':''}" title="${esc(v.detail)}"><i></i>${esc(k)}</span>`).join('');
 $('info').textContent='Partidos usados por liga: '+Object.entries(META.info||{}).map(([k,v])=>`${k} ${v.partidos}`).join(' · ');
 function show(){$('gate').style.display='none';$('app').hidden=false;$('nav').hidden=false;renderAll()}
