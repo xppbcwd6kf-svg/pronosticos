@@ -38,6 +38,41 @@
    "fecha": "2026-12-05",
    "hg": 2,
    "ag": 2
+  },
+  {
+   "home": "Bristol City",
+   "away": "Swansea",
+   "fecha": "2026-12-05",
+   "hg": 2,
+   "ag": 4
+  },
+  {
+   "home": "Middlesbrough",
+   "away": "Derby",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "home": "Bolton",
+   "away": "Blackburn",
+   "fecha": "2026-12-05",
+   "hg": 3,
+   "ag": 1
+  },
+  {
+   "home": "Chelsea",
+   "away": "Liverpool",
+   "fecha": "2026-12-05",
+   "hg": 3,
+   "ag": 0
+  },
+  {
+   "home": "Watford",
+   "away": "Millwall",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 2
   }
  ]
 }
