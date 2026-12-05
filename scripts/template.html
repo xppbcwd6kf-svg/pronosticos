@@ -71,6 +71,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mform .sv{background:var(--lime);color:var(--navy)}.mform .cn{background:#e3e8ee;color:var(--navy)}
 .editb{display:block;margin:10px auto 0;border:1.5px dashed var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px}
 .manual{display:block;text-align:center;font-size:12px;color:var(--mut);font-weight:700;margin-top:4px}
+.p3{display:grid;gap:8px;margin-top:12px}
+.p3r{display:grid;grid-template-columns:92px 64px minmax(0,1fr);align-items:center;gap:8px;background:var(--bg);border-radius:14px;padding:9px 12px}
+.p3r .k{font-weight:900;font-size:14px;color:var(--navy)}.p3r .v{font-weight:900;font-size:20px;text-align:center;color:var(--tx)}
+.p3r .l{font-size:13px;font-weight:700;color:var(--mut);text-align:right}.p3r .l b{color:var(--navy);display:block;font-size:13.5px}
+.mk{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 0;scrollbar-width:none}.mk::-webkit-scrollbar{display:none}
 .safe{text-align:center;font-size:13.5px;color:var(--mut);font-weight:700;margin-top:8px}.safe b{color:var(--navy)}
 .open-b{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;border:0;background:none;padding:12px 0 6px;font-weight:900;font-size:16px;color:var(--navy)}
 .open-b svg{transition:transform .2s}.m.open .open-b svg{transform:rotate(90deg)}
@@ -171,7 +176,7 @@ details{margin:8px 20px 20px;color:var(--mut);font-size:13.5px}summary{font-weig
   <div class="tools"><input class="search" id="q" type="search" placeholder="Buscar equipo…" autocomplete="off"><div class="days" id="days"></div></div>
   <div class="list" id="list"></div>
  </main>
- <main class="view" id="v-dest"><div class="sec-t">Las opciones más probables</div><div class="list" id="dest"></div></main>
+ <main class="view" id="v-dest"><div class="mk" id="mk"></div><div class="sec-t" id="dest-t">Las opciones más probables</div><div class="list" id="dest"></div></main>
  <main class="view" id="v-acie"><div id="bt"></div><div class="tools"><div class="days" id="adays"></div></div><div class="sec-t" id="acie-t">Resultados recientes</div><div class="list" id="acie"></div></main>
  <details id="how"><summary>Fuentes y cómo se calcula</summary>
   <div class="src" id="src"></div>
@@ -232,6 +237,7 @@ function card(m){
   <div class="pred"><small>Pronóstico:</small><b>${esc((m.pred_score||m.scores[0]).s.replace('-',' - '))}</b></div>
   <div class="probs"><i class="H" style="width:${+m.p[0]}%"></i><i class="D" style="width:${+m.p[1]}%"></i><i class="A" style="width:${+m.p[2]}%"></i></div>
   <div class="plab"><span>Local ${Math.round(m.p[0])}%</span><span>Empate ${Math.round(m.p[1])}%</span><span>Visita ${Math.round(m.p[2])}%</span></div>
+  ${p3(m)}
   <div class="conf"><span class="chip ${cc}">${cl}</span><span class="chip pk">⭐ ${esc(m.pick.label)} · ${+m.pick.p}%</span></div>
   ${m.safe?`<div class="safe">Más seguro: <b>${esc(m.safe.label)} · ${+m.safe.p}%</b></div>`:''}
   ${liveLink(m.home,m.away,m.ts)}
@@ -262,7 +268,14 @@ function renderTop(){
   $('days').innerHTML=[["Todos","Todos"],...days.map(d=>[d,d])].map(([k,t])=>`<button class="day${k===Dy?' on':''}" data-d="${esc(k)}">${esc(t)}</button>`).join('');
 }
 function renderList(){$('list').innerHTML=filtered().map(card).join('')||'<div class="empty">No hay partidos con ese filtro.</div>'}
-function renderDest(){$('dest').innerHTML=filtered().sort((a,b)=>b.pick.p-a.pick.p).slice(0,12).map(card).join('')||'<div class="empty">No hay partidos con ese filtro.</div>'}
+let MK="Todos";
+function mkScore(m){if(MK==="Goles")return goalLine(m).p;if(MK==="Córners"){const c=hasCounts(m)&&linePickJS(m.corners,'corners');return c?c.p:-1}
+  if(MK==="Tarjetas"){const k=hasCounts(m)&&linePickJS(m.cards,'cards');return k?k.p:-1}return m.pick.p}
+function renderDest(){
+  $('mk').innerHTML=["Todos","Goles","Córners","Tarjetas"].map(x=>`<button class="day${x===MK?' on':''}" data-mk="${x}">${{Todos:'⭐ Todos',Goles:'⚽ Goles','Córners':'🚩 Córners',Tarjetas:'🟨 Tarjetas'}[x]}</button>`).join('');
+  $('dest-t').textContent=MK==="Todos"?'Las opciones más probables':`Los pronósticos más claros de ${MK.toLowerCase()}`;
+  const fl=filtered().filter(m=>mkScore(m)>=0).sort((a,b)=>mkScore(b)-mkScore(a)).slice(0,15);
+  $('dest').innerHTML=fl.map(card).join('')||'<div class="empty">No hay partidos con ese filtro.</div>';}
 function skill(x,l){if(!x||!x.brier_promedio)return'';const g=(1-x.brier_modelo/x.brier_promedio)*100;
   const t=g>=3?'mejora claramente al promedio de la liga':g>=1?'mejora un poco al promedio de la liga':'casi no mejora al promedio de la liga: tómalo con cuidado';
   return `<h4>${esc(l)}</h4><p style="margin:0;color:#c9d6e4">El pronóstico ${t} (${g.toFixed(1)} % mejor).</p>`}
@@ -283,6 +296,15 @@ function renderBt(){
     ${Object.entries(b.ligas||{}).map(([k,v])=>`<div class="btr"><span>${esc(k)}</span><span>${+v.n}</span><b>${+v.destacado}%</b></div>`).join('')}
    </div></section>`}
 let AD="Todos";
+const LN={corners:[['o85',8.5],['o95',9.5],['o105',10.5]],cards:[['o35',3.5],['o45',4.5],['o55',5.5]]};
+function linePickJS(b,kind){if(!b)return null;let best=null;for(const[k,l] of LN[kind]){if(b[k]==null)continue;if(!best||Math.abs(b[k]-50)>Math.abs(best[2]-50))best=[k,l,b[k]]}
+  if(!best)return null;const over=best[2]>=50;return{label:`${over?'Más':'Menos'} de ${best[1]} ${kind==='corners'?'córners':'tarjetas'}`,p:Math.round(over?best[2]:100-best[2])}}
+function goalLine(m){const o=m.over25>=50;return{label:`${o?'Más':'Menos'} de 2.5 goles`,p:Math.round(o?m.over25:100-m.over25)}}
+function hasCounts(m){return m.counts_ok||m.counts_ia||m.counts_est}
+function p3(m){const g=goalLine(m),c=hasCounts(m)?linePickJS(m.corners,'corners'):null,k=hasCounts(m)?linePickJS(m.cards,'cards'):null;
+  const sc=(m.pred_score||m.scores[0]).s.replace('-',' - ');
+  const R=(ic,ttl,val,lp)=>`<div class="p3r"><span class="k">${ic} ${ttl}</span><span class="v">${val}</span><span class="l">${lp?`<b>${esc(lp.label)}</b>${+lp.p}%`:'Sin dato'}</span></div>`;
+  return `<div class="p3">${R('⚽','Goles',esc(sc),g)}${c?R('🚩','Córners',`${Math.round(m.corners.home)} - ${Math.round(m.corners.away)}`,c):''}${k?R('🟨','Tarjetas',`${Math.round(m.cards.home)} - ${Math.round(m.cards.away)}`,k):''}</div>`}
 function liveLink(home,away,ts){const now=Date.now(),t=ts*1000;
   if(!(t-3*3600e3<now&&now<t+3*3600e3))return'';   // desde 3 horas antes hasta 3 horas después del inicio
   const on=now>=t;const q=encodeURIComponent(`${home} vs ${away}`);
@@ -367,6 +389,7 @@ $('acie').addEventListener('click',e=>{const m=e.target.closest('.m');if(!m)retu
   const d=e.target.closest('[data-del]');if(d){e.preventDefault();delete MAN[d.dataset.del];try{localStorage.setItem('pron_res',JSON.stringify(MAN))}catch(_){}renderAcie();renderTop()}});
 $('acie').addEventListener('submit',e=>{e.preventDefault();const f=e.target,m=f.closest('.m');const v=n=>f.elements[n].value.trim();
   MAN[m.dataset.rid]={hg:v('hg'),ag:v('ag'),c:v('c'),k:v('k')};try{localStorage.setItem('pron_res',JSON.stringify(MAN))}catch(_){}renderAcie();renderTop()});
+$('mk').onclick=e=>{const b=e.target.closest('[data-mk]');if(b){MK=b.dataset.mk;renderDest()}};
 $('adays').onclick=e=>{const b=e.target.closest('.day');if(b){AD=b.dataset.ad;renderAcie()}};
 $('days').onclick=e=>{const b=e.target.closest('.day');if(b){Dy=b.dataset.d;renderAll()}};
 $('q').oninput=e=>{Q=e.target.value;renderTop();renderList();renderDest()};
