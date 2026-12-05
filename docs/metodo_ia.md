@@ -50,3 +50,25 @@ Las ligas nacionales ya traen sus números desde las fuentes de datos; ahí la I
 - Prioridad: primero los partidos de las próximas 48 horas y de las ligas más importantes (Premier, LaLiga, Serie A, Bundesliga, Ligue 1, Portugal, Países Bajos, Turquía, Championship), luego el resto. Unas 60 previas por corrida como máximo; las que falten se completan en los días siguientes.
 - Contenido (2 a 4 frases, hechos verificables): bajas confirmadas y dudas importantes, alineación o rotaciones probables, lo que se juega cada equipo, racha o dato clave, y la opinión de analistas cuando aporte (SportyTrader, previas de prensa). Si una baja cambia mucho el partido, dilo claramente ("sin su goleador titular").
 - Formato: `{"notas": [{"liga", "home", "away", "fecha": "AAAA-MM-DD", "nota"}]}`. Actualiza la previa si hay noticias nuevas y borra las de partidos que ya se jugaron.
+
+## 7. Directorio de fuentes recomendadas
+
+Consulta varias por partido y cruza lo que dicen. Solo para leer y resumir con tus palabras: no copies textos ni tablas.
+
+**Modelos con probabilidades (para contrastar tus números)**
+- Opta Analyst (theanalyst.com): predicciones del "supercomputador" de Opta, que combina cuotas y su ranking de poder; previas de Premier, Champions y otras.
+- Forebet, WinDrawWin, Foresportia (publica su histórico de aciertos), ClubElo (clubelo.com).
+
+**Previas y pronósticos de analistas (contexto y bajas)**
+- SportyTrader (sportytrader.com/es/pronosticos/futbol/hoy/), previas de Flashscore, Goal (goal.com/es/apuestas/pronosticos), Livetipsportal y la prensa deportiva de cada país.
+
+**Estadísticas, bajas y alineaciones**
+- FootyStats (goles, córners, tarjetas por equipo), Flashscore (forma, H2H, alineaciones), FBref y Understat (xG), WhoScored (alineaciones probables y lesionados), Transfermarkt (lesiones y sanciones), FotMob y Sofascore (alineaciones y estadísticas del partido), corner-stats.com (córners y árbitros), BeSoccer.
+
+**Cuotas**
+- Oddschecker, OddsPortal, BetExplorer.
+
+**Colombia**
+- Dimayor, Win Sports, Futbolred, El Espectador, El Tiempo, Promiedos (estadísticas por equipo, incluidas tarjetas).
+
+**Cómo pesar las fuentes:** las cuotas y los modelos serios (Opta, ClubElo) pesan más; los tipsters y previas sirven para bajas, alineaciones y contexto, no para los números. Si varias fuentes serias coinciden contra tu estimación, revísala. Si una baja importante aparece en dos fuentes confiables, menciónala en la nota.
