@@ -44,7 +44,11 @@
     2.2,
     2.3
    ],
-   "nota": "Fecha 14 entre dos equipos del fondo: Al Riyadh es 12.º con 12 puntos y −15 de diferencia de gol, y Al Hazem 15.º con 10 puntos (2-4-7). Al Hazem llega con un punto en sus últimos cinco partidos (LLDLL). El mercado favorece al local con un 46 %."
+   "nota": "Fecha 14 entre dos equipos del fondo: Al Riyadh es 12.º con 12 puntos y −15 de diferencia de gol, y Al Hazem 15.º con 10 puntos (2-4-7). Al Hazem llega con un punto en sus últimos cinco partidos (LLDLL). El mercado favorece al local con un 46 %.",
+   "resultado": {
+    "hg": 2,
+    "ag": 6
+   }
   },
   {
    "liga": "FA Cup",

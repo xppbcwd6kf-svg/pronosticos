@@ -253,6 +253,55 @@
    "fecha": "2026-12-05",
    "hg": 2,
    "ag": 1
+  },
+  {
+   "home": "Wolves",
+   "away": "Southampton",
+   "fecha": "2026-12-05",
+   "hg": 4,
+   "ag": 1
+  },
+  {
+   "home": "Aberdeen",
+   "away": "Dundee United",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "home": "Celtic",
+   "away": "St Johnstone",
+   "fecha": "2026-12-05",
+   "hg": 5,
+   "ag": 1
+  },
+  {
+   "home": "Dundee",
+   "away": "Falkirk",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "home": "Motherwell",
+   "away": "Kilmarnock",
+   "fecha": "2026-12-05",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "home": "Aalesund",
+   "away": "Bodo/Glimt",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 4
+  },
+  {
+   "home": "Csikszereda M. Ciuc",
+   "away": "FC Arges",
+   "fecha": "2026-12-05",
+   "hg": 0,
+   "ag": 0
   }
  ]
 }
