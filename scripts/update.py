@@ -503,6 +503,14 @@ def update_history(preds, results):
     last30 = [h for h in done if h["ts"] > now - 30 * 86400]
     summary = {k: rate(last30, f"hit_{k}") for k in ("pick", "safe", "1x2", "o25", "btts")}
     recent = []
+    # partidos ya jugados que esperan resultado (para que la pestaña no quede vacía mientras llega el marcador)
+    pending = sorted((h for h in hist.values() if not h.get("result") and now - 3 * 86400 < h["ts"] < now - 2 * 3600),
+                     key=lambda h: -h["ts"])
+    for h in pending[:30]:
+        t = datetime.fromtimestamp(h["ts"], TZ)
+        recent.append(dict(liga=h["liga"], home=h["home"], away=h["away"], date=f"{t.day}/{t.month}", score=None,
+                           pick=h["pick"]["label"], pp=h["pick"]["p"], hit=None, pending=True,
+                           safe=(h.get("safe") or {}).get("label"), sp=(h.get("safe") or {}).get("p"), hit_safe=None))
     for h in done[:25]:
         t = datetime.fromtimestamp(h["ts"], TZ)
         recent.append(dict(liga=h["liga"], home=h["home"], away=h["away"], date=f"{t.day}/{t.month}",
