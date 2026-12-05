@@ -394,13 +394,6 @@
    "hora": "12:30"
   },
   {
-   "liga": "Premier League",
-   "home": "Tottenham",
-   "away": "Brighton",
-   "fecha": "2026-12-05",
-   "hora": "12:30"
-  },
-  {
    "liga": "LaLiga",
    "home": "Villarreal",
    "away": "Sociedad",
@@ -516,6 +509,13 @@
    "liga": "Ligue 1",
    "home": "Strasbourg",
    "away": "Lorient",
+   "fecha": "2026-12-05",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Ligue 1",
+   "home": "Paris SG",
+   "away": "Le Mans",
    "fecha": "2026-12-05",
    "hora": "14:45"
   },
