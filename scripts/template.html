@@ -124,6 +124,14 @@ details{margin:8px 20px 20px;color:var(--mut);font-size:13.5px}summary{font-weig
 .nav div{grid-template-columns:repeat(4,1fr)!important}.nav button{font-size:13px!important;flex-direction:column;gap:2px!important;padding:8px 4px!important;border-radius:16px!important}
 .btp{margin:16px;background:var(--navy);color:#fff;border-radius:22px;padding:16px}
 .btp h3{margin:0;color:var(--lime);font-size:18px;font-weight:900}.btp p{margin:4px 0 12px;color:#c9d6e4;font-size:13.5px}
+.btp .lead{color:#fff;font-size:14.5px;margin:6px 0 12px}.btp .lead b{color:var(--lime)}
+.m3g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.m3{background:var(--navy2);border-radius:14px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.m3 .ic{font-size:18px}.m3 b{font-size:24px;font-weight:900;color:var(--lime);line-height:1.1}.m3 .l{font-size:13px;font-weight:800;color:#fff}
+.m3 .bar{width:100%;height:6px;border-radius:6px;background:rgba(255,255,255,.12);margin:4px 0 2px;overflow:hidden}.m3 .bar i{display:block;height:100%;background:var(--lime);border-radius:6px}
+.m3 small{font-size:11.5px;color:#c9d6e4}.m3.off b{color:#7f93a8}
+.btp .sm{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:13px;color:#c9d6e4}.btp .sm b{color:#fff}
+.btp .nt{margin:10px 0 0;font-size:12px;color:#9fb2c6}
 .btg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .btg div{background:var(--navy2);border-radius:14px;padding:10px 12px}.btg b{display:block;font-size:24px;font-weight:900;color:var(--lime)}.btg span{font-size:12.5px;color:#c9d6e4}
 .btl{margin-top:12px;font-size:13px}.btl h4{margin:10px 0 6px;font-size:13.5px;color:var(--lime)}
@@ -337,9 +345,16 @@ function renderAcie(){
   const rs=REC.filter(r=>(L==="Todas"||r.liga===L)&&(AD==="Todos"||r.day===AD));
   const S=JSON.parse(JSON.stringify(t.summary||{}));
   REC.filter(r=>r.manual).forEach(r=>{const add=(k,v)=>{if(v==null)return;const x=S[k]||(S[k]={n:0,pct:0});const hits=Math.round((x.pct||0)*x.n/100)+(v?1:0);x.n+=1;x.pct=Math.round(hits*100/x.n)};
-    add('pick',r.hit);add('safe',r.hit_safe);add('o25',r._o25);add('1x2',r._fav);add('corners',r.three&&r.three.corners&&r.three.corners.hit);add('cards',r.three&&r.three.cards&&r.three.cards.hit)});const tl=(k,l)=>{const x=S[k]||{};return x.n?`<div><b>${+x.pct}%</b><span>${l} · ${+x.n}</span></div>`:''};
-  const sumH=[tl('pick','⭐ Principal'),tl('safe','Más seguro'),tl('o25','⚽ Goles 2.5'),tl('corners','🚩 Córners'),tl('cards','🟨 Tarjetas'),tl('1x2','Ganador')].join('');
-  $('bt').innerHTML=sumH?`<section class="btp" style="margin:16px 16px 0"><h3>Aciertos de los últimos 30 días</h3><div class="btg">${sumH}</div></section>`:'';
+    add('pick',r.hit);add('safe',r.hit_safe);add('o25',r._o25);add('1x2',r._fav);add('corners',r.three&&r.three.corners&&r.three.corners.hit);add('cards',r.three&&r.three.cards&&r.three.cards.hit)});const hitsOf=x=>Math.round((x.pct||0)*x.n/100);
+  const big=(k,ic,l)=>{const x=S[k]||{};return x.n?`<div class="m3"><span class="ic">${ic}</span><b>${+x.pct}%</b><span class="l">${l}</span><div class="bar"><i style="width:${+x.pct}%"></i></div><small>${hitsOf(x)} de ${+x.n}</small></div>`
+    :`<div class="m3 off"><span class="ic">${ic}</span><b>—</b><span class="l">${l}</span><div class="bar"></div><small>Aún sin partidos</small></div>`};
+  const sm=(k,l)=>{const x=S[k]||{};return x.n?`<span><b>${+x.pct}%</b> ${l}</span>`:''};
+  const pk=S.pick||{};
+  const sumH=pk.n?`<p class="lead">Se calificaron <b>${+pk.n} ${pk.n===1?'partido':'partidos'}</b>: el pronóstico principal acertó <b>${hitsOf(pk)}</b> (${+pk.pct} %).</p>
+    <div class="m3g">${big('o25','⚽','Goles')}${big('corners','🚩','Córners')}${big('cards','🟨','Tarjetas')}</div>
+    <div class="sm">${[sm('pick','⭐ Principal'),sm('safe','🛡️ Más seguro'),sm('1x2','🏆 Ganador')].join('')}</div>
+    ${pk.n<30?'<p class="nt">Todavía son pocos partidos: el porcentaje se vuelve confiable a partir de unos 30.</p>':''}`:'';
+  $('bt').innerHTML=sumH?`<section class="btp" style="margin:16px 16px 0"><h3>Aciertos de los últimos 30 días</h3>${sumH}</section>`:'';
   $('acie-t').textContent=t.total?`Resultados recientes · ${t.total} calificados`:'Resultados recientes · los resultados se completan cada mañana';
   $('acie').innerHTML=rs.map(r=>{const id=esc(rid(r));if(r.pending)return `<article class="m" data-rid="${id}"><div class="when">${esc(r.day||r.date)}${r.hour?' · '+esc(r.hour):''} · ${esc(r.liga)}</div>
    <div class="teams"><div class="tm">${badge(r.home)}<div>${esc(r.home)}</div></div><div class="vs">vs</div><div class="tm r">${badge(r.away)}<div>${esc(r.away)}</div></div></div>
