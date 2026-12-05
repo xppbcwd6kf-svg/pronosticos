@@ -58,6 +58,28 @@ class MatchAnalysisTest(unittest.TestCase):
         self.assertIn("estimaciones de IA", dict(p["analysis"])["Base del análisis"])
         self.assertNotIn(p["pick"]["key"], {"c85", "c95", "uc105", "k35", "k45", "uk55"})
 
+    def test_ai_corners_are_shown_but_never_picked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ia.json"
+            path.write_text(json.dumps({"partidos": [
+                dict(liga="Champions League", home="Azules", away="Rojos", fecha="2026-12-05", xg=[1.4, 1.1],
+                     corners=[6, 5], cards=[2, 2], nota="Fase liga, jornada 6."),
+            ]}))
+            with patch.object(update, "IA_FILES", [path]), patch.object(update.model, "now_ts", return_value=0):
+                predictions, _ = update.ia_matches()
+        p = predictions[0]
+        self.assertTrue(p["counts_ia"])
+        self.assertFalse(p["counts_ok"])
+        sections = dict(p["analysis"])
+        self.assertEqual(sections["Contexto"], "Fase liga, jornada 6.")
+        self.assertIn("orientativo", sections["Córners y tarjetas (estimación IA)"])
+        self.assertNotIn(p["pick"]["key"], {"c85", "c95", "uc105", "k35", "k45", "uk55"})
+
+    def test_market_disagreement_is_reported(self):
+        m = dict(self.match, src={"model": [60, 22, 18], "market": [45, 28, 27]})
+        sections = dict(analysis.describe(m))
+        self.assertIn("60 % contra 45 %", sections["Modelo contra casas de apuestas"])
+
     def test_generate_html_without_live_fixtures(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

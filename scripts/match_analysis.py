@@ -31,11 +31,18 @@ def describe(match, rows=(), as_of=None):
 
     goals = f"Goles proyectados: {h} {n(xh)}, {a} {n(xa)}."
     if match.get("ia"):
-        return [
-            ("Base del análisis", "La proyección parte de estimaciones de IA y no está respaldada por el modelo histórico de esta competición."),
-            ("Goles proyectados", goals),
-            ("Datos insuficientes", "No hay respaldo histórico verificado para mostrar probabilidades de córners o tarjetas."),
-        ]
+        out = []
+        if match.get("nota"):
+            out.append(("Contexto", match["nota"]))
+        out.append(("Base del análisis", "La proyección parte de estimaciones de IA con información pública; esta competición no tiene histórico gratuito para el modelo."))
+        out.append(("Goles proyectados", f"{h} {n(xh)}, {a} {n(xa)}."))
+        if match.get("counts_ia"):
+            c, k = match["corners"], match["cards"]
+            out.append(("Córners y tarjetas (estimación IA)",
+                        f"Alrededor de {n(c['total'])} córners y {n(k['total'])} tarjetas. Es orientativo: no entra en los destacados."))
+        else:
+            out.append(("Datos insuficientes", "No hay respaldo histórico verificado para mostrar probabilidades de córners o tarjetas."))
+        return out
 
     cutoff = match["ts"] if as_of is None else min(as_of, match["ts"])
     left, right = recent_split(rows, h, a, cutoff)
@@ -61,6 +68,25 @@ def describe(match, rows=(), as_of=None):
             team = h if i == 0 else a
             sections.append(("Señales distintas",
                              f"Para la victoria de {team}, el modelo estima {model[i]} % y Elo {elo[i]} %."))
-    if not match.get("counts_ok"):
+    market = src.get("market")
+    if model and market:
+        i = max((0, 2), key=lambda i: abs(model[i] - market[i]))
+        if abs(model[i] - market[i]) >= 8:
+            team = h if i == 0 else a
+            more = "más" if model[i] > market[i] else "menos"
+            sections.append(("Modelo contra casas de apuestas",
+                             f"El modelo le da {more} opciones a {team} que las casas: {model[i]} % contra {market[i]} %."))
+    if match.get("counts_ok"):
+        c, k = match["corners"], match["cards"]
+        extra = ""
+        rf = match.get("ref_factor") or 1
+        if match.get("ref") and rf >= 1.08:
+            extra = f" El árbitro {match['ref']} suele sacar más tarjetas que el promedio."
+        elif match.get("ref") and rf <= 0.92:
+            extra = f" El árbitro {match['ref']} suele sacar menos tarjetas que el promedio."
+        sections.append(("Córners y tarjetas", f"Se proyectan {n(c['total'])} córners y {n(k['total'])} tarjetas.{extra}"))
+    else:
         sections.append(("Datos insuficientes", "La muestra disponible no respalda pronósticos de córners o tarjetas."))
+    if match.get("derby"):
+        sections.append(("Clásico", "Los clásicos suelen ser más cerrados y con más tarjetas."))
     return sections

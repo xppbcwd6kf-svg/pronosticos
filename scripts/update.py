@@ -280,7 +280,18 @@ def ia_matches():
                      scores=[dict(s=f"{i}-{j}", p=round(float(v) * 100, 1)) for v, i, j in flat],
                      counts_ok=False, form=[[], []],
                      src={"model": None, "market": None, "elo": None, "ia": [round(pH * 100), round(pD * 100), round(pA * 100)]},
-                     ia=True)
+                     ia=True, nota=m.get("nota"))
+            try:  # córners y tarjetas de la IA: se muestran como orientación, no entran en los destacados
+                ch, ca = (float(x) for x in m["corners"])
+                kh, ka = (float(x) for x in m["cards"])
+                if all(np.isfinite(x) and x >= 0 for x in (ch, ca, kh, ka)):
+                    ct, kt = ch + ca, kh + ka
+                    nb = lambda mean, line, d: round(model.nb_over(mean, line, d) * 100)
+                    p.update(counts_ia=True,
+                             corners=dict(total=round(ct, 1), home=ch, away=ca, o85=nb(ct, 8.5, 1.35), o95=nb(ct, 9.5, 1.35), o105=nb(ct, 10.5, 1.35)),
+                             cards=dict(total=round(kt, 1), home=kh, away=ka, o35=nb(kt, 3.5, 1.3), o45=nb(kt, 4.5, 1.3), o55=nb(kt, 5.5, 1.3)))
+            except (KeyError, TypeError, ValueError):
+                pass
             p["analysis"] = match_analysis.describe(p)
             p["pick"] = best_pick(p)
             preds.append(p)

@@ -170,7 +170,7 @@ function badge(n){const[c1,c2,pt]=kitOf(n),id='k'+(kitN++);let o='';
    <path d="M23 7 Q32 15 41 7" fill="none" stroke="${c2==='#ffffff'&&c1==='#ffffff'?'#0b2a4a':c2}" stroke-width="2.5"/>
    <path d="${SHIRT}" fill="none" stroke="rgba(11,42,74,.28)" stroke-width="1.2" stroke-linejoin="round"/></svg>`}
 function frm(f){return f&&f.length?`<div class="frm">${f.slice().reverse().map(x=>`<i class="${esc(x)}"></i>`).join('')}</div>`:''}
-function conf(p){return p>=75?['Prob. alta','']:p>=62?['Prob. media','mid']:['Prob. baja','low']}
+function conf(p){return p>=75?['Probabilidad alta','']:p>=62?['Probabilidad media','mid']:['Probabilidad baja','low']}
 function row(l,v){return `<div class="row${v>=65?' hi':''}"><span>${esc(l)}</span><div class="tr"><i style="width:${+v}%"></i></div><b>${+v}%</b></div>`}
 function teams(m){return `<div class="teams"><div class="tm">${badge(m.home)}<div>${esc(m.home)}${frm(m.form&&m.form[0])}</div></div><div class="vs">vs</div><div class="tm r">${badge(m.away)}<div>${esc(m.away)}${frm(m.form&&m.form[1])}</div></div></div>`}
 function card(m){
@@ -190,8 +190,8 @@ function card(m){
     <div class="cmp"><div class="hd"></div><div class="hd">Local</div><div class="hd">Empate</div><div class="hd">Visita</div>${cm('model','Modelo')}${cm('market','Casas')}${cm('elo','Elo')}${cm('ia','IA')}</div></div>
    <div class="blk"><h4>Goles <span>esperados ${+m.xg[0]} – ${+m.xg[1]}</span></h4>${row('Más de 1.5',m.over15)}${row('Más de 2.5',m.over25)}${row('Más de 3.5',m.over35)}${row('Ambos anotan',m.btts)}
     <div class="scores">${m.scores.map(x=>`<div><b>${esc(x.s)}</b>${+x.p}%</div>`).join('')}</div></div>
-   ${m.counts_ok?`<div class="blk"><h4>Córners <span>≈ ${+m.corners.home} – ${+m.corners.away}</span></h4>${row('Más de 8.5',m.corners.o85)}${row('Más de 9.5',m.corners.o95)}${row('Más de 10.5',m.corners.o105)}</div>
-   <div class="blk"><h4>Tarjetas <span>≈ ${+m.cards.home} – ${+m.cards.away}</span></h4>${row('Más de 3.5',m.cards.o35)}${row('Más de 4.5',m.cards.o45)}${row('Más de 5.5',m.cards.o55)}
+   ${m.counts_ok||m.counts_ia?`<div class="blk"><h4>Córners${m.counts_ia?' (IA)':''} <span>≈ ${+m.corners.home} – ${+m.corners.away}</span></h4>${row('Más de 8.5',m.corners.o85)}${row('Más de 9.5',m.corners.o95)}${row('Más de 10.5',m.corners.o105)}</div>
+   <div class="blk"><h4>Tarjetas${m.counts_ia?' (IA)':''} <span>≈ ${+m.cards.home} – ${+m.cards.away}</span></h4>${row('Más de 3.5',m.cards.o35)}${row('Más de 4.5',m.cards.o45)}${row('Más de 5.5',m.cards.o55)}
     ${m.ref?`<div class="row"><span>Árbitro: ${esc(m.ref)}</span><span></span><b>${m.ref_factor>=1.08?'Estricto':m.ref_factor<=0.92?'Permisivo':'Normal'}</b></div>`:''}</div>`:''}
   </div>
   <div class="foot"><span>${esc(m.liga)}${m.ia?' · <span class="tag-ia">IA</span>':''}${m.derby?' · <span class="tag-dz">Clásico</span>':''}</span><b>${(m.xg[0]+m.xg[1]).toFixed(1)} goles esp.</b></div>
