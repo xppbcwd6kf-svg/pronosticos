@@ -59,10 +59,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chip.pk{background:#fff;border:1.5px solid var(--navy);color:var(--navy)}
 .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .tri div{background:var(--bg);border-radius:14px;padding:9px 8px;text-align:center;font-size:12.5px;color:var(--mut);font-weight:700;line-height:1.3}
-.tri b{display:block;color:var(--navy);font-size:13px;font-weight:900}.tri .rl{font-size:15px;color:var(--tx);font-weight:900;margin-top:2px}
+.tri b{display:block;color:var(--navy);font-size:13px;font-weight:900}.tri div .rl{background:none;padding:0;font-size:15px;color:var(--tx);font-weight:900;margin-top:2px}
 .tri .ok{background:#eaf9d6}.tri .no{background:#fde2e3}
 .live{display:flex;justify-content:center;margin-top:10px}.live a{display:inline-flex;align-items:center;gap:6px;background:#e5484d;color:#fff;text-decoration:none;font-weight:800;font-size:14px;border-radius:999px;padding:8px 16px}
 .live a.soon{background:var(--navy)}
+.mform{display:none;margin-top:10px;background:var(--bg);border-radius:16px;padding:12px}.m.edit .mform{display:block}
+.mform .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mform label{font-size:12.5px;font-weight:800;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+.mform input{font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);font-family:inherit;width:100%}
+.mform .bt{display:flex;gap:8px;margin-top:10px}.mform button{flex:1;border:0;border-radius:12px;padding:11px;font-weight:900;font-size:15px}
+.mform .sv{background:var(--lime);color:var(--navy)}.mform .cn{background:#e3e8ee;color:var(--navy)}
+.editb{display:block;margin:10px auto 0;border:1.5px dashed var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px}
+.manual{display:block;text-align:center;font-size:12px;color:var(--mut);font-weight:700;margin-top:4px}
 .safe{text-align:center;font-size:13.5px;color:var(--mut);font-weight:700;margin-top:8px}.safe b{color:var(--navy)}
 .open-b{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;border:0;background:none;padding:12px 0 6px;font-weight:900;font-size:16px;color:var(--navy)}
 .open-b svg{transition:transform .2s}.m.open .open-b svg{transform:rotate(90deg)}
@@ -279,6 +287,18 @@ function liveLink(home,away,ts){const now=Date.now(),t=ts*1000;
   if(!(t-3*3600e3<now&&now<t+3*3600e3))return'';   // desde 3 horas antes hasta 3 horas después del inicio
   const on=now>=t;const q=encodeURIComponent(`${home} vs ${away}`);
   return `<div class="live"><a class="${on?'':'soon'}" href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">${on?'🔴 Ver en vivo':'📺 Seguir el partido'}</a></div>`}
+let MAN={};try{MAN=JSON.parse(localStorage.getItem('pron_res')||'{}')}catch(e){}
+const rid=r=>`${r.home}|${r.away}|${r.day}`;
+function gradeJS(key,hg,ag,c,k){const t=hg+ag;const G={win_h:hg>ag,win_a:ag>hg,dc_h:hg>=ag,dc_a:ag>=hg,o15:t>1.5,o25:t>2.5,u25:t<2.5,u35:t<3.5,
+  btts:hg>0&&ag>0,nobtts:!(hg>0&&ag>0)};if(c!=null)Object.assign(G,{c85:c>8.5,c95:c>9.5,uc105:c<10.5});if(k!=null)Object.assign(G,{k35:k>3.5,k45:k>4.5,uk55:k<5.5});
+  return key in G?G[key]:null}
+function applyManual(r){const m=MAN[rid(r)];if(!r.pending||!m||!r.g)return r;const g=r.g,hg=+m.hg,ag=+m.ag,c=m.c===''||m.c==null?null:+m.c,k=m.k===''||m.k==null?null:+m.k;
+  const lh=(l,v)=>l&&l[0]!=null&&v!=null?((v>l[0])===!!l[1]):null;const real=hg>ag?0:hg===ag?1:2;
+  const t=JSON.parse(JSON.stringify(r.three||{}));
+  if(t.goles)Object.assign(t.goles,{real:hg+ag,hit:(g.o25>=50)===(hg+ag>2.5)});
+  if(t.corners)Object.assign(t.corners,{real:c,hit:lh(g.cl,c)});if(t.cards)Object.assign(t.cards,{real:k,hit:lh(g.kl,k)});
+  return Object.assign({},r,{pending:false,manual:true,score:`${hg}-${ag}`,hit:gradeJS(g.pk,hg,ag,c,k),hit_safe:g.sk?gradeJS(g.sk,hg,ag,c,k):null,three:t,
+    _o25:(g.o25>=50)===(hg+ag>2.5),_fav:g.fav===real})}
 function tri(t){if(!t)return'';const it=(x,ttl)=>{if(!x)return `<div><b>${ttl}</b>Sin pronóstico</div>`;
   const ic=x.hit===true?'✓':x.hit===false?'✗':'⏳';const cl=x.hit===true?'ok':x.hit===false?'no':'';
   return `<div class="${cl}"><b>${ttl} ${ic}</b>${esc(x.label)} · ${+x.p}%<div class="rl">${x.real!=null?'Real: '+(+x.real):(x.exp!=null?'Esp. '+(+x.exp):'')}</div></div>`};
@@ -288,24 +308,34 @@ function renderAcie(){
   const lbl=d=>{const n=new Date();const DI=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"],ME=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
     const f=x=>`${DI[x.getDay()]} ${x.getDate()} ${ME[x.getMonth()]}`;const y=new Date(n);y.setDate(n.getDate()-1);
     return d===f(n)?'Hoy':d===f(y)?'Ayer':d};
-  const days=[...new Set((t.recent||[]).map(r=>r.day).filter(Boolean))];
+  const REC=(t.recent||[]).map(applyManual);
+  const days=[...new Set(REC.map(r=>r.day).filter(Boolean))];
   if(AD!=="Todos"&&!days.includes(AD))AD="Todos";
   $('adays').innerHTML=days.length?[["Todos","Todos"],...days.map(d=>[d,lbl(d)])].map(([k,x])=>`<button class="day${k===AD?' on':''}" data-ad="${esc(k)}">${esc(x)}</button>`).join(''):'';
-  const rs=(t.recent||[]).filter(r=>(L==="Todas"||r.liga===L)&&(AD==="Todos"||r.day===AD));
-  const S=t.summary||{};const tl=(k,l)=>{const x=S[k]||{};return x.n?`<div><b>${+x.pct}%</b><span>${l} · ${+x.n}</span></div>`:''};
+  const rs=REC.filter(r=>(L==="Todas"||r.liga===L)&&(AD==="Todos"||r.day===AD));
+  const S=JSON.parse(JSON.stringify(t.summary||{}));
+  REC.filter(r=>r.manual).forEach(r=>{const add=(k,v)=>{if(v==null)return;const x=S[k]||(S[k]={n:0,pct:0});const hits=Math.round((x.pct||0)*x.n/100)+(v?1:0);x.n+=1;x.pct=Math.round(hits*100/x.n)};
+    add('pick',r.hit);add('safe',r.hit_safe);add('o25',r._o25);add('1x2',r._fav);add('corners',r.three&&r.three.corners&&r.three.corners.hit);add('cards',r.three&&r.three.cards&&r.three.cards.hit)});const tl=(k,l)=>{const x=S[k]||{};return x.n?`<div><b>${+x.pct}%</b><span>${l} · ${+x.n}</span></div>`:''};
   const sumH=[tl('pick','⭐ Principal'),tl('safe','Más seguro'),tl('o25','⚽ Goles 2.5'),tl('corners','🚩 Córners'),tl('cards','🟨 Tarjetas'),tl('1x2','Ganador')].join('');
   $('bt').innerHTML=sumH?`<section class="btp" style="margin:16px 16px 0"><h3>Aciertos de los últimos 30 días</h3><div class="btg">${sumH}</div></section>`:'';
   $('acie-t').textContent=t.total?`Resultados recientes · ${t.total} calificados`:'Resultados recientes · los resultados se completan cada mañana';
-  $('acie').innerHTML=rs.map(r=>{if(r.pending)return `<article class="m"><div class="when">${esc(r.day||r.date)}${r.hour?' · '+esc(r.hour):''} · ${esc(r.liga)}</div>
+  $('acie').innerHTML=rs.map(r=>{const id=esc(rid(r));if(r.pending)return `<article class="m" data-rid="${id}"><div class="when">${esc(r.day||r.date)}${r.hour?' · '+esc(r.hour):''} · ${esc(r.liga)}</div>
    <div class="teams"><div class="tm">${badge(r.home)}<div>${esc(r.home)}</div></div><div class="vs">vs</div><div class="tm r">${badge(r.away)}<div>${esc(r.away)}</div></div></div>
    <div class="real" style="font-size:18px"><span class="pts" style="background:#eef1f4;color:var(--mut)">⏳ Esperando resultado</span></div>${r.ts?liveLink(r.home,r.away,r.ts):''}
    <div class="pred"><small>Pronóstico:</small><span style="font-weight:800">${esc(r.pick)} · ${+r.pp}%</span></div>
-   ${r.safe?`<div class="safe">Más seguro: <b>${esc(r.safe)} · ${+r.sp}%</b></div>`:''}${tri(r.three)}</article>`;
+   ${r.safe?`<div class="safe">Más seguro: <b>${esc(r.safe)} · ${+r.sp}%</b></div>`:''}${tri(r.three)}
+   ${r.g?`<button class="editb">✏️ Ingresar resultado</button>
+   <form class="mform"><div class="g"><label>Goles ${esc(r.home)}<input name="hg" type="number" min="0" max="20" inputmode="numeric" required></label>
+   <label>Goles ${esc(r.away)}<input name="ag" type="number" min="0" max="20" inputmode="numeric" required></label>
+   <label>Córners (total)<input name="c" type="number" min="0" max="40" inputmode="numeric" placeholder="Opcional"></label>
+   <label>Tarjetas (total)<input name="k" type="number" min="0" max="20" inputmode="numeric" placeholder="Opcional"></label></div>
+   <div class="bt"><button type="button" class="cn">Cancelar</button><button class="sv">Guardar</button></div></form>`:''}</article>`;
    const[h,a]=String(r.score).split('-');return `<article class="m"><div class="when">${esc(r.day||r.date)}${r.hour?' · '+esc(r.hour):''} · ${esc(r.liga)}</div>
    <div class="teams"><div class="tm">${badge(r.home)}<div>${esc(r.home)}</div></div><div class="vs">vs</div><div class="tm r">${badge(r.away)}<div>${esc(r.away)}</div></div></div>
    <div class="real">${esc(h)} - ${esc(a)} <span class="pts${r.hit===false?' no':''}">${r.hit===true?'✓ Acertó':r.hit===false?'✗ Falló':'Sin dato'}</span></div>
    <div class="pred"><small>Pronóstico:</small><span style="font-weight:800">${esc(r.pick)} · ${+r.pp}%</span></div>
-   ${r.safe?`<div class="safe">Más seguro: <b>${esc(r.safe)} · ${+r.sp}%</b> ${r.hit_safe===true?'✓':r.hit_safe===false?'✗':''}</div>`:''}${tri(r.three)}</article>`}).join('')
+   ${r.safe?`<div class="safe">Más seguro: <b>${esc(r.safe)} · ${+r.sp}%</b> ${r.hit_safe===true?'✓':r.hit_safe===false?'✗':''}</div>`:''}${tri(r.three)}
+   ${r.manual?`<span class="manual">Resultado ingresado a mano en este celular · <a href="#" data-del="${id}">corregir</a></span>`:''}</article>`}).join('')
    ||'<div class="empty">Aquí verás qué tanto acierta el bot. Se llena solo a medida que se juegan los partidos pronosticados.</div>'}
 function ligasOrd(){const ORD=["Champions League","Europa League","Conference League","Premier League","LaLiga","Serie A","Bundesliga","Ligue 1","Liga BetPlay","Liga Portugal","Eredivisie","Süper Lig","Championship","2. Bundesliga","Serie B","Ligue 2"];
   return [...new Set(D.map(m=>m.liga))].sort((a,b)=>(ORD.indexOf(a)+99)%99-(ORD.indexOf(b)+99)%99||a.localeCompare(b))}
@@ -331,6 +361,12 @@ $('v-home').onclick=e=>{const lg=e.target.closest('.lg'),t=e.target.closest('.ti
   else if(t.dataset.go==='v-part'){L="Todas";Dy="Todos";renderAll()}
   go(t.dataset.go)};
 $('pills').onclick=e=>{const b=e.target.closest('.pill');if(b){L=b.dataset.l;renderAll()}};
+$('acie').addEventListener('click',e=>{const m=e.target.closest('.m');if(!m)return;
+  if(e.target.closest('.editb')){m.classList.add('edit');const i=m.querySelector('input');if(i)i.focus()}
+  if(e.target.closest('.cn'))m.classList.remove('edit');
+  const d=e.target.closest('[data-del]');if(d){e.preventDefault();delete MAN[d.dataset.del];try{localStorage.setItem('pron_res',JSON.stringify(MAN))}catch(_){}renderAcie();renderTop()}});
+$('acie').addEventListener('submit',e=>{e.preventDefault();const f=e.target,m=f.closest('.m');const v=n=>f.elements[n].value.trim();
+  MAN[m.dataset.rid]={hg:v('hg'),ag:v('ag'),c:v('c'),k:v('k')};try{localStorage.setItem('pron_res',JSON.stringify(MAN))}catch(_){}renderAcie();renderTop()});
 $('adays').onclick=e=>{const b=e.target.closest('.day');if(b){AD=b.dataset.ad;renderAcie()}};
 $('days').onclick=e=>{const b=e.target.closest('.day');if(b){Dy=b.dataset.d;renderAll()}};
 $('q').oninput=e=>{Q=e.target.value;renderTop();renderList();renderDest()};

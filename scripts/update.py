@@ -460,6 +460,14 @@ def hkey(code, home, away, ts):
     return f"{code}|{datetime.fromtimestamp(ts, TZ).date()}|{home}|{away}"
 
 
+def keys_for_phone(h):
+    """Lo necesario para que la app califique en el celular un resultado ingresado a mano."""
+    c, k = h.get("corners") or {}, h.get("cards") or {}
+    return dict(pk=h["pick"]["key"], sk=(h.get("safe") or {}).get("key"), o25=h.get("over25"),
+                cl=[c.get("line"), c.get("over")] if c else None, kl=[k.get("line"), k.get("over")] if k else None,
+                fav=max(range(3), key=lambda i: h["p"][i]))
+
+
 def three(h):
     """Goles, córners y tarjetas de un partido del historial: lo pronosticado, lo real y si acertó."""
     r = h.get("result") or {}
@@ -568,7 +576,7 @@ def update_history(preds, results):
                            day=f"{DIAS[t.weekday()]} {t.day} {MESES[t.month - 1]}", hour=hour(t), score=None,
                            pick=h["pick"]["label"], pp=h["pick"]["p"], hit=None, pending=True,
                            safe=(h.get("safe") or {}).get("label"), sp=(h.get("safe") or {}).get("p"), hit_safe=None,
-                           three=three(h)))
+                           three=three(h), g=keys_for_phone(h)))
     for h in done[:80]:
         t = datetime.fromtimestamp(h["ts"], TZ)
         recent.append(dict(liga=h["liga"], home=h["home"], away=h["away"], date=f"{t.day}/{t.month}", ts=h["ts"],
