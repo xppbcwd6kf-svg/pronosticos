@@ -165,6 +165,36 @@
    "ganador": 43.3
   }
  },
+ "goles_fuente": {
+  "scores": {
+   "modelo": 1.8652,
+   "casas": 1.8051
+  },
+  "best": "casas",
+  "n": 4455
+ },
+ "acierto_btts_casas": 55.6,
+ "conteos": {
+  "corners": {
+   "scores": {
+    "simple": 0.2404,
+    "equipos": 0.2452,
+    "promedio": 0.2415
+   },
+   "best": "simple",
+   "mejora": 0.5
+  },
+  "cards": {
+   "scores": {
+    "simple": 0.2189,
+    "equipos": 0.2219,
+    "promedio": 0.2253
+   },
+   "best": "simple",
+   "mejora": 2.8
+  },
+  "n": 4455
+ },
  "c95": {
   "n": 4455,
   "brier_modelo": 0.2494,
