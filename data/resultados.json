@@ -197,6 +197,62 @@
    "fecha": "2026-12-05",
    "hg": 1,
    "ag": 2
+  },
+  {
+   "home": "Cardiff",
+   "away": "Lincoln",
+   "fecha": "2026-12-05",
+   "hg": 3,
+   "ag": 2
+  },
+  {
+   "home": "Bournemouth",
+   "away": "Hull",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "home": "Norwich",
+   "away": "Wrexham",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "home": "Stoke",
+   "away": "QPR",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "home": "Aston Villa",
+   "away": "Crystal Palace",
+   "fecha": "2026-12-05",
+   "hg": 3,
+   "ag": 3
+  },
+  {
+   "home": "Portsmouth",
+   "away": "West Brom",
+   "fecha": "2026-12-05",
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "home": "Leeds",
+   "away": "Ipswich",
+   "fecha": "2026-12-05",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "home": "Charlton",
+   "away": "Birmingham",
+   "fecha": "2026-12-05",
+   "hg": 2,
+   "ag": 1
   }
  ]
 }

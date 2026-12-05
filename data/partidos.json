@@ -520,13 +520,6 @@
    "hora": "14:45"
   },
   {
-   "liga": "Ligue 1",
-   "home": "Paris SG",
-   "away": "Le Mans",
-   "fecha": "2026-12-05",
-   "hora": "14:45"
-  },
-  {
    "liga": "Ligue 2",
    "home": "St Etienne",
    "away": "Nancy",
@@ -1439,7 +1432,7 @@
   {
    "liga": "Ligue 1",
    "home": "Paris SG",
-   "away": "Paris SG",
+   "away": "Paris FC",
    "fecha": "2026-12-12",
    "hora": "11:15"
   },
@@ -1645,6 +1638,13 @@
    "away": "Bayern Munich",
    "fecha": "2026-12-13",
    "hora": "11:30"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Parma",
+   "away": "Fiorentina",
+   "fecha": "2026-12-13",
+   "hora": "12:00"
   }
  ]
 }
