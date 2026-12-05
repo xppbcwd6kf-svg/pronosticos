@@ -144,7 +144,7 @@ class MatchAnalysisTest(unittest.TestCase):
                 p = dict(self.match, analysis=[("Prueba", "<dato>")])
                 update.render([p], {}, {})
                 html = (root / "index.html").read_text()
-                self.assertIn("const D=[", html)
+                self.assertIn("let D=[", html)
                 self.assertIn(r"\u003cdato>", html)
                 self.assertNotIn("<dato>", html)
 
