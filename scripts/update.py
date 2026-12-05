@@ -353,6 +353,55 @@ def ia_matches():
     return preds, played
 
 
+# ---------- previas escritas por la IA para los partidos con datos (data/notas.json) ----------
+
+NOTAS = ROOT / "data" / "notas.json"
+PARTIDOS = ROOT / "data" / "partidos.json"
+
+
+def export_fixtures(preds):
+    """Lista de próximos partidos con los nombres exactos, para que la IA escriba sus previas."""
+    out = []
+    for p in preds:
+        if p.get("ia"):
+            continue
+        t = datetime.fromtimestamp(p["ts"], TZ)
+        out.append(dict(liga=p["liga"], home=p["home"], away=p["away"], fecha=t.strftime("%Y-%m-%d"), hora=t.strftime("%H:%M")))
+    PARTIDOS.parent.mkdir(exist_ok=True)
+    PARTIDOS.write_text(json.dumps(dict(nota="Generado por el robot: próximos partidos con datos. La IA escribe sus previas en data/notas.json usando estos nombres exactos.",
+                                        partidos=out), ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def attach_notes(preds):
+    if not NOTAS.exists():
+        return 0
+    try:
+        notas = json.loads(NOTAS.read_text(encoding="utf-8")).get("notas", [])
+    except ValueError:
+        print("notas.json inválido, se ignora")
+        return 0
+    idx = {}
+    for n in notas:
+        if n.get("home") and n.get("away") and n.get("nota"):
+            idx.setdefault((n["home"], n["away"]), []).append(n)
+    k = 0
+    for p in preds:
+        if p.get("ia"):
+            continue
+        day = datetime.fromtimestamp(p["ts"], TZ).date()
+        for n in idx.get((p["home"], p["away"]), []):
+            try:
+                d = datetime.strptime(n.get("fecha", ""), "%Y-%m-%d").date()
+            except ValueError:
+                continue
+            if abs((d - day).days) <= 1:
+                p["previa"] = n["nota"][:700]
+                p["analysis"] = [("Previa IA", p["previa"])] + (p.get("analysis") or [])
+                k += 1
+                break
+    return k
+
+
 # ---------- historial de aciertos ----------
 
 def hkey(code, home, away, ts):
@@ -469,6 +518,8 @@ def main():
     print(f"Próximos partidos: {len(fixtures)} · con Elo: {sum(1 for f in fixtures if f.get('elo'))} · "
           f"con cuotas: {sum(1 for f in fixtures if f.get('market'))}")
     preds, info = predictions(results, fixtures)
+    export_fixtures(preds)
+    print(f"Previas de IA agregadas: {attach_notes(preds)}")
     ia_preds, ia_played = ia_matches()
     preds = sorted(preds + ia_preds, key=lambda p: p["ts"])
     for code, rows in ia_played.items():

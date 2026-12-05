@@ -88,6 +88,15 @@ class MatchAnalysisTest(unittest.TestCase):
         self.assertIn("orientación", dict(analysis.describe(p))["Córners y tarjetas (estimación)"])
         self.assertNotIn(update.best_pick(p)["key"], {"c85", "c95", "uc105", "k35", "k45", "uk55"})
 
+    def test_ai_previews_attach_to_data_matches(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "notas.json"
+            path.write_text(json.dumps({"notas": [dict(home="Azules", away="Rojos", fecha="1970-01-01", nota="Baja del 9 titular.")]}))
+            p = dict(self.match, ts=3600 * 12, analysis=[("Lectura", "x")])
+            with patch.object(update, "NOTAS", path):
+                self.assertEqual(update.attach_notes([p]), 1)
+        self.assertEqual(p["analysis"][0], ("Previa IA", "Baja del 9 titular."))
+
     def test_generate_html_without_live_fixtures(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

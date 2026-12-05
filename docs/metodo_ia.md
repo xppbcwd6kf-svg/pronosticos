@@ -41,3 +41,12 @@ Es de 2 a 4 frases, concretas y útiles para decidir, con este orden: qué se ju
 ## 5. Después del partido
 
 Completa el resultado real (marcador, córners y tarjetas si se encuentran). Con eso la página califica los aciertos. Si ves que la IA se equivoca siempre en la misma dirección (por ejemplo, subestima a los locales), corrígelo en las siguientes estimaciones.
+
+## 6. Previas de los partidos con datos (data/notas.json)
+
+Las ligas nacionales ya traen sus números desde las fuentes de datos; ahí la IA no estima números, escribe la **previa**: el contexto que los datos no ven.
+
+- Toma la lista de `data/partidos.json` (la genera el robot cada día) y usa **exactamente** esos nombres de equipo y esa fecha.
+- Prioridad: primero los partidos de las próximas 48 horas y de las ligas más importantes (Premier, LaLiga, Serie A, Bundesliga, Ligue 1, Portugal, Países Bajos, Turquía, Championship), luego el resto. Unas 60 previas por corrida como máximo; las que falten se completan en los días siguientes.
+- Contenido (2 a 4 frases, hechos verificables): bajas confirmadas y dudas importantes, alineación o rotaciones probables, lo que se juega cada equipo, racha o dato clave, y la opinión de analistas cuando aporte (SportyTrader, previas de prensa). Si una baja cambia mucho el partido, dilo claramente ("sin su goleador titular").
+- Formato: `{"notas": [{"liga", "home", "away", "fecha": "AAAA-MM-DD", "nota"}]}`. Actualiza la previa si hay noticias nuevas y borra las de partidos que ya se jugaron.
