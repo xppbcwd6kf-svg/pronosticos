@@ -3,6 +3,167 @@
  "partidos": [
   {
    "liga": "J1 League Japón",
+   "home": "FC Tokyo",
+   "away": "Kawasaki Frontale",
+   "fecha": "2026-12-04",
+   "hora": "04:30"
+  },
+  {
+   "liga": "Süper Lig",
+   "home": "Galatasaray",
+   "away": "Rizespor",
+   "fecha": "2026-12-04",
+   "hora": "12:00"
+  },
+  {
+   "liga": "Ekstraklasa Polonia",
+   "home": "Wieczysta Krakow",
+   "away": "Korona Kielce",
+   "fecha": "2026-12-04",
+   "hora": "12:00"
+  },
+  {
+   "liga": "2. Bundesliga",
+   "home": "Bielefeld",
+   "away": "Dresden",
+   "fecha": "2026-12-04",
+   "hora": "12:30"
+  },
+  {
+   "liga": "2. Bundesliga",
+   "home": "Cottbus",
+   "away": "Osnabruck",
+   "fecha": "2026-12-04",
+   "hora": "12:30"
+  },
+  {
+   "liga": "Eliteserien Noruega",
+   "home": "Molde",
+   "away": "Viking",
+   "fecha": "2026-12-04",
+   "hora": "13:00"
+  },
+  {
+   "liga": "Liga 1 Rumania",
+   "home": "Farul Constanta",
+   "away": "FCSB",
+   "fecha": "2026-12-04",
+   "hora": "13:00"
+  },
+  {
+   "liga": "Bundesliga Austria",
+   "home": "Altach",
+   "away": "Salzburg",
+   "fecha": "2026-12-04",
+   "hora": "13:30"
+  },
+  {
+   "liga": "Ligue 2",
+   "home": "Annecy",
+   "away": "Laval",
+   "fecha": "2026-12-04",
+   "hora": "14:00"
+  },
+  {
+   "liga": "Ligue 2",
+   "home": "Boulogne",
+   "away": "Pau FC",
+   "fecha": "2026-12-04",
+   "hora": "14:00"
+  },
+  {
+   "liga": "Ligue 2",
+   "home": "Clermont",
+   "away": "Metz",
+   "fecha": "2026-12-04",
+   "hora": "14:00"
+  },
+  {
+   "liga": "Ligue 2",
+   "home": "Dijon",
+   "away": "Sochaux",
+   "fecha": "2026-12-04",
+   "hora": "14:00"
+  },
+  {
+   "liga": "Ligue 2",
+   "home": "Grenoble",
+   "away": "Guingamp",
+   "fecha": "2026-12-04",
+   "hora": "14:00"
+  },
+  {
+   "liga": "Ligue 2",
+   "home": "Montpellier",
+   "away": "Nantes",
+   "fecha": "2026-12-04",
+   "hora": "14:00"
+  },
+  {
+   "liga": "Eredivisie",
+   "home": "Telstar",
+   "away": "Groningen",
+   "fecha": "2026-12-04",
+   "hora": "14:00"
+  },
+  {
+   "liga": "Bundesliga",
+   "home": "Bayern Munich",
+   "away": "Paderborn",
+   "fecha": "2026-12-04",
+   "hora": "14:30"
+  },
+  {
+   "liga": "Serie B",
+   "home": "Pisa",
+   "away": "Sampdoria",
+   "fecha": "2026-12-04",
+   "hora": "14:30"
+  },
+  {
+   "liga": "Ekstraklasa Polonia",
+   "home": "Zaglebie",
+   "away": "Wisla",
+   "fecha": "2026-12-04",
+   "hora": "14:30"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Bologna",
+   "away": "Roma",
+   "fecha": "2026-12-04",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Ligue 1",
+   "home": "Toulouse",
+   "away": "Paris SG",
+   "fecha": "2026-12-04",
+   "hora": "14:45"
+  },
+  {
+   "liga": "LaLiga",
+   "home": "Alaves",
+   "away": "Espanol",
+   "fecha": "2026-12-04",
+   "hora": "15:00"
+  },
+  {
+   "liga": "Championship",
+   "home": "Sheffield United",
+   "away": "West Ham",
+   "fecha": "2026-12-04",
+   "hora": "15:00"
+  },
+  {
+   "liga": "Liga Portugal",
+   "home": "Sp Lisbon",
+   "away": "Maritimo",
+   "fecha": "2026-12-04",
+   "hora": "15:15"
+  },
+  {
+   "liga": "J1 League Japón",
    "home": "Chiba",
    "away": "Kashima Antlers",
    "fecha": "2026-12-04",
