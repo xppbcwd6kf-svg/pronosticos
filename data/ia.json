@@ -1,7 +1,287 @@
 {
  "nota": "Partidos de competiciones sin fuente gratuita de estadísticas, analizados por IA con información pública. Cada partido indica su liga.",
- "actualizado": "2026-12-04",
+ "actualizado": "2026-12-05",
  "partidos": [
+  {
+   "liga": "Saudi Pro League",
+   "home": "Al Fayha",
+   "away": "Al Fateh",
+   "fecha": "2026-12-05",
+   "hora": "07:15",
+   "xg": [
+    1.4,
+    1.25
+   ],
+   "corners": [
+    5.0,
+    4.5
+   ],
+   "cards": [
+    2.2,
+    2.4
+   ],
+   "nota": "Fecha 14, duelo de la zona baja: Al Fayha es 13.º (2 victorias, 5 empates, 6 derrotas; 16 goles a favor y 22 en contra) y Al Fateh 16.º (2-3-8, 11 a favor y 25 en contra). El mercado lo ve parejo (41 % local, 33 % visita) y paga el ambos anotan a 1,52. Hugo Moura es el goleador de Al Fayha con 4 tantos."
+  },
+  {
+   "liga": "Saudi Pro League",
+   "home": "Al Riyadh",
+   "away": "Al Hazem",
+   "fecha": "2026-12-05",
+   "hora": "09:40",
+   "xg": [
+    1.4,
+    1.0
+   ],
+   "corners": [
+    5.0,
+    4.4
+   ],
+   "cards": [
+    2.2,
+    2.3
+   ],
+   "nota": "Fecha 14 entre dos equipos del fondo: Al Riyadh es 12.º con 12 puntos y −15 de diferencia de gol, y Al Hazem 15.º con 10 puntos (2-4-7). Al Hazem llega con un punto en sus últimos cinco partidos (LLDLL). El mercado favorece al local con un 46 %."
+  },
+  {
+   "liga": "FA Cup",
+   "home": "Dover Athletic",
+   "away": "Leicester City",
+   "fecha": "2026-12-05",
+   "hora": "12:15",
+   "xg": [
+    0.6,
+    2.75
+   ],
+   "corners": [
+    2.5,
+    7.5
+   ],
+   "cards": [
+    2.0,
+    1.5
+   ],
+   "nota": "Segunda ronda de la FA Cup: Dover (10.º de la National League South, quinta categoría inferior) recibe a Leicester, 9.º de League One con Russell Martin. Leicester tiene cuatro bajas (Smallbone, McFarlane, Stolarczyk y Nelson). El mercado da a Leicester un 79 % de ganar (cuota 1,17) y paga el más de 2,5 goles a 1,33; lo transmite BBC Two."
+  },
+  {
+   "liga": "División Profesional Bolivia",
+   "home": "Real Oruro",
+   "away": "Real Tomayapo",
+   "fecha": "2026-12-05",
+   "hora": "14:30",
+   "xg": [
+    1.5,
+    0.85
+   ],
+   "corners": [
+    5.4,
+    4.0
+   ],
+   "cards": [
+    2.4,
+    2.8
+   ],
+   "nota": "Fecha 29, duelo directo por la permanencia en Oruro (altura): Real Oruro es 12.º con 31 puntos y Real Tomayapo 15.º con 24, a dos fechas del final. Tomayapo necesita ganar para seguir con vida; GV San José (20) es el virtual descendido. Sin cuotas: estimación propia con ventaja local por la altura."
+  },
+  {
+   "liga": "Primera División Chile",
+   "home": "Palestino",
+   "away": "Everton",
+   "fecha": "2026-12-05",
+   "hora": "16:00",
+   "xg": [
+    1.35,
+    1.35
+   ],
+   "corners": [
+    5.0,
+    4.8
+   ],
+   "cards": [
+    2.6,
+    2.5
+   ],
+   "nota": "Última fecha, todo simultáneo: Everton (5.º, 41 pts, DG +7) clasifica a Sudamericana con un empate si Limache no gana; Palestino (38) debe ganar y esperar. Palestino suma cuatro derrotas seguidas y Everton cinco sin ganar. Mercado parejo (2,50 / 3,45 / 2,40) y en los últimos seis cruces anotaron ambos con 3 o más goles."
+  },
+  {
+   "liga": "Primera División Chile",
+   "home": "Deportes La Serena",
+   "away": "Audax Italiano",
+   "fecha": "2026-12-05",
+   "hora": "16:00",
+   "xg": [
+    1.55,
+    1.0
+   ],
+   "corners": [
+    5.5,
+    4.2
+   ],
+   "cards": [
+    2.4,
+    2.6
+   ],
+   "nota": "La Serena (6.º, 41 pts) llega con cinco partidos sin perder y le basta un empate si Limache no gana para ir a Sudamericana. Audax Italiano (33) quedaría a salvo del descenso con un empate. Sin cuotas confirmadas: estimación propia con ventaja local."
+  },
+  {
+   "liga": "Primera División Chile",
+   "home": "Deportes Limache",
+   "away": "Deportes Concepción",
+   "fecha": "2026-12-05",
+   "hora": "16:00",
+   "xg": [
+    1.6,
+    0.95
+   ],
+   "corners": [
+    5.6,
+    4.0
+   ],
+   "cards": [
+    2.4,
+    2.7
+   ],
+   "nota": "Final directa por Sudamericana en Quillota: Limache tiene 40 puntos (DG +5) y Concepción 39; ambos deben ganar y mirar los otros resultados. Concepción llega con cuatro derrotas seguidas. Sin cuotas: estimación propia."
+  },
+  {
+   "liga": "Primera División Chile",
+   "home": "Huachipato",
+   "away": "Ñublense",
+   "fecha": "2026-12-05",
+   "hora": "16:00",
+   "xg": [
+    1.2,
+    1.25
+   ],
+   "corners": [
+    5.0,
+    4.6
+   ],
+   "cards": [
+    2.5,
+    2.4
+   ],
+   "nota": "Ñublense (41 pts, DG -7) clasifica a Sudamericana si gana, o con empate si Concepción no le gana a Limache. Huachipato (37) ya no tiene opciones y no contará con el expulsado Lucas Molina. Sin cuotas: lo dejo parejo porque el visitante tiene mucho más en juego."
+  },
+  {
+   "liga": "Primera División Paraguay",
+   "home": "2 de Mayo",
+   "away": "Nacional",
+   "fecha": "2026-12-05",
+   "hora": "16:00",
+   "xg": [
+    1.15,
+    1.2
+   ],
+   "corners": [
+    4.9,
+    4.6
+   ],
+   "cards": [
+    2.6,
+    2.5
+   ],
+   "nota": "Última fecha del Clausura en Pedro Juan Caballero: Nacional (38) pelea el subcampeonato con Libertad (39) y 2 de Mayo pelea el último cupo a la Sudamericana 2027 con Sportivo Ameliano, según ABC Color. Olimpia lidera con 48. Sin cuotas: estimación propia, partido parejo."
+  },
+  {
+   "liga": "Primera División Paraguay",
+   "home": "Sportivo Ameliano",
+   "away": "Libertad",
+   "fecha": "2026-12-05",
+   "hora": "16:00",
+   "xg": [
+    0.85,
+    1.6
+   ],
+   "corners": [
+    4.0,
+    5.6
+   ],
+   "cards": [
+    2.7,
+    2.2
+   ],
+   "nota": "Simultáneo con 2 de Mayo-Nacional: Libertad (39, ya clasificado a Libertadores 2027) defiende el segundo puesto ante Nacional (38); Ameliano necesita ganar para pelear el último cupo a Sudamericana. Se juega en Villeta. Sin cuotas: Libertad favorito por plantel y tabla."
+  },
+  {
+   "liga": "Liga Pro Ecuador",
+   "home": "Liga de Quito",
+   "away": "Independiente del Valle",
+   "fecha": "2026-12-05",
+   "hora": "16:30",
+   "xg": [
+    1.2,
+    1.05
+   ],
+   "corners": [
+    5.2,
+    4.5
+   ],
+   "cards": [
+    2.5,
+    2.3
+   ],
+   "nota": "Penúltima fecha del hexagonal: Liga (4.º, 57) debe ganar para seguir peleando el tercer cupo a Libertadores con Aucas (60). IDV ya es campeón (86 pts) y juega la final de la Copa Ecuador el día 10, posible rotación. Liga llevaba tres derrotas seguidas en casa; cuotas de operador 2,28 / 3,40 / 2,71."
+  },
+  {
+   "liga": "Liga Pro Ecuador",
+   "home": "Aucas",
+   "away": "Universidad Católica",
+   "fecha": "2026-12-05",
+   "hora": "16:30",
+   "xg": [
+    1.4,
+    1.0
+   ],
+   "corners": [
+    5.2,
+    4.4
+   ],
+   "cards": [
+    2.6,
+    2.5
+   ],
+   "nota": "Aucas (3.º, 60) asegura el cupo Ecuador 3 a Libertadores si gana y Liga no le gana a IDV. Católica (55) ya tiene cupo como finalista de la Copa Ecuador y juega esa final el 10 de diciembre, por lo que podría dosificar. Aucas viene de ganarle 3-1 a Barcelona. Sin cuotas: estimación propia."
+  },
+  {
+   "liga": "Liga FUTVE Venezuela",
+   "home": "Deportivo Táchira",
+   "away": "Carabobo",
+   "fecha": "2026-12-05",
+   "hora": "17:00",
+   "xg": [
+    1.25,
+    0.85
+   ],
+   "corners": [
+    5.3,
+    4.2
+   ],
+   "cards": [
+    2.6,
+    2.8
+   ],
+   "nota": "Ida de la final absoluta en Pueblo Nuevo (vuelta el 12 en Valencia): Táchira, campeón del Clausura y de la Copa Venezuela, llega con 15 partidos invicto con Recoba y le ganó a Carabobo 3-1 y 2-1 en los últimos cruces. Táchira pierde a Delvin Alfonzo y Fratta es duda; Carabobo tiene casi todo su once. Rodrigo Pollero (21 goles) es el goleador del torneo."
+  },
+  {
+   "liga": "Copa Uruguay",
+   "home": "Nacional",
+   "away": "Juventud",
+   "fecha": "2026-12-05",
+   "hora": "19:00",
+   "xg": [
+    1.4,
+    0.9
+   ],
+   "corners": [
+    5.4,
+    4.0
+   ],
+   "cards": [
+    2.6,
+    2.8
+   ],
+   "nota": "Final de la Copa AUF Uruguay a partido único en el Centenario: el campeón se lleva el cupo Uruguay 4 a la Libertadores 2027 (fase previa); Nacional, 6.º en la Anual y sin finales del Uruguayo, iría a la Sudamericana si pierde. Juventud de Las Piedras busca su primer título y eliminó a Danubio (3-1) y a Liverpool. En 2026 se cruzaron tres veces: un triunfo cada uno y un empate. Sin cuotas: Nacional favorito moderado."
+  },
   {
    "liga": "Liga BetPlay",
    "home": "Deportivo Cali",
@@ -9,18 +289,18 @@
    "fecha": "2026-12-05",
    "hora": "19:00",
    "xg": [
-    1.19,
-    0.99
+    1.15,
+    0.97
    ],
    "corners": [
-    4.9,
-    4.4
+    4.6,
+    4.7
    ],
    "cards": [
-    2.9,
+    3.0,
     3.0
    ],
-   "nota": "Clásico vallecaucano en Palmaseca. América (5 pts y punto invisible) necesita ganar y que Millonarios no gane en Bucaramanga; el Cali, con 2 pts, está prácticamente eliminado y juega por honor. Arbitra Diego Ulloa. El Cali ganó 2-1 este clásico en la fase regular, pero no ha ganado en los cuadrangulares (3 empates y 1 derrota)."
+   "nota": "Clásico vallecaucano, fecha 5 del grupo B en el estadio del Cali, en simultáneo con Bucaramanga-Millonarios. América (5 pts, segundo por desempate) necesita ganar y que Millonarios no gane; el Cali (2 pts, sin victorias en el cuadrangular) ya está eliminado y juega por honor. América llega sin Jhon Murillo (lesión en el peroné) y ganó 2-1 la ida; arbitra Diego Ulloa. Mercado: Cali 40 %, empate 31 %, América 29 %."
   },
   {
    "liga": "Liga BetPlay",
@@ -29,18 +309,18 @@
    "fecha": "2026-12-05",
    "hora": "19:00",
    "xg": [
-    1.22,
-    1.13
+    1.15,
+    1.08
    ],
    "corners": [
-    5.0,
+    4.9,
     4.2
    ],
    "cards": [
-    2.6,
+    2.8,
     2.8
    ],
-   "nota": "Millonarios (8 pts) clasifica a la final si gana y América no le gana al Cali; Bucaramanga (5 pts) está obligado a ganar. Millonarios no tendrá a Rodrigo Contreras (sancionado), Andrey Estupiñán ni Daniel Ruiz; en Bucaramanga sigue fuera Sambueza. Arbitra Carlos Márquez; Millonarios ganó 4-1 la ida."
+   "nota": "Millonarios (8 pts, líder) es finalista si gana y América no le gana al Cali; Bucaramanga (5 pts) necesita ganar para seguir con opciones. Millonarios no tendrá a Rodrigo Contreras (nueva sanción de Dimayor) ni a los lesionados Daniel Ruiz, Rodrigo Ureña y Andrey Estupiñán. Millonarios ganó 4-1 la ida en El Campín; arbitra Carlos Márquez. Mercado parejo: Bucaramanga 36 %, empate 30 %, Millonarios 34 %."
   },
   {
    "liga": "Copa de Brasil",
@@ -49,18 +329,178 @@
    "fecha": "2026-12-06",
    "hora": "14:00",
    "xg": [
-    0.85,
-    1.2
+    0.8,
+    1.55
    ],
    "corners": [
-    4.3,
-    5.2
+    4.2,
+    5.6
    ],
    "cards": [
     2.6,
-    2.3
+    2.2
    ],
-   "nota": "Final a partido único en cancha neutral (Mané Garrincha, Brasilia); si hay empate se define por penales. Palmeiras, campeón de la Libertadores, llega como favorito pero sin Paulinho ni Jefté y con Piquerez en duda; en Grêmio, Nardoni es duda. No encontré cuotas 1X2: estimación propia, de pocos goles por ser final."
+   "nota": "Final a partido único en el Mané Garrincha (Brasilia); si hay empate en 90 minutos va directo a penales, sin alargue. Palmeiras, campeón de la Libertadores (1-0 a Estudiantes) y 2.º del Brasileirão, no tiene a Paulinho ni a Jefté y Piquerez es duda; en Grêmio (16.º) Nardoni es duda. Cuotas de ESPN: Palmeiras 1,59, empate 3,35, Grêmio 6,50; menos de 2,5 goles favorito. Árbitro: Bruno Arleu de Araújo."
+  },
+  {
+   "liga": "Liga Pro Ecuador",
+   "home": "Deportivo Cuenca",
+   "away": "Delfín",
+   "fecha": "2026-12-06",
+   "hora": "14:00",
+   "xg": [
+    1.35,
+    1.05
+   ],
+   "corners": [
+    5.0,
+    4.6
+   ],
+   "cards": [
+    2.3,
+    2.8
+   ],
+   "nota": "Hexagonal del descenso en Cuenca (altura): Delfín (39) desciende si pierde y Orense suma al menos un empate; Cuenca ya está salvado. Si Delfín gana, todo se define el 13 de diciembre. Sin cuotas: ventaja local por la altura, pero Delfín se juega la categoría."
+  },
+  {
+   "liga": "Liga Pro Ecuador",
+   "home": "Técnico Universitario",
+   "away": "Orense",
+   "fecha": "2026-12-06",
+   "hora": "14:00",
+   "xg": [
+    1.45,
+    0.95
+   ],
+   "corners": [
+    5.3,
+    4.2
+   ],
+   "cards": [
+    2.5,
+    2.8
+   ],
+   "nota": "Duelo directo por la permanencia en Ambato (altura): Técnico (43) se salva si gana o si Delfín pierde; Orense (42) también se juega la categoría. Manta ya descendió. Sin cuotas: estimación propia con ventaja local."
+  },
+  {
+   "liga": "División Profesional Bolivia",
+   "home": "Bolívar",
+   "away": "Aurora",
+   "fecha": "2026-12-06",
+   "hora": "15:00",
+   "xg": [
+    2.4,
+    0.65
+   ],
+   "corners": [
+    6.4,
+    3.4
+   ],
+   "cards": [
+    2.0,
+    2.6
+   ],
+   "nota": "Fecha 29 en La Paz (altura): Bolívar y Always Ready igualan en 64 puntos en la pelea por el título (Always Ready con mejor DG) y juegan en simultáneo. Aurora es 5.º con 43. Árbitro: Javier Revollo. Sin cuotas: Bolívar favorito claro de local."
+  },
+  {
+   "liga": "División Profesional Bolivia",
+   "home": "Always Ready",
+   "away": "GV San José",
+   "fecha": "2026-12-06",
+   "hora": "15:00",
+   "xg": [
+    2.6,
+    0.55
+   ],
+   "corners": [
+    6.6,
+    3.2
+   ],
+   "cards": [
+    1.9,
+    2.6
+   ],
+   "nota": "Fecha 29 en El Alto (más de 4.000 m): Always Ready (64 pts, DG +51) pelea el título con Bolívar ante el colista GV San José (20 pts), virtual descendido. Árbitro: Bruno Vera. Sin cuotas: favorito muy claro."
+  },
+  {
+   "liga": "Primera División Chile",
+   "home": "Universidad de Chile",
+   "away": "Unión La Calera",
+   "fecha": "2026-12-06",
+   "hora": "16:00",
+   "xg": [
+    1.5,
+    1.0
+   ],
+   "corners": [
+    5.6,
+    4.0
+   ],
+   "cards": [
+    2.2,
+    2.8
+   ],
+   "nota": "En el Estadio Fiscal de Talca. La U ya aseguró el segundo puesto y el cupo directo a Libertadores, y el jueves 10 juega la vuelta de semifinal de Copa Chile (ganó 2-0 la ida), así que podría rotar. La Calera (15.º, 30 pts, DG -17) está igualada con Cobresal pero con peor diferencia: necesita ganar para evitar el descenso. Sin cuotas: estimación propia."
+  },
+  {
+   "liga": "Primera División Chile",
+   "home": "Cobresal",
+   "away": "Colo Colo",
+   "fecha": "2026-12-06",
+   "hora": "16:00",
+   "xg": [
+    1.45,
+    1.2
+   ],
+   "corners": [
+    5.0,
+    4.8
+   ],
+   "cards": [
+    2.6,
+    2.4
+   ],
+   "nota": "Cobresal (14.º, 30 pts, DG -12) se juega la permanencia en El Salvador (altura) ante un Colo Colo ya campeón que el jueves 10 juega la vuelta de semifinal de Copa Chile con un 5-2 a favor. Probable rotación alba; Cobresal viene de caer 2-0 con Ñublense. Sin cuotas: estimación propia."
+  },
+  {
+   "liga": "Primera División Chile",
+   "home": "O'Higgins",
+   "away": "Coquimbo Unido",
+   "fecha": "2026-12-06",
+   "hora": "16:00",
+   "xg": [
+    1.45,
+    1.05
+   ],
+   "corners": [
+    5.2,
+    4.4
+   ],
+   "cards": [
+    2.6,
+    2.4
+   ],
+   "nota": "O'Higgins (13.º, 32 pts) necesita sumar para no depender de Cobresal y La Calera. Coquimbo (4.º, 44) ya tiene cupo a Libertadores por ganar la Copa de la Liga y el jueves 10 juega la vuelta de semifinal de Copa Chile perdiendo 0-2. O'Higgins empató 2-2 con Everton en la fecha anterior. Sin cuotas: estimación propia."
+  },
+  {
+   "liga": "Primera División Uruguay",
+   "home": "Peñarol",
+   "away": "Liverpool",
+   "fecha": "2026-12-06",
+   "hora": "17:00",
+   "xg": [
+    1.35,
+    0.8
+   ],
+   "corners": [
+    5.6,
+    3.8
+   ],
+   "cards": [
+    2.6,
+    2.9
+   ],
+   "nota": "Vuelta de la final del Uruguayo en el Campeón del Siglo tras el 1-1 de la ida (Bentancourt y Arezo); si empatan hay alargue y penales. Peñarol ganó la Anual (69 pts) y el Intermedio; Liverpool ganó el Clausura y le ganó 1-0 a Peñarol en ese torneo. Cuotas 90 min: Peñarol 1,83, empate 3,10, Liverpool 4,00. Entradas agotadas; final con muchas tarjetas."
   },
   {
    "liga": "Liga BetPlay",
@@ -69,18 +509,18 @@
    "fecha": "2026-12-06",
    "hora": "18:30",
    "xg": [
-    1.38,
-    0.96
+    1.33,
+    0.92
    ],
    "corners": [
-    5.3,
-    3.9
+    5.1,
+    4.0
    ],
    "cards": [
-    2.6,
-    2.9
+    2.8,
+    3.0
    ],
-   "nota": "Los dos necesitan ganar: Santa Fe (5 pts) debe ganar sus dos partidos y Once Caldas (4 pts) también, y además depende de otros resultados. Santa Fe no tendrá a su portero Andrés Mosquera Marmolejo (sancionado). Arbitra Bismarks Santiago, de mano dura (más de 6 amarillas por partido en 2023). Santa Fe ganó 3-0 la ida."
+   "nota": "Fecha 5 del grupo A en Palogrande, en simultáneo con el clásico paisa. Santa Fe (5 pts) y Once Caldas (4 pts) prácticamente están obligados a ganar para seguir vivos. Santa Fe perdió a su portero Andrés Mosquera Marmolejo, expulsado en el 1-1 ante Nacional; Once Caldas viene de ganarle 2-1 al Medellín. Santa Fe ganó 3-0 la ida; arbitra Bismarks Santiago. Mercado: Once Caldas 46 %, empate 28 %, Santa Fe 25 %."
   },
   {
    "liga": "Liga BetPlay",
@@ -89,18 +529,178 @@
    "fecha": "2026-12-06",
    "hora": "18:30",
    "xg": [
-    1.12,
-    1.43
+    1.02,
+    1.3
    ],
    "corners": [
     4.7,
-    4.5
+    4.4
    ],
    "cards": [
     3.3,
     3.2
    ],
-   "nota": "Clásico paisa entre los dos líderes del grupo A, ambos con 6 pts; Nacional tiene además el punto invisible y con una victoria queda muy cerca de la final. Arbitra Wilmar Roldán, el árbitro con más expulsiones en la Liga 2025-II. Nacional ganó 3-1 la ida y el mercado lo ve favorito."
+   "nota": "Clásico paisa entre los dos primeros del grupo A, ambos con 6 pts; Nacional va primero por el punto invisible y con una victoria queda muy cerca de la final, mientras que el Medellín, si gana, depende de sí mismo. Nacional ganó 3-1 la ida y en el cuadrangular no ha perdido (1 victoria y 3 empates). Arbitra Wilmar Roldán. Mercado: Medellín 29 %, empate 28 %, Nacional 43 %."
+  },
+  {
+   "liga": "Saudi Pro League",
+   "home": "Abha",
+   "away": "Al Kholood",
+   "fecha": "2026-12-07",
+   "hora": "08:40",
+   "xg": [
+    1.1,
+    1.25
+   ],
+   "corners": [
+    4.8,
+    4.7
+   ],
+   "cards": [
+    2.3,
+    2.2
+   ],
+   "nota": "Partido aplazado de la fecha 10. Abha es último con 3 puntos y sin victorias en 12 partidos (7 goles a favor). Al Kholood viene de ganar 3-1 en la cancha de Neom, con doblete de Domingues. El mercado favorece levemente a la visita (39 % contra 33 %)."
+  },
+  {
+   "liga": "AFC Champions League",
+   "home": "Pakhtakor",
+   "away": "Tractor",
+   "fecha": "2026-12-07",
+   "hora": "08:45",
+   "xg": [
+    0.95,
+    1.2
+   ],
+   "corners": [
+    4.6,
+    4.9
+   ],
+   "cards": [
+    2.2,
+    2.3
+   ],
+   "nota": "Fecha 6 de la zona Oeste entre dos equipos del fondo: Pakhtakor es 15.º y Tractor 13.º, ambos con 2 puntos (0-2-3) en cinco partidos. Ninguno ha ganado en la fase de liga, así que los dos necesitan sumar. El mercado favorece a Tractor (41 % contra 30 %) y espera pocos goles."
+  },
+  {
+   "liga": "AFC Champions League",
+   "home": "Al Wasl",
+   "away": "Al Ittihad",
+   "fecha": "2026-12-07",
+   "hora": "11:00",
+   "xg": [
+    1.55,
+    1.85
+   ],
+   "corners": [
+    4.4,
+    5.4
+   ],
+   "cards": [
+    2.2,
+    2.0
+   ],
+   "nota": "Zona Oeste: Al Wasl es 10.º con 6 puntos (4 partidos) y Al Ittihad 9.º con 7; los dos pelean por meterse en los puestos de arriba. Al Ittihad viene de empatar 2-2 en la cancha de Al Khaleej, con doblete de En-Nesyri, y el jueves juega el clásico de Yeda contra Al Ahli, por lo que puede rotar. El mercado da a Al Ittihad un 45 % y espera un partido abierto."
+  },
+  {
+   "liga": "AFC Champions League",
+   "home": "Al Qadsiah",
+   "away": "Al Shamal",
+   "fecha": "2026-12-07",
+   "hora": "11:00",
+   "xg": [
+    2.3,
+    0.85
+   ],
+   "corners": [
+    6.3,
+    3.4
+   ],
+   "cards": [
+    1.6,
+    2.1
+   ],
+   "nota": "Al Qadsiah es 2.º de la zona Oeste con 11 puntos y está invicto (3-2-0, +10). Al Shamal es 8.º con 8 y ya le ganó a Al Hilal en esta fase. Al Qadsiah viene de perder 1-0 con Al Nassr en la liga. El mercado da un 69 % al local."
+  },
+  {
+   "liga": "AFC Champions League",
+   "home": "Al Hilal",
+   "away": "Al Ain",
+   "fecha": "2026-12-07",
+   "hora": "13:15",
+   "xg": [
+    2.2,
+    1.05
+   ],
+   "corners": [
+    6.0,
+    3.8
+   ],
+   "cards": [
+    1.8,
+    2.2
+   ],
+   "nota": "Duelo de arriba en la zona Oeste: Al Ain lidera con 13 puntos y sin derrotas, y Al Hilal es 3.º con 10. Al Hilal de Inzaghi lidera la liga con seis triunfos seguidos y Watkins suma 12 goles; Summerville es baja por una rotura en el isquiotibial. Al Hilal ganó 5 de los 9 duelos directos (el último, 5-4 en 2024), y el mercado le da un 63 %."
+  },
+  {
+   "liga": "AFC Champions League",
+   "home": "Al Sadd",
+   "away": "Al Quwa Al Jawiya",
+   "fecha": "2026-12-07",
+   "hora": "13:15",
+   "xg": [
+    2.35,
+    0.85
+   ],
+   "corners": [
+    6.4,
+    3.3
+   ],
+   "cards": [
+    1.7,
+    2.2
+   ],
+   "nota": "Al Sadd es 14.º en la zona Oeste: tiene 2 puntos y no ha ganado en cinco partidos (0-2-3, −6), así que está obligado a ganar. Al Quwa Al Jawiya es 11.º con 6 puntos. A pesar de su mala fase, el mercado da a Al Sadd un 71 % en casa."
+  },
+  {
+   "liga": "AFC Champions League",
+   "home": "Esteghlal",
+   "away": "Neftchi Fargona",
+   "fecha": "2026-12-07",
+   "hora": "13:15",
+   "xg": [
+    1.3,
+    0.9
+   ],
+   "corners": [
+    5.4,
+    4.1
+   ],
+   "cards": [
+    2.2,
+    2.3
+   ],
+   "nota": "Esteghlal es 4.º de la zona Oeste con 10 puntos (3-1-1) y Neftchi 12.º con 5 (1-2-2); Neftchi le sacó un 2-2 a Al Hilal. Según Wikipedia, Esteghlal juega sus partidos de local en Basora (Irak) y no en Irán. El mercado da al local un 47 % y espera pocos goles."
+  },
+  {
+   "liga": "AFC Champions League",
+   "home": "Al Gharafa",
+   "away": "Al Nassr",
+   "fecha": "2026-12-08",
+   "hora": "11:00",
+   "xg": [
+    0.85,
+    2.6
+   ],
+   "corners": [
+    3.2,
+    6.6
+   ],
+   "cards": [
+    2.3,
+    1.6
+   ],
+   "nota": "Al Gharafa es último de la zona Oeste con 0 puntos en cinco partidos (−9). Al Nassr es 5.º con 9 puntos y un partido menos. Al Nassr viene de ganarle 1-0 a Al Qadsiah con un cabezazo de Cristiano Ronaldo, pero no tiene a Iñigo Martínez (lesión de rodilla), y el sábado juega en la liga contra Al Shabab. El mercado le da un 77 % (cuota 1,20); en el único antecedente, Al Nassr ganó 3-1 en Doha en 2024."
   },
   {
    "liga": "Champions League",
@@ -141,6 +741,26 @@
     2.2
    ],
    "nota": "Villarreal (24.º, 6 pts) necesita ganar para seguir en zona de playoff; Sabah (33.º, 3 pts) está casi fuera. Villarreal ganó 4 de sus últimos 5, incluido el 1-0 en Praga; Sabah perdió 4 de 5 y encajó 14 goles. Recorté un poco el total de goles que da el mercado."
+  },
+  {
+   "liga": "AFC Champions League",
+   "home": "Al Ahli",
+   "away": "Shabab Al Ahli",
+   "fecha": "2026-12-08",
+   "hora": "13:15",
+   "xg": [
+    1.95,
+    1.1
+   ],
+   "corners": [
+    5.8,
+    4.0
+   ],
+   "cards": [
+    1.8,
+    2.2
+   ],
+   "nota": "Duelo directo en la zona Oeste: Al Ahli es 7.º con 8 puntos y Shabab Al Ahli 6.º con 9 (−2 de diferencia de gol). Al Ahli viene de ganarle 2-1 a Al Faisaly con dos penales de Toney y el viernes juega el clásico de Yeda contra Al Ittihad. El mercado le da un 58 %."
   },
   {
    "liga": "Champions League",
@@ -283,24 +903,44 @@
    "nota": "Napoli (28.º, 4 pts) está obligado a ganar para soñar con el playoff; Brugge (13.º, 9 pts) puede casi asegurarlo. Napoli empató 2-2 con City en la J5; los últimos 5 partidos de Champions del Brugge tuvieron más de 2.5 goles. Tresoldi lleva 5 goles para el Brugge."
   },
   {
+   "liga": "Liga 1 Perú",
+   "home": "Universitario",
+   "away": "Alianza Lima",
+   "fecha": "2026-12-08",
+   "hora": "18:00",
+   "xg": [
+    1.15,
+    0.9
+   ],
+   "corners": [
+    5.0,
+    4.4
+   ],
+   "cards": [
+    2.9,
+    3.0
+   ],
+   "nota": "Clásico: ida de la final de la Liga 1 en el Monumental (vuelta el 13 en Matute). Alianza ganó el Apertura; Universitario busca el tetracampeonato tras eliminar a Sport Huancayo (0-0 y 3-1). En la U, Andy Polo salió golpeado, Lapadula sintió molestias musculares e Inga terminó con fatiga en la semifinal. Sin cuotas: final de ida cerrada, con ligera ventaja local."
+  },
+  {
    "liga": "Liga BetPlay",
    "home": "Millonarios",
    "away": "Deportivo Cali",
    "fecha": "2026-12-08",
    "hora": "20:15",
    "xg": [
-    1.6,
-    0.8
+    1.5,
+    0.85
    ],
    "corners": [
     5.6,
     3.6
    ],
    "cards": [
-    2.4,
-    2.8
+    2.5,
+    2.9
    ],
-   "nota": "Fecha 6 en El Campín, a la misma hora que América-Bucaramanga. Lo que se juega Millonarios depende de la fecha 5; el Cali llega prácticamente eliminado. Millonarios sigue sin Contreras (sancionado). Sin cuotas todavía: estimación propia."
+   "nota": "Fecha 6 del grupo B en El Campín, en simultáneo con América-Bucaramanga; Dimayor la movió a las 8:15 p. m. porque el estadio no estaba disponible antes por el desmontaje de un concierto. Lo que se juega Millonarios depende de la fecha 5; el Cali ya está eliminado. La ida terminó 0-0. Sin cuotas todavía: estimación propia."
   },
   {
    "liga": "Liga BetPlay",
@@ -309,7 +949,7 @@
    "fecha": "2026-12-08",
    "hora": "20:15",
    "xg": [
-    1.45,
+    1.38,
     1.0
    ],
    "corners": [
@@ -317,10 +957,30 @@
     4.0
    ],
    "cards": [
-    2.7,
+    2.8,
     2.8
    ],
-   "nota": "Fecha 6 en el Pascual Guerrero. Ambos llegan a la fecha 5 con 5 pts y América tiene el punto invisible, que desempata; puede ser decisivo según lo que pase el sábado. La ida terminó 2-2. Sin cuotas todavía: estimación propia."
+   "nota": "Fecha 6 del grupo B en el Pascual Guerrero, en simultáneo con Millonarios-Cali. Ambos llegaron a la fecha 5 con 5 pts y América va delante por desempate; su suerte depende de lo que pase el sábado. América no cuenta con Jhon Murillo (lesionado). La ida terminó 2-2. Sin cuotas todavía: estimación propia."
+  },
+  {
+   "liga": "AFC Champions League Two",
+   "home": "Al Rayyan",
+   "away": "Al Taawoun",
+   "fecha": "2026-12-09",
+   "hora": "11:00",
+   "xg": [
+    1.5,
+    1.1
+   ],
+   "corners": [
+    5.3,
+    4.4
+   ],
+   "cards": [
+    2.2,
+    2.3
+   ],
+   "nota": "Fecha 6 del grupo C, en el estadio Jassim Bin Hamad: Al Rayyan ya está en octavos con 12 puntos (Mitrovic le dio el 1-0 ante Al Faisaly), y Al Taawoun aseguró la clasificación antes, así que solo se juega el primer puesto. Al Taawoun ganó 2-1 el partido de ida, pero en la liga saudí está en la zona baja y el sábado visita a Neom. Lo más probable es que ambos roten; no se encontraron cuotas publicadas."
   },
   {
    "liga": "Copa Intercontinental",
@@ -330,17 +990,17 @@
    "hora": "12:00",
    "xg": [
     1.4,
-    1.1
+    1.05
    ],
    "corners": [
-    5.2,
-    4.3
+    5.3,
+    4.4
    ],
    "cards": [
-    2.2,
-    2.3
+    2.3,
+    2.4
    ],
-   "nota": "Derbi de las Américas en Doha (campeón de la Libertadores contra el de la Concachampions); el ganador enfrenta a Mamelodi Sundowns el 12 de diciembre. Palmeiras juega la final de la Copa de Brasil el día 6 y llega a Doha el 8; parte del Toluca se quedó en México por la semifinal del Apertura. Bajé un poco a Palmeiras frente al mercado por el cansancio."
+   "nota": "Derbi de las Américas en el estadio Jassim bin Hamad (Doha); el ganador juega la Copa Challenger con Mamelodi Sundowns el 12 y la final ante el PSG es el 16. Palmeiras juega la final de la Copa de Brasil el día 6 y tiene un día menos de descanso; Toluca juega la vuelta de semifinal de la Liga MX con Cruz Azul (ganó 2-1 la ida) y dividió el plantel enviando un grupo a Qatar. Cuotas: Palmeiras 2,05, empate 3,55, Toluca 3,50."
   },
   {
    "liga": "Champions League",
@@ -400,7 +1060,7 @@
     2.3,
     2.4
    ],
-   "nota": "Real Madrid es líder con pleno de 15 puntos y ganó 5-1 al PSV; Arsenal (7.º, 11 pts, invicto) necesita sumar para no caer del top 8. Arsenal lleva 4 empates en sus últimos 5 partidos. Raya se lesionó el hombro el 24 de noviembre y su estado no está confirmado."
+   "nota": "Real Madrid es líder con pleno de 15 puntos y ganó 5-1 al PSV; Arsenal (7.º, 11 pts, invicto) necesita sumar para no caer del top 8. Raya volvió al arco en el 2-2 ante el City del 29 de noviembre, pero Saka (muslo) sigue de baja: Arteta habló el 20 de noviembre de un plazo de unas cuatro semanas. Mercado: Arsenal ~43 %, Madrid ~34 %, más de 2.5 a 1.53."
   },
   {
    "liga": "Champions League",
@@ -429,8 +1089,8 @@
    "fecha": "2026-12-09",
    "hora": "15:00",
    "xg": [
-    1.45,
-    1.45
+    1.58,
+    1.61
    ],
    "corners": [
     5.0,
@@ -440,7 +1100,7 @@
     2.2,
     2.1
    ],
-   "nota": "Dortmund (10.º, 10 pts) e Inter (12.º, 9) pelean por el top 8. Inter llega con 4 victorias y un empate en sus últimos 5; Dortmund viene de perder 1-2 con el Leverkusen. El mercado los ve exactamente parejos (2.55 a cada lado)."
+   "nota": "Dortmund (10.º, 10 pts) e Inter (12.º, 9) pelean por el top 8. Inter llega con 4 victorias y un empate en sus últimos 5; Dortmund viene de perder 1-2 con el Leverkusen. El mercado los ve exactamente parejos (2.55 a cada lado) y espera goles: más de 2.5 a 1.44 en Bet365, por eso subí el total."
   },
   {
    "liga": "Champions League",
@@ -449,8 +1109,8 @@
    "fecha": "2026-12-09",
    "hora": "15:00",
    "xg": [
-    1.9,
-    1.1
+    2.03,
+    1.23
    ],
    "corners": [
     6.0,
@@ -460,7 +1120,7 @@
     2.0,
     2.1
    ],
-   "nota": "Stuttgart (17.º, 7 pts) busca asegurar el top 24; Lille (29.º, 4 pts) está obligado a ganar. Lille le ganó 2-1 al Bayern en la J5; Stuttgart lleva 3 partidos sin ganar."
+   "nota": "Stuttgart (17.º, 7 pts) busca asegurar el top 24; Lille (29.º, 4 pts) está obligado a ganar. Lille le ganó 2-1 al Bayern en la J5; Stuttgart lleva 3 partidos sin ganar. El mercado le da ~56 % al Stuttgart y paga el más de 2.5 a 1.44, por eso subí el total."
   },
   {
    "liga": "Champions League",
@@ -469,8 +1129,8 @@
    "fecha": "2026-12-09",
    "hora": "15:00",
    "xg": [
-    1.25,
-    1.75
+    1.38,
+    1.91
    ],
    "corners": [
     5.0,
@@ -480,7 +1140,7 @@
     2.1,
     2.5
    ],
-   "nota": "PSV (30.º, 4 pts) casi necesita ganar para seguir con opciones; Atlético (18.º, 7 pts) quiere asegurar el top 24. PSV golea en la Eredivisie pero cayó 1-5 en el Bernabéu y solo lleva 4 goles en Champions. Atlético es favorito según el mercado (~49 %)."
+   "nota": "PSV (30.º, 4 pts) casi necesita ganar para seguir con opciones; Atlético (18.º, 7 pts) quiere asegurar el top 24. PSV golea en la Eredivisie pero cayó 1-5 en el Bernabéu y solo lleva 4 goles en Champions. Atlético es favorito según el mercado (~49 %), que además espera goles (más de 2.5 a 1.40)."
   },
   {
    "liga": "Champions League",
@@ -489,8 +1149,8 @@
    "fecha": "2026-12-09",
    "hora": "15:00",
    "xg": [
-    1.55,
-    1.35
+    1.75,
+    1.51
    ],
    "corners": [
     5.5,
@@ -500,7 +1160,7 @@
     2.0,
     1.8
    ],
-   "nota": "Lens es 34.º con 3 pts y 19 goles recibidos (incluido un 1-9 ante el Como): sin ganar queda prácticamente fuera. Bodø/Glimt (20.º, 7 pts) ganó 1-0 al LASK en la J5. Leve favorito local según el mercado."
+   "nota": "Lens es 34.º con 3 pts y 19 goles recibidos (incluido un 1-9 ante el Como): sin ganar queda prácticamente fuera. Bodø/Glimt (20.º, 7 pts) ganó 1-0 al LASK en la J5. Leve favorito local según el mercado, que espera un partido abierto (más de 2.5 a 1.40); subí el total."
   },
   {
    "liga": "Champions League",
@@ -509,8 +1169,8 @@
    "fecha": "2026-12-09",
    "hora": "15:00",
    "xg": [
-    1.35,
-    1.5
+    1.48,
+    1.66
    ],
    "corners": [
     5.0,
@@ -520,7 +1180,7 @@
     2.4,
     2.6
    ],
-   "nota": "Partido directo por el playoff: Fenerbahçe es 16.º con 8 pts tras ganar en casa del Shakhtar y LASK 21.º con 6. Mercado parejo con leve ventaja turca; más tarjetas por lo decisivo del partido."
+   "nota": "Partido directo por el playoff: Fenerbahçe es 16.º con 8 pts tras ganar en casa del Shakhtar y LASK 21.º con 6. Mercado parejo con leve ventaja turca y más de 2.5 a 1.50; más tarjetas por lo decisivo del partido."
   },
   {
    "liga": "Liga BetPlay",
@@ -530,17 +1190,17 @@
    "hora": "19:30",
    "xg": [
     1.35,
-    1.0
+    0.95
    ],
    "corners": [
     5.2,
     4.0
    ],
    "cards": [
-    2.7,
-    2.8
+    2.8,
+    2.9
    ],
-   "nota": "Fecha 6 en El Campín, a la misma hora que Nacional-Once Caldas; lo que se juegan depende de la fecha 5. Medellín ganó 1-0 la ida. Sin cuotas todavía: estimación propia."
+   "nota": "Fecha 6 del grupo A en El Campín, a la misma hora que Nacional-Once Caldas; lo que se juegan depende de la fecha 5. Medellín ganó 1-0 la ida. Sin cuotas todavía: estimación propia."
   },
   {
    "liga": "Liga BetPlay",
@@ -549,18 +1209,58 @@
    "fecha": "2026-12-09",
    "hora": "19:30",
    "xg": [
-    1.55,
-    0.85
+    1.6,
+    0.82
    ],
    "corners": [
-    5.6,
-    3.7
+    5.7,
+    3.6
    ],
    "cards": [
     2.5,
-    2.8
+    2.9
    ],
-   "nota": "Fecha 6 en el Atanasio Girardot. Nacional tiene el punto invisible y puede definir su paso a la final; Once Caldas además jugará la final de la Copa BetPlay ante América. La ida terminó 0-0. Sin cuotas todavía: estimación propia."
+   "nota": "Fecha 6 del grupo A en el Atanasio Girardot. Nacional tiene el punto invisible y puede definir aquí su paso a la final; Once Caldas además jugará la final de la Copa BetPlay ante América (19 y 22 de diciembre). La ida terminó 0-0. Sin cuotas todavía: estimación propia."
+  },
+  {
+   "liga": "Saudi Pro League",
+   "home": "Abha",
+   "away": "Al Riyadh",
+   "fecha": "2026-12-10",
+   "hora": "07:30",
+   "xg": [
+    1.1,
+    1.2
+   ],
+   "corners": [
+    4.8,
+    4.6
+   ],
+   "cards": [
+    2.3,
+    2.2
+   ],
+   "nota": "Fecha 15, partido de descenso: Abha es último sin victorias (3 puntos) y Al Riyadh 12.º con 12 puntos. Los dos llegan mal: Abha con forma LLDLL y Al Riyadh con 0,4 puntos por partido de visita. Todavía no hay cuotas publicadas; la estimación parte del promedio de la liga, reducido por la poca capacidad ofensiva de ambos (Abha suma 7 goles en 12 partidos)."
+  },
+  {
+   "liga": "Saudi Pro League",
+   "home": "Al Faisaly",
+   "away": "Al Khaleej",
+   "fecha": "2026-12-10",
+   "hora": "09:45",
+   "xg": [
+    1.3,
+    1.15
+   ],
+   "corners": [
+    5.0,
+    4.5
+   ],
+   "cards": [
+    2.3,
+    2.2
+   ],
+   "nota": "Fecha 15: Al Faisaly es 14.º con 11 puntos y viene de perder 2-1 con Al Ahli; Al Khaleej es 10.º y le empató 2-2 a Al Ittihad. Al Khaleej tiene mejor forma general (1,8 puntos por partido en los últimos cinco), pero de visita solo saca 0,8. Todavía no hay cuotas; la estimación da una ventaja mínima al local."
   },
   {
    "liga": "Conference League",
@@ -581,6 +1281,26 @@
     2.4
    ],
    "nota": "Kairat (23.º, 5 pts) ganó 1-0 al Mjällby; Craiova (15.º, 7 pts) busca asegurar el playoff y probablemente no tendrá a Screciu, expulsado en Brighton. Mercado muy parejo."
+  },
+  {
+   "liga": "Saudi Pro League",
+   "home": "Al Diriyah",
+   "away": "Al Fayha",
+   "fecha": "2026-12-10",
+   "hora": "12:30",
+   "xg": [
+    1.35,
+    1.05
+   ],
+   "corners": [
+    5.1,
+    4.4
+   ],
+   "cards": [
+    2.2,
+    2.3
+   ],
+   "nota": "Fecha 15: Al Diriyah es 9.º con 16 puntos y viene de perder 3-0 con Al Hilal; Al Fayha es 13.º y de visita saca 0,4 puntos por partido (LDLDL). Los dos promedian 0,8 puntos en sus últimos cinco partidos. Todavía no hay cuotas; la estimación favorece levemente al local."
   },
   {
    "liga": "Conference League",
@@ -789,8 +1509,8 @@
    "fecha": "2026-12-10",
    "hora": "12:45",
    "xg": [
-    0.8,
-    2.2
+    0.96,
+    2.36
    ],
    "corners": [
     3.6,
@@ -800,7 +1520,7 @@
     2.4,
     1.8
    ],
-   "nota": "Ararat es último con 0 pts y -12 de diferencia de gol; NEC (8.º, 10 pts) pelea el top 8 tras ganar 3-1 al Rennes. Linssen es el máximo goleador de la Europa League con 5 goles."
+   "nota": "Ararat es último con 0 pts y -12 de diferencia de gol; NEC (8.º, 10 pts) pelea el top 8 tras ganar 3-1 al Rennes. Linssen es el máximo goleador de la Europa League con 5 goles. Favorito visitante claro (~68 %) y el mercado espera goles (más de 2.5 a 1.40)."
   },
   {
    "liga": "Europa League",
@@ -809,8 +1529,8 @@
    "fecha": "2026-12-10",
    "hora": "12:45",
    "xg": [
-    0.7,
-    2.25
+    0.8,
+    2.41
    ],
    "corners": [
     3.4,
@@ -820,7 +1540,7 @@
     2.5,
     1.8
    ],
-   "nota": "Hapoel (35.º, 1 pt) está casi fuera; Juventus (2.ª, 13 pts) busca asegurar el top 8. La Juve no tendrá a Yildiz, Locatelli, Khéphren Thuram ni Openda, pero sigue siendo amplia favorita (~72 %)."
+   "nota": "Hapoel (35.º, 1 pt) está casi fuera; Juventus (2.ª, 13 pts) busca asegurar el top 8. La Juve no tendrá a Yildiz, Locatelli, Khéphren Thuram ni Openda, pero sigue siendo amplia favorita (~73 %). El partido se juega en el estadio Giulești de Bucarest, no en Israel."
   },
   {
    "liga": "Europa League",
@@ -829,8 +1549,8 @@
    "fecha": "2026-12-10",
    "hora": "12:45",
    "xg": [
-    0.95,
-    1.85
+    1.08,
+    1.98
    ],
    "corners": [
     4.4,
@@ -840,7 +1560,7 @@
     2.2,
     2.0
    ],
-   "nota": "Jagiellonia (30.º, 4 pts) necesita ganar; Palace (12.º, 8 pts) viene de ganar 2-1 a la Real Sociedad con Thomas Frank como técnico. Ismaila Sarr es baja en el Palace."
+   "nota": "Jagiellonia (30.º, 4 pts) necesita ganar; Palace (12.º, 8 pts) viene de ganar 2-1 a la Real Sociedad con Thomas Frank como técnico. Ismaila Sarr es baja en el Palace. Favorito visitante (~58 %), con más de 2.5 a 1.53."
   },
   {
    "liga": "Europa League",
@@ -849,8 +1569,8 @@
    "fecha": "2026-12-10",
    "hora": "12:45",
    "xg": [
-    1.25,
-    1.1
+    1.35,
+    1.2
    ],
    "corners": [
     5.4,
@@ -860,7 +1580,7 @@
     2.4,
     2.5
    ],
-   "nota": "Marsella (24.º, 6 pts) perdió sus tres primeros partidos y ganó los dos siguientes; Celta (32.º, 3 pts) perdió 1-2 en casa con el Bournemouth. Ambos necesitan ganar. Bajas: Kondogbia y Emerson en el Marsella; Hugo González y Manu Sánchez en el Celta."
+   "nota": "Marsella (24.º, 6 pts) perdió sus tres primeros partidos y ganó los dos siguientes; Celta (32.º, 3 pts) perdió 1-2 en casa con el Bournemouth. Ambos necesitan ganar. Bajas: Kondogbia y Emerson en el Marsella; Hugo González y Manu Sánchez en el Celta. Mercado: Marsella ~40 % y el más/menos 2.5 parejo (1.91 a cada lado)."
   },
   {
    "liga": "Europa League",
@@ -869,8 +1589,8 @@
    "fecha": "2026-12-10",
    "hora": "12:45",
    "xg": [
-    1.15,
-    1.45
+    1.31,
+    1.61
    ],
    "corners": [
     4.6,
@@ -880,7 +1600,7 @@
     2.4,
     2.2
    ],
-   "nota": "Duelo directo: Omonia (26.º) y Celtic (25.º) tienen 6 pts y están justo fuera del playoff. El Celtic de Martin O'Neill no tiene a Johnston ni a Baur. Leve favorito visitante según el mercado."
+   "nota": "Duelo directo: Omonia (26.º) y Celtic (25.º) tienen 6 pts y están justo fuera del playoff. El Celtic de Martin O'Neill no tiene a Johnston ni a Baur. Leve favorito visitante según el mercado (~44 %), que espera más goles de lo que tenía (más de 2.5 a 1.57)."
   },
   {
    "liga": "Europa League",
@@ -889,8 +1609,8 @@
    "fecha": "2026-12-10",
    "hora": "12:45",
    "xg": [
-    1.4,
-    1.35
+    1.56,
+    1.54
    ],
    "corners": [
     5.0,
@@ -900,7 +1620,7 @@
     2.1,
     2.1
    ],
-   "nota": "Anderlecht (11.º, 9 pts) y Hoffenheim (15.º, 7) están en zona de playoff y buscan acercarse al top 8. Ambos con varias bajas. El mercado los ve exactamente parejos (2.55 a cada lado)."
+   "nota": "Anderlecht (11.º, 9 pts) y Hoffenheim (15.º, 7) están en zona de playoff y buscan acercarse al top 8. Ambos con varias bajas. El mercado los ve parejos (2.55 contra 2.45) y espera goles (más de 2.5 a 1.50), por eso subí el total."
   },
   {
    "liga": "Europa League",
@@ -921,6 +1641,26 @@
     2.3
    ],
    "nota": "Rennes (22.º, 6 pts) viene de perder 3-1 en Nimega; Dinamo (17.º, 7 pts) perdió 0-2 en casa con el Leverkusen. Rennes no tendrá a Brice Samba ni a Mahdi Camara."
+  },
+  {
+   "liga": "Europa League",
+   "home": "Celje",
+   "away": "Olympiacos",
+   "fecha": "2026-12-10",
+   "hora": "12:45",
+   "xg": [
+    0.91,
+    1.93
+   ],
+   "corners": [
+    4.0,
+    6.0
+   ],
+   "cards": [
+    2.3,
+    1.9
+   ],
+   "nota": "Celje (28.º, 5 pts) recibe a un Olympiacos (9.º, 10 pts) que viene de perder 2-4 en casa con el Milan y no tendrá a El Kaabi, Hezze ni Chiquinho. Favorito visitante (~60 %)."
   },
   {
    "liga": "Conference League",
@@ -1089,8 +1829,8 @@
    "fecha": "2026-12-10",
    "hora": "15:00",
    "xg": [
-    1.55,
-    0.9
+    1.65,
+    1.0
    ],
    "corners": [
     6.0,
@@ -1109,8 +1849,8 @@
    "fecha": "2026-12-10",
    "hora": "15:00",
    "xg": [
-    2.55,
-    0.6
+    2.71,
+    0.73
    ],
    "corners": [
     7.0,
@@ -1120,7 +1860,7 @@
     1.6,
     2.4
    ],
-   "nota": "Bournemouth es líder con pleno de 15 puntos (+10) y puede ser el segundo equipo inglés en ganar sus seis primeros partidos UEFA. Plzeň es 19.º con 6. Amplio favorito local (~79 %)."
+   "nota": "Bournemouth es líder con pleno de 15 puntos (+10) y puede ser el segundo equipo inglés en ganar sus seis primeros partidos UEFA. Plzeň es 19.º con 6. Amplio favorito local (~79 %); más de 2.5 a 1.36."
   },
   {
    "liga": "Europa League",
@@ -1129,8 +1869,8 @@
    "fecha": "2026-12-10",
    "hora": "15:00",
    "xg": [
-    1.95,
-    1.0
+    2.11,
+    1.1
    ],
    "corners": [
     6.2,
@@ -1140,7 +1880,7 @@
     1.8,
     2.6
    ],
-   "nota": "Leverkusen (4.º, 12 pts) y Beşiktaş (7.º, 10) pelean por el top 8. Leverkusen no tendrá a Andrich, Terrier ni Lucas Vázquez, pero llega tras ganar 0-2 en Zagreb. Favorito local (~60 %)."
+   "nota": "Leverkusen (4.º, 12 pts) y Beşiktaş (7.º, 10) pelean por el top 8. Leverkusen no tendrá a Andrich, Terrier ni Lucas Vázquez, pero llega tras ganar 0-2 en Zagreb. Favorito local (~60 %) con más de 2.5 a 1.44."
   },
   {
    "liga": "Europa League",
@@ -1149,8 +1889,8 @@
    "fecha": "2026-12-10",
    "hora": "15:00",
    "xg": [
-    1.65,
-    1.1
+    1.78,
+    1.23
    ],
    "corners": [
     5.6,
@@ -1160,7 +1900,7 @@
     2.1,
     2.4
    ],
-   "nota": "Salzburgo (18.º, 7 pts) tiene muchas bajas (Schmid, Mellberg, Kitano, Tabaković, entre otros); Sparta (29.º, 4 pts) necesita ganar y tampoco tiene a Karabec ni a Vindahl."
+   "nota": "Salzburgo (18.º, 7 pts) tiene muchas bajas (Schmid, Mellberg, Kitano, Tabaković, entre otros); Sparta (29.º, 4 pts) necesita ganar y tampoco tiene a Karabec ni a Vindahl. Mercado: Salzburgo ~50 % y más de 2.5 a 1.57."
   },
   {
    "liga": "Europa League",
@@ -1169,8 +1909,8 @@
    "fecha": "2026-12-10",
    "hora": "15:00",
    "xg": [
-    1.2,
-    1.3
+    1.33,
+    1.4
    ],
    "corners": [
     5.0,
@@ -1184,33 +1924,13 @@
   },
   {
    "liga": "Europa League",
-   "home": "Celje",
-   "away": "Olympiacos",
-   "fecha": "2026-12-10",
-   "hora": "15:00",
-   "xg": [
-    0.85,
-    1.8
-   ],
-   "corners": [
-    4.0,
-    6.0
-   ],
-   "cards": [
-    2.3,
-    1.9
-   ],
-   "nota": "Celje (28.º, 5 pts) recibe a un Olympiacos (9.º, 10 pts) que viene de perder 2-4 en casa con el Milan y no tendrá a El Kaabi, Hezze ni Chiquinho. Favorito visitante (~60 %)."
-  },
-  {
-   "liga": "Europa League",
    "home": "Lyon",
    "away": "Union Saint-Gilloise",
    "fecha": "2026-12-10",
    "hora": "15:00",
    "xg": [
-    1.4,
-    1.05
+    1.5,
+    1.18
    ],
    "corners": [
     5.6,
@@ -1249,8 +1969,8 @@
    "fecha": "2026-12-10",
    "hora": "15:00",
    "xg": [
-    2.35,
-    0.55
+    2.71,
+    0.71
    ],
    "corners": [
     6.8,
@@ -1260,7 +1980,7 @@
     1.6,
     2.4
    ],
-   "nota": "La Real Sociedad (27.ª, 5 pts) está fuera del playoff y obligada a ganar; Torreense (23.º, 6 pts) es debutante con dos victorias. La Real no tendrá a Yangel Herrera ni a Barrenetxea. Amplio favorito local (~78 %)."
+   "nota": "La Real Sociedad (27.ª, 5 pts) está fuera del playoff y obligada a ganar; Torreense (23.º, 6 pts) es debutante con dos victorias. La Real no tendrá a Yangel Herrera ni a Barrenetxea. Amplio favorito local (~79 %) y el mercado espera goles (más de 2.5 a 1.33), por eso subí el total."
   },
   {
    "liga": "Europa League",
@@ -1269,8 +1989,8 @@
    "fecha": "2026-12-10",
    "hora": "15:00",
    "xg": [
-    2.8,
-    0.45
+    3.03,
+    0.65
    ],
    "corners": [
     7.2,
@@ -1280,7 +2000,187 @@
     1.4,
     2.2
    ],
-   "nota": "Benfica (5.º, 12 pts) apunta al top 8 ante un OFI (21.º, 6 pts) que no tendrá a Borja González. Es el favorito más claro de la jornada (~85 %)."
+   "nota": "Benfica (5.º, 12 pts) apunta al top 8 ante un OFI (21.º, 6 pts) que no tendrá a Borja González. Es el favorito más claro de la jornada (~84 %); más de 2.5 a 1.29, por eso subí el total."
+  },
+  {
+   "liga": "Copa Chile",
+   "home": "Colo Colo",
+   "away": "O'Higgins",
+   "fecha": "2026-12-10",
+   "hora": "16:00",
+   "xg": [
+    1.7,
+    0.95
+   ],
+   "corners": [
+    5.6,
+    4.0
+   ],
+   "cards": [
+    2.2,
+    2.6
+   ],
+   "nota": "Vuelta de semifinal: Colo Colo ganó 5-2 la ida en Rancagua, con doblete de Lautaro Pastrán. El estadio no está confirmado oficialmente (el Monumental está ocupado por un concierto y apuntan al Fiscal de Talca). O'Higgins viene de jugarse la permanencia en liga el domingo. Sin cuotas: Colo Colo favorito."
+  },
+  {
+   "liga": "Copa Chile",
+   "home": "Universidad de Chile",
+   "away": "Coquimbo Unido",
+   "fecha": "2026-12-10",
+   "hora": "16:00",
+   "xg": [
+    1.35,
+    1.0
+   ],
+   "corners": [
+    5.2,
+    4.6
+   ],
+   "cards": [
+    2.4,
+    2.6
+   ],
+   "nota": "Vuelta de semifinal en El Teniente de Rancagua: la U ganó 2-0 la ida en Coquimbo (Aránguiz y Arce). El campeón de la Copa Chile juega con el 3.º de la liga por el cupo Chile 4 a Libertadores. Coquimbo, ya clasificado a Libertadores, necesita al menos dos goles. Sin cuotas: estimación propia."
+  },
+  {
+   "liga": "Copa Ecuador",
+   "home": "Independiente del Valle",
+   "away": "Universidad Católica",
+   "fecha": "2026-12-10",
+   "hora": "19:00",
+   "xg": [
+    1.7,
+    0.85
+   ],
+   "corners": [
+    5.8,
+    4.0
+   ],
+   "cards": [
+    2.2,
+    2.6
+   ],
+   "nota": "Final a partido único en el Alejandro Serrano Aguilar de Cuenca. IDV, campeón de la LigaPro (86 pts) y de la Supercopa (le ganó 3-0 a Católica en mayo), busca el triplete; eliminó a Delfín 5-0 en el global. Católica es el campeón vigente y eliminó a Liga 4-3. Sin cuotas: IDV favorito."
+  },
+  {
+   "liga": "Saudi Pro League",
+   "home": "Al Qadsiah",
+   "away": "Al Fateh",
+   "fecha": "2026-12-11",
+   "hora": "06:40",
+   "xg": [
+    2.15,
+    0.7
+   ],
+   "corners": [
+    6.2,
+    3.3
+   ],
+   "cards": [
+    1.7,
+    2.3
+   ],
+   "nota": "Fecha 15: Al Qadsiah (31 puntos, en la pelea por el título) recibe a Al Fateh, 16.º y con 25 goles en contra en 13 partidos. Al Qadsiah juega el lunes contra Al Shamal en la AFC Champions League, así que puede rotar algo. El modelo de OddsCalendar le da un 54 % (no es una cuota de mercado); por la diferencia en la tabla, la estimación sube su probabilidad a cerca del 70 %."
+  },
+  {
+   "liga": "Saudi Pro League",
+   "home": "Al Kholood",
+   "away": "Al Hilal",
+   "fecha": "2026-12-11",
+   "hora": "09:50",
+   "xg": [
+    0.75,
+    2.5
+   ],
+   "corners": [
+    3.3,
+    6.5
+   ],
+   "cards": [
+    2.3,
+    1.5
+   ],
+   "nota": "Fecha 15, en el estadio de Ar-Rass: Al Hilal es líder con 36 puntos y un partido menos, y lleva seis victorias seguidas en la liga; Al Kholood es 11.º y viene de ganar 3-1 en Neom. Al Hilal ganó los últimos cuatro duelos directos (6-0, 3-1, 5-1 y 4-2). Summerville sigue de baja, y Al Hilal llega de jugar contra Al Ain el lunes. El modelo de Sports Mole da a Al Hilal un 80 %."
+  },
+  {
+   "liga": "Saudi Pro League",
+   "home": "Al Ittihad",
+   "away": "Al Ahli",
+   "fecha": "2026-12-11",
+   "hora": "12:30",
+   "xg": [
+    1.4,
+    1.55
+   ],
+   "corners": [
+    4.9,
+    4.8
+   ],
+   "cards": [
+    2.6,
+    2.7
+   ],
+   "nota": "Clásico de Yeda (fecha 15): Al Ahli es 4.º con 30 puntos y Al Ittihad 5.º con 28 y un partido menos; los dos persiguen a Al Hilal. Al Ittihad llega con la forma DWDWW y Al Ahli con WWWLW; Toney y En-Nesyri marcaron dobletes en la última fecha. El mercado favorece a Al Ahli (cuotas de 2,22 contra 2,79). Es clásico: se esperan más tarjetas."
+  },
+  {
+   "liga": "Saudi Pro League",
+   "home": "Neom",
+   "away": "Al Taawoun",
+   "fecha": "2026-12-12",
+   "hora": "07:40",
+   "xg": [
+    1.45,
+    0.85
+   ],
+   "corners": [
+    5.4,
+    4.0
+   ],
+   "cards": [
+    2.1,
+    2.4
+   ],
+   "nota": "Fecha 15, en Tabuk: Neom es 6.º con 22 puntos pero viene de perder 1-3 en casa con Al Kholood. Al Taawoun está en la zona baja de la tabla (17.º en la de ESPN) y juega el miércoles en Doha por la AFC Champions League Two, así que puede llegar cansado o con rotaciones. El modelo de OddsCalendar da un 40 % al local, 33 % al empate y 28 % a la visita, sin cuotas de mercado; la estimación favorece más a Neom por la diferencia en la tabla."
+  },
+  {
+   "liga": "Saudi Pro League",
+   "home": "Al Ettifaq",
+   "away": "Al Hazem",
+   "fecha": "2026-12-12",
+   "hora": "09:25",
+   "xg": [
+    1.7,
+    0.85
+   ],
+   "corners": [
+    5.6,
+    3.9
+   ],
+   "cards": [
+    2.0,
+    2.4
+   ],
+   "nota": "Fecha 15: Al Ettifaq es 7.º con 19 puntos; Al Hazem es 15.º y llega con un punto en sus últimos cinco partidos (0,2 por partido, también de visita). Todavía no hay cuotas; la estimación da a Al Ettifaq cerca del 58 %."
+  },
+  {
+   "liga": "Saudi Pro League",
+   "home": "Al Nassr",
+   "away": "Al Shabab",
+   "fecha": "2026-12-12",
+   "hora": "12:30",
+   "xg": [
+    2.25,
+    0.85
+   ],
+   "corners": [
+    6.3,
+    3.4
+   ],
+   "cards": [
+    1.8,
+    2.3
+   ],
+   "nota": "Fecha 15, en el Al-Awwal Park: Al Nassr es 2.º con 34 puntos y le ganó 1-0 a Al Qadsiah con un gol de cabeza de Ronaldo; en casa saca 2,6 puntos por partido. Al Shabab es 8.º, pero viene en buena racha (WDWWW). Al Nassr juega el martes en Doha contra Al Gharafa y sigue sin Iñigo Martínez (rodilla; lo reemplaza Simakan). Todavía no hay cuotas; la estimación le da cerca del 70 %."
   }
  ]
 }
