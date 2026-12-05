@@ -323,6 +323,28 @@
    "fecha": "2026-12-05",
    "hg": 0,
    "ag": 4
+  },
+  {
+   "home": "Buyuksehyr",
+   "away": "Fenerbahce",
+   "fecha": "2026-12-05",
+   "hg": 2,
+   "ag": 2,
+   "cards": 4
+  },
+  {
+   "home": "Aarhus",
+   "away": "Randers FC",
+   "fecha": "2026-12-05",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "home": "Hartberg",
+   "away": "Grazer AK",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 2
   }
  ]
 }
