@@ -100,17 +100,24 @@ def load_results(prev, cur, year):
     return out
 
 
+def day_start():
+    """Inicio del día de hoy en Colombia: los partidos de hoy se muestran todo el día, aunque ya hayan empezado."""
+    t = datetime.now(TZ)
+    return t.replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
+
+
 def load_fixtures(results, year):
     now = S.now_utc().timestamp()
+    since = min(now - 3 * 3600, day_start())
     end = now + DAYS_AHEAD * 86400
     fx = []
     try:
-        fx = [f for f in S.fdco_fixtures() if now - 3 * 3600 <= f["ts"] <= end]
+        fx = [f for f in S.fdco_fixtures() if since <= f["ts"] <= end]
         note("football-data.co.uk", True, "resultados, córners, tarjetas y cuotas")
     except Exception as e:
         note("football-data.co.uk", False, str(e)[:120])
     try:
-        fx += [f for f in S.fdco_extra_fixtures() if now - 3 * 3600 <= f["ts"] <= end]
+        fx += [f for f in S.fdco_extra_fixtures() if since <= f["ts"] <= end]
     except Exception as e:
         print(f"Ligas adicionales sin próximos partidos: {e}")
     # respaldo y días adicionales desde la API oficial
@@ -121,7 +128,7 @@ def load_fixtures(results, year):
                 continue
             names = {r["home"] for r in results[code]} | {r["away"] for r in results[code]}
             for m in fm:
-                if m["status"] not in ("SCHEDULED", "TIMED") or not (now - 3 * 3600 <= m["ts"] <= end):
+                if m["status"] not in ("SCHEDULED", "TIMED") or not (since <= m["ts"] <= end):
                     continue
                 h, a = S.best_match(m["home"], names)[0], S.best_match(m["away"], names)[0]
                 if not h or not a:
@@ -311,7 +318,7 @@ def ia_matches():
                     row.update(k_h=r["cards"], k_a=0)
                 played.setdefault(code, []).append(row)
                 continue
-            if ts < now - 3 * 3600:
+            if ts < min(now - 3 * 3600, day_start()):
                 continue
             try:
                 lh, la = (float(x) for x in m["xg"])

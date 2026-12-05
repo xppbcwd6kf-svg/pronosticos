@@ -61,7 +61,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .open-b svg{transition:transform .2s}.m.open .open-b svg{transform:rotate(90deg)}
 .foot{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:10px;margin-top:6px;font-size:13px;color:var(--mut)}
 .foot b{color:var(--navy);font-weight:800;white-space:nowrap}
-.tag-ia{color:#0c6a8a;font-weight:800}.tag-dz{color:#c26a00;font-weight:800}
+.tag-ia{color:#0c6a8a;font-weight:800}.played{color:#c26a00;font-weight:800}.tag-dz{color:#c26a00;font-weight:800}
 .det{display:none;padding-top:4px}.m.open .det{display:block}
 .blk{background:var(--bg);border-radius:16px;padding:12px 14px;margin-top:10px}
 .blk h4{margin:0 0 8px;font-size:14px;font-weight:900;display:flex;justify-content:space-between;gap:8px}.blk h4 span{color:var(--mut);font-weight:700}
@@ -211,7 +211,7 @@ function card(m){
   const s=m.src||{},[cl,cc]=conf(m.pick.p);
   const cm=(k,lb)=>s[k]?`<div class="lb">${lb}</div>${s[k].map(x=>`<div>${+x}%</div>`).join('')}`:'';
   return `<article class="m">
-  <div class="when">${esc(m.day)} · ${esc(m.hour)}</div>
+  <div class="when">${esc(m.day)} · ${esc(m.hour)}${m.ts*1000<Date.now()?' · <span class="played">Ya empezó o terminó</span>':''}</div>
   ${teams(m)}
   <div class="pred"><small>Pronóstico:</small><b>${esc((m.pred_score||m.scores[0]).s.replace('-',' - '))}</b></div>
   <div class="probs"><i class="H" style="width:${+m.p[0]}%"></i><i class="D" style="width:${+m.p[1]}%"></i><i class="A" style="width:${+m.p[2]}%"></i></div>

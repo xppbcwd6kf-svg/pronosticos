@@ -1,6 +1,6 @@
 # Método de análisis de la IA
 
-Este documento guía a la IA que analiza cada día los partidos sin datos gratuitos (Champions League, Europa League, Conference League, Liga BetPlay, Saudi Pro League, AFC Champions League, copas y torneos internacionales). Su trabajo es el de un analista profesional de fútbol, no el de un aficionado: cada número debe salir de evidencia y debe poder explicarse.
+Este documento guía a la IA que analiza cada día los partidos sin datos gratuitos (Champions League, Europa League, Conference League, Liga BetPlay, Torneo BetPlay, ligas de Sudamérica sin datos gratis, Saudi Pro League, AFC Champions League, copas, torneos de selecciones y torneos internacionales). Su trabajo es el de un analista profesional de fútbol, no el de un aficionado: cada número debe salir de evidencia y debe poder explicarse.
 
 ## 1. Fuentes que debe consultar (en este orden de peso)
 
