@@ -508,16 +508,19 @@ def update_history(preds, results):
                      key=lambda h: -h["ts"])
     for h in pending[:30]:
         t = datetime.fromtimestamp(h["ts"], TZ)
-        recent.append(dict(liga=h["liga"], home=h["home"], away=h["away"], date=f"{t.day}/{t.month}", score=None,
+        recent.append(dict(liga=h["liga"], home=h["home"], away=h["away"], date=f"{t.day}/{t.month}", ts=h["ts"],
+                           day=f"{DIAS[t.weekday()]} {t.day} {MESES[t.month - 1]}", hour=hour(t), score=None,
                            pick=h["pick"]["label"], pp=h["pick"]["p"], hit=None, pending=True,
                            safe=(h.get("safe") or {}).get("label"), sp=(h.get("safe") or {}).get("p"), hit_safe=None))
-    for h in done[:25]:
+    for h in done[:80]:
         t = datetime.fromtimestamp(h["ts"], TZ)
-        recent.append(dict(liga=h["liga"], home=h["home"], away=h["away"], date=f"{t.day}/{t.month}",
+        recent.append(dict(liga=h["liga"], home=h["home"], away=h["away"], date=f"{t.day}/{t.month}", ts=h["ts"],
+                           day=f"{DIAS[t.weekday()]} {t.day} {MESES[t.month - 1]}", hour=hour(t),
                            score=f"{h['result']['hg']}-{h['result']['ag']}", pick=h["pick"]["label"],
                            pp=h["pick"]["p"], hit=h["result"]["hit_pick"],
                            safe=(h.get("safe") or {}).get("label"), sp=(h.get("safe") or {}).get("p"),
                            hit_safe=h["result"].get("hit_safe")))
+    recent.sort(key=lambda r: -r["ts"])
     return dict(summary=summary, recent=recent, total=len(done))
 
 
