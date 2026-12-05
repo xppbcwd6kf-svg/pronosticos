@@ -11,6 +11,7 @@ Página con pronósticos de goles, córners y tarjetas para Premier League, LaLi
 | [football-data.co.uk](https://www.football-data.co.uk) | Resultados, córners, tarjetas, árbitros, próximos partidos y cuotas | No |
 | [ClubElo](http://clubelo.com) | Pronóstico propio por ranking Elo | No |
 | [football-data.org](https://www.football-data.org) | Respaldo de partidos y resultados | Sí, gratis (opcional) |
+| IA (tarea programada de Claude) | Champions, Europa League, Conference League, Liga BetPlay y otros torneos sin datos gratis → `data/ia.json` | No |
 
 - `scripts/model.py`: Dixon-Coles para goles; tasas por equipo y árbitro para córners y tarjetas.
 - El resultado 1X2 mezcla modelo (40 %), casas de apuestas (40 %) y Elo (20 %).

@@ -1,0 +1,446 @@
+{
+ "nota": "Partidos de competiciones sin fuente gratuita de estadísticas, analizados por IA con información pública. Cada partido indica su liga.",
+ "actualizado": "2026-12-04",
+ "partidos": [
+  {
+   "home": "Deportivo Cali",
+   "away": "América de Cali",
+   "fecha": "2026-12-05",
+   "hora": "19:00",
+   "xg": [
+    1.05,
+    1.25
+   ],
+   "corners": [
+    4.6,
+    4.8
+   ],
+   "cards": [
+    3.1,
+    2.9
+   ],
+   "nota": "Clásico vallecaucano, fecha 5 del grupo B. América está obligado a ganar para seguir con opción de final.",
+   "liga": "Liga BetPlay"
+  },
+  {
+   "home": "Atlético Bucaramanga",
+   "away": "Millonarios",
+   "fecha": "2026-12-05",
+   "hora": "19:00",
+   "xg": [
+    1.15,
+    1.05
+   ],
+   "corners": [
+    4.8,
+    4.2
+   ],
+   "cards": [
+    2.8,
+    2.7
+   ],
+   "nota": "Millonarios lidera el grupo B: si gana y América no le gana a Cali, clasifica a la final. Bucaramanga es fuerte de local.",
+   "liga": "Liga BetPlay"
+  },
+  {
+   "home": "Once Caldas",
+   "away": "Independiente Santa Fe",
+   "fecha": "2026-12-06",
+   "hora": "18:30",
+   "xg": [
+    1.25,
+    1.05
+   ],
+   "corners": [
+    5.0,
+    4.3
+   ],
+   "cards": [
+    2.6,
+    2.8
+   ],
+   "nota": "Grupo A muy apretado: Santa Fe llega con 5 puntos y necesita ganar para alcanzar a Nacional y Medellín.",
+   "liga": "Liga BetPlay"
+  },
+  {
+   "home": "Independiente Medellín",
+   "away": "Atlético Nacional",
+   "fecha": "2026-12-06",
+   "hora": "18:30",
+   "xg": [
+    1.2,
+    1.25
+   ],
+   "corners": [
+    4.9,
+    4.7
+   ],
+   "cards": [
+    3.3,
+    3.1
+   ],
+   "nota": "Clásico paisa entre los dos líderes del grupo A, ambos con 6 puntos. Partido de mucha fricción.",
+   "liga": "Liga BetPlay"
+  },
+  {
+   "liga": "Champions League",
+   "home": "Viking",
+   "away": "Feyenoord",
+   "fecha": "2026-12-08",
+   "hora": "12:45",
+   "xg": [
+    1.2,
+    1.5
+   ],
+   "corners": [
+    4.5,
+    5.0
+   ],
+   "cards": [
+    2.0,
+    2.0
+   ],
+   "nota": "Fase liga, jornada 6."
+  },
+  {
+   "liga": "Champions League",
+   "home": "Villarreal",
+   "away": "Sabah",
+   "fecha": "2026-12-08",
+   "hora": "12:45",
+   "xg": [
+    2.3,
+    0.6
+   ],
+   "corners": [
+    6.5,
+    3.0
+   ],
+   "cards": [
+    1.6,
+    2.2
+   ],
+   "nota": "Fase liga, jornada 6."
+  },
+  {
+   "liga": "Champions League",
+   "home": "AEK Atenas",
+   "away": "Galatasaray",
+   "fecha": "2026-12-08",
+   "hora": "15:00",
+   "xg": [
+    1.3,
+    1.4
+   ],
+   "corners": [
+    4.8,
+    4.8
+   ],
+   "cards": [
+    2.4,
+    2.5
+   ],
+   "nota": "Fase liga, jornada 6."
+  },
+  {
+   "liga": "Champions League",
+   "home": "Roma",
+   "away": "Sporting CP",
+   "fecha": "2026-12-08",
+   "hora": "15:00",
+   "xg": [
+    1.4,
+    1.2
+   ],
+   "corners": [
+    5.2,
+    4.5
+   ],
+   "cards": [
+    2.3,
+    2.2
+   ],
+   "nota": "Fase liga, jornada 6."
+  },
+  {
+   "liga": "Champions League",
+   "home": "Aston Villa",
+   "away": "PSG",
+   "fecha": "2026-12-08",
+   "hora": "15:00",
+   "xg": [
+    1.3,
+    1.6
+   ],
+   "corners": [
+    4.8,
+    5.4
+   ],
+   "cards": [
+    2.0,
+    1.9
+   ],
+   "nota": "Fase liga, jornada 6. El PSG viene de empatar 2-2 con la Roma."
+  },
+  {
+   "liga": "Champions League",
+   "home": "Barcelona",
+   "away": "Manchester City",
+   "fecha": "2026-12-08",
+   "hora": "15:00",
+   "xg": [
+    1.7,
+    1.5
+   ],
+   "corners": [
+    5.5,
+    5.0
+   ],
+   "cards": [
+    2.1,
+    2.0
+   ],
+   "nota": "Fase liga, jornada 6."
+  },
+  {
+   "liga": "Champions League",
+   "home": "Bayern Múnich",
+   "away": "Slavia Praga",
+   "fecha": "2026-12-08",
+   "hora": "15:00",
+   "xg": [
+    2.8,
+    0.6
+   ],
+   "corners": [
+    7.5,
+    2.8
+   ],
+   "cards": [
+    1.3,
+    2.2
+   ],
+   "nota": "Fase liga, jornada 6."
+  },
+  {
+   "liga": "Champions League",
+   "home": "Manchester United",
+   "away": "RB Leipzig",
+   "fecha": "2026-12-08",
+   "hora": "15:00",
+   "xg": [
+    1.6,
+    1.4
+   ],
+   "corners": [
+    5.5,
+    4.8
+   ],
+   "cards": [
+    2.0,
+    2.1
+   ],
+   "nota": "Fase liga, jornada 6."
+  },
+  {
+   "liga": "Champions League",
+   "home": "Napoli",
+   "away": "Club Brugge",
+   "fecha": "2026-12-08",
+   "hora": "15:00",
+   "xg": [
+    1.8,
+    0.9
+   ],
+   "corners": [
+    6.0,
+    3.8
+   ],
+   "cards": [
+    1.8,
+    2.0
+   ],
+   "nota": "Fase liga, jornada 6."
+  },
+  {
+   "liga": "Champions League",
+   "home": "Slovan Bratislava",
+   "away": "Shakhtar Donetsk",
+   "fecha": "2026-12-09",
+   "hora": "12:45",
+   "xg": [
+    1.1,
+    1.5
+   ],
+   "corners": [
+    4.3,
+    5.0
+   ],
+   "cards": [
+    2.2,
+    2.0
+   ],
+   "nota": "Fase liga, jornada 6."
+  },
+  {
+   "liga": "Champions League",
+   "home": "Real Betis",
+   "away": "Como",
+   "fecha": "2026-12-09",
+   "hora": "12:45",
+   "xg": [
+    1.5,
+    1.3
+   ],
+   "corners": [
+    5.3,
+    4.7
+   ],
+   "cards": [
+    2.4,
+    2.3
+   ],
+   "nota": "Fase liga, jornada 6."
+  },
+  {
+   "liga": "Champions League",
+   "home": "Arsenal",
+   "away": "Real Madrid",
+   "fecha": "2026-12-09",
+   "hora": "15:00",
+   "xg": [
+    1.4,
+    1.4
+   ],
+   "corners": [
+    6.0,
+    4.5
+   ],
+   "cards": [
+    2.0,
+    2.2
+   ],
+   "nota": "Fase liga, jornada 6. Real Madrid llega como el único equipo con puntaje perfecto en la fase liga."
+  },
+  {
+   "liga": "Champions League",
+   "home": "Liverpool",
+   "away": "Porto",
+   "fecha": "2026-12-09",
+   "hora": "15:00",
+   "xg": [
+    2.0,
+    0.9
+   ],
+   "corners": [
+    6.5,
+    3.8
+   ],
+   "cards": [
+    1.7,
+    2.3
+   ],
+   "nota": "Fase liga, jornada 6."
+  },
+  {
+   "liga": "Champions League",
+   "home": "Borussia Dortmund",
+   "away": "Inter",
+   "fecha": "2026-12-09",
+   "hora": "15:00",
+   "xg": [
+    1.4,
+    1.4
+   ],
+   "corners": [
+    5.2,
+    4.8
+   ],
+   "cards": [
+    2.0,
+    2.0
+   ],
+   "nota": "Fase liga, jornada 6."
+  },
+  {
+   "liga": "Champions League",
+   "home": "Stuttgart",
+   "away": "Lille",
+   "fecha": "2026-12-09",
+   "hora": "15:00",
+   "xg": [
+    1.6,
+    1.2
+   ],
+   "corners": [
+    5.4,
+    4.5
+   ],
+   "cards": [
+    1.9,
+    2.0
+   ],
+   "nota": "Fase liga, jornada 6."
+  },
+  {
+   "liga": "Champions League",
+   "home": "PSV",
+   "away": "Atlético de Madrid",
+   "fecha": "2026-12-09",
+   "hora": "15:00",
+   "xg": [
+    1.4,
+    1.4
+   ],
+   "corners": [
+    5.3,
+    4.6
+   ],
+   "cards": [
+    2.0,
+    2.5
+   ],
+   "nota": "Fase liga, jornada 6."
+  },
+  {
+   "liga": "Champions League",
+   "home": "Lens",
+   "away": "Bodø/Glimt",
+   "fecha": "2026-12-09",
+   "hora": "15:00",
+   "xg": [
+    1.6,
+    1.2
+   ],
+   "corners": [
+    5.5,
+    4.5
+   ],
+   "cards": [
+    1.9,
+    1.8
+   ],
+   "nota": "Fase liga, jornada 6."
+  },
+  {
+   "liga": "Champions League",
+   "home": "LASK",
+   "away": "Fenerbahçe",
+   "fecha": "2026-12-09",
+   "hora": "15:00",
+   "xg": [
+    1.1,
+    1.6
+   ],
+   "corners": [
+    4.4,
+    5.2
+   ],
+   "cards": [
+    2.2,
+    2.2
+   ],
+   "nota": "Fase liga, jornada 6."
+  }
+ ]
+}

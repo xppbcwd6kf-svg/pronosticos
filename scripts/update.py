@@ -224,51 +224,120 @@ def predictions(results, fixtures):
     return preds, info
 
 
-# ---------- Liga BetPlay: análisis hecho por IA (data/colombia.json) ----------
+# ---------- competiciones sin datos gratis: análisis hecho por IA (data/ia.json) ----------
 
-COL = ROOT / "data" / "colombia.json"
+IA_FILES = [ROOT / "data" / "ia.json"]
 
 
-def colombia():
-    """Convierte el análisis de la IA (goles, córners y tarjetas esperados) en las mismas probabilidades del resto."""
-    if not COL.exists():
-        return [], []
-    data = json.loads(COL.read_text(encoding="utf-8"))
+def ia_matches():
+    """Convierte el análisis de la IA (goles, córners y tarjetas esperados) en las mismas probabilidades del resto.
+    Cada partido trae su "liga"; un torneo sin partidos próximos deja de aparecer solo."""
     now = model.now_ts()
-    preds, played = [], []
-    for m in data.get("partidos", []):
-        ts = datetime.strptime(f"{m['fecha']} {m.get('hora') or '18:00'}", "%Y-%m-%d %H:%M").replace(tzinfo=TZ).timestamp()
-        if m.get("resultado"):
-            r = m["resultado"]
-            played.append(dict(home=m["home"], away=m["away"], hg=r["hg"], ag=r["ag"], ts=ts,
-                               **({"c_h": r["corners"], "c_a": 0} if r.get("corners") is not None else {}),
-                               **({"k_h": r["cards"], "k_a": 0} if r.get("cards") is not None else {})))
+    preds, played = [], {}
+    for f in IA_FILES:
+        if not f.exists():
             continue
-        if ts < now - 3 * 3600:
-            continue
-        lh, la = m["xg"]
-        g = model.goal_grid(lh, la, -0.05)
-
-        N = g.shape[0]
-        tri = np.add.outer(np.arange(N), np.arange(N))
-        pH = float(np.tril(g, -1).sum()); pD = float(np.trace(g)); pA = 1 - pH - pD
-        over = lambda k: round(float(g[tri > k].sum()) * 100)
-        flat = sorted(((g[i, j], i, j) for i in range(6) for j in range(6)), reverse=True)[:3]
-        ch, ca = m["corners"]; kh, ka = m["cards"]
-        ct, kt = ch + ca, kh + ka
-        nb = lambda mean, line, d: round(model.nb_over(mean, line, d) * 100)
-        p = dict(liga="Liga BetPlay (IA)", code="COL", home=m["home"], away=m["away"], ts=ts,
-                 derby="clásico" in (m.get("nota") or "").lower(), ref=None, ref_factor=1.0,
-                 p=[round(pH * 100, 1), round(pD * 100, 1), round(pA * 100, 1)], xg=[lh, la],
-                 over15=over(1), over25=over(2), over35=over(3), btts=round(float(g[1:, 1:].sum()) * 100),
-                 scores=[dict(s=f"{i}-{j}", p=round(float(v) * 100, 1)) for v, i, j in flat],
-                 corners=dict(total=round(ct, 1), home=ch, away=ca, o85=nb(ct, 8.5, 1.35), o95=nb(ct, 9.5, 1.35), o105=nb(ct, 10.5, 1.35)),
-                 cards=dict(total=round(kt, 1), home=kh, away=ka, o35=nb(kt, 3.5, 1.3), o45=nb(kt, 4.5, 1.3), o55=nb(kt, 5.5, 1.3)),
-                 counts_ok=True, form=[[], []], src={"model": None, "market": None, "elo": None, "ia": [round(pH * 100), round(pD * 100), round(pA * 100)]},
-                 ia=True, nota=m.get("nota"))
-        p["pick"] = best_pick(p)
-        preds.append(p)
+        data = json.loads(f.read_text(encoding="utf-8"))
+        for m in data.get("partidos", []):
+            liga = m.get("liga") or "Liga BetPlay"
+            code = "IA:" + liga
+            try:
+                ts = datetime.strptime(f"{m['fecha']} {m.get('hora') or '18:00'}", "%Y-%m-%d %H:%M").replace(tzinfo=TZ).timestamp()
+            except (KeyError, ValueError):
+                print(f"IA: partido con fecha inválida, se omite: {m}")
+                continue
+            if m.get("resultado"):
+                r = m["resultado"]
+                row = dict(home=m["home"], away=m["away"], hg=r["hg"], ag=r["ag"], ts=ts)
+                if r.get("corners") is not None:
+                    row.update(c_h=r["corners"], c_a=0)
+                if r.get("cards") is not None:
+                    row.update(k_h=r["cards"], k_a=0)
+                played.setdefault(code, []).append(row)
+                continue
+            if ts < now - 3 * 3600:
+                continue
+            try:
+                lh, la = (float(x) for x in m["xg"])
+                ch, ca = (float(x) for x in m["corners"])
+                kh, ka = (float(x) for x in m["cards"])
+            except (KeyError, TypeError, ValueError):
+                print(f"IA: partido incompleto, se omite: {m.get('home')} - {m.get('away')}")
+                continue
+            g = model.goal_grid(lh, la, -0.05)
+            N = g.shape[0]
+            tri = np.add.outer(np.arange(N), np.arange(N))
+            pH = float(np.tril(g, -1).sum()); pD = float(np.trace(g)); pA = 1 - pH - pD
+            over = lambda k: round(float(g[tri > k].sum()) * 100)
+            flat = sorted(((g[i, j], i, j) for i in range(6) for j in range(6)), reverse=True)[:3]
+            ct, kt = ch + ca, kh + ka
+            nb = lambda mean, line, d: round(model.nb_over(mean, line, d) * 100)
+            p = dict(liga=liga, code=code, home=m["home"], away=m["away"], ts=ts,
+                     derby="clásico" in (m.get("nota") or "").lower(), ref=None, ref_factor=1.0,
+                     p=[round(pH * 100, 1), round(pD * 100, 1), round(pA * 100, 1)], xg=[lh, la],
+                     over15=over(1), over25=over(2), over35=over(3), btts=round(float(g[1:, 1:].sum()) * 100),
+                     scores=[dict(s=f"{i}-{j}", p=round(float(v) * 100, 1)) for v, i, j in flat],
+                     corners=dict(total=round(ct, 1), home=ch, away=ca, o85=nb(ct, 8.5, 1.35), o95=nb(ct, 9.5, 1.35), o105=nb(ct, 10.5, 1.35)),
+                     cards=dict(total=round(kt, 1), home=kh, away=ka, o35=nb(kt, 3.5, 1.3), o45=nb(kt, 4.5, 1.3), o55=nb(kt, 5.5, 1.3)),
+                     counts_ok=True, form=[[], []],
+                     src={"model": None, "market": None, "elo": None, "ia": [round(pH * 100), round(pD * 100), round(pA * 100)]},
+                     ia=True, nota=m.get("nota"))
+            p["pick"] = best_pick(p)
+            preds.append(p)
     return preds, played
+
+
+# ---------- análisis escrito para los partidos con datos ----------
+
+def pct(x):
+    return f"{round(x)} %"
+
+
+def write_analysis(p):
+    h, a, P = p["home"], p["away"], p["p"]
+    out = []
+    if P[0] >= 50:
+        out.append(f"{h} llega como favorito en casa ({pct(P[0])}).")
+    elif P[2] >= 45:
+        out.append(f"{a} es favorito aun jugando de visitante ({pct(P[2])}).")
+    else:
+        out.append(f"Partido parejo: local {pct(P[0])}, empate {pct(P[1])} y visita {pct(P[2])}.")
+    fh, fa = p.get("form") or ([], [])
+    def forma(team, f):
+        if len(f) < 3:
+            return None
+        g, e = f.count("G"), f.count("E")
+        v = "victoria" if g == 1 else "victorias"
+        em = "empate" if e == 1 else "empates"
+        return f"{team} suma {g} {v} y {e} {em} en sus últimos {len(f)} partidos"
+    fr = [x for x in (forma(h, fh), forma(a, fa)) if x]
+    if fr:
+        out.append("; ".join(fr) + ".")
+    tot = p["xg"][0] + p["xg"][1]
+    if p["over25"] >= 58:
+        out.append(f"Se espera un partido abierto, con unos {tot:.1f} goles (más de 2.5: {p['over25']} %).")
+    elif p["over25"] <= 42:
+        out.append(f"Se espera un partido cerrado, con unos {tot:.1f} goles (menos de 2.5: {100 - p['over25']} %).")
+    else:
+        out.append(f"Se esperan unos {tot:.1f} goles; ambos anotan tiene {p['btts']} %.")
+    if p.get("counts_ok"):
+        s = f"Proyección de {p['corners']['total']} córners y {p['cards']['total']} tarjetas"
+        if p.get("ref") and p.get("ref_factor", 1) >= 1.08:
+            s += f"; el árbitro {p['ref']} saca más tarjetas que el promedio"
+        elif p.get("ref") and p.get("ref_factor", 1) <= 0.92:
+            s += f"; el árbitro {p['ref']} saca menos tarjetas que el promedio"
+        out.append(s + ".")
+    src = p.get("src") or {}
+    if src.get("model") and src.get("market"):
+        dh = src["model"][0] - src["market"][0]
+        da = src["model"][2] - src["market"][2]
+        if dh >= 8:
+            out.append(f"Ojo: el modelo ve a {h} mejor que las casas de apuestas ({src['model'][0]} % contra {src['market'][0]} %).")
+        elif da >= 8:
+            out.append(f"Ojo: el modelo ve a {a} mejor que las casas de apuestas ({src['model'][2]} % contra {src['market'][2]} %).")
+    if p.get("derby"):
+        out.append("Es clásico: suelen ser más cerrados y con más tarjetas.")
+    return " ".join(out)
 
 
 # ---------- historial de aciertos ----------
@@ -361,11 +430,16 @@ def main():
     print(f"Próximos partidos: {len(fixtures)} · con Elo: {sum(1 for f in fixtures if f.get('elo'))} · "
           f"con cuotas: {sum(1 for f in fixtures if f.get('market'))}")
     preds, info = predictions(results, fixtures)
-    col_preds, col_played = colombia()
-    if col_preds or col_played:
-        preds = sorted(preds + col_preds, key=lambda p: p["ts"])
-        results["COL"] = col_played
-        info["Liga BetPlay (IA)"] = dict(partidos=len(col_played), estadisticas=0, proximos=len(col_preds))
+    for p in preds:
+        p["nota"] = write_analysis(p)
+    ia_preds, ia_played = ia_matches()
+    preds = sorted(preds + ia_preds, key=lambda p: p["ts"])
+    for code, rows in ia_played.items():
+        results[code] = rows
+    for p in ia_preds:
+        info.setdefault(p["liga"], dict(partidos=len(ia_played.get(p["code"], [])), estadisticas=0, proximos=0, ia=True))
+        info[p["liga"]]["proximos"] += 1
+    print(f"Partidos analizados por IA: {len(ia_preds)}")
     track = update_history(preds, results)
     render(preds, info, track)
 

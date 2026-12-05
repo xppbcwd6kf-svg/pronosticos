@@ -6,7 +6,7 @@ on:
   workflow_dispatch:         # botón "Run workflow" para correrlo a mano
   push:                      # también corre cuando cambia el código del robot
     branches: [main]
-    paths: ["scripts/**", ".github/workflows/**", "data/colombia.json"]
+    paths: ["scripts/**", ".github/workflows/**", "data/ia.json"]
 
 permissions:
   contents: write

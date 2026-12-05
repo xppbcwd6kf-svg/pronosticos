@@ -28,11 +28,28 @@ LEAGUES = {
     "N1": ("Eredivisie", "NED", "DED", "main"),
     "P1": ("Liga Portugal", "POR", "PPL", "main"),
     "T1": ("Süper Lig", "TUR", None, "main"),
+    "B1": ("Pro League Bélgica", "BEL", None, "main"),
+    "SC0": ("Premiership Escocia", "SCO", None, "main"),
+    "G1": ("Super League Grecia", "GRE", None, "main"),
     "DNK": ("Superliga Dinamarca", "DEN", None, "extra"),
     "NOR": ("Eliteserien Noruega", "NOR", None, "extra"),
     "SWZ": ("Super League Suiza", "SUI", None, "extra"),
+    "AUT": ("Bundesliga Austria", "AUT", None, "extra"),
+    "SWE": ("Allsvenskan Suecia", "SWE", None, "extra"),
+    "POL": ("Ekstraklasa Polonia", "POL", None, "extra"),
+    "ROU": ("Liga 1 Rumania", "ROM", None, "extra"),
+    "FIN": ("Veikkausliiga Finlandia", "FIN", None, "extra"),
+    "IRL": ("Premier Division Irlanda", "IRL", None, "extra"),
+    "BRA": ("Brasileirão", "BRA", "BSA", "extra"),
+    "ARG": ("Liga Profesional Argentina", "ARG", None, "extra"),
+    "MEX": ("Liga MX", "MEX", None, "extra"),
+    "USA": ("MLS", "USA", None, "extra"),
+    "JPN": ("J1 League Japón", "JPN", None, "extra"),
+    "CHN": ("Superliga China", "CHN", None, "extra"),
 }
-EXTRA_COUNTRY = {"DNK": "Denmark", "NOR": "Norway", "SWZ": "Switzerland"}
+EXTRA_COUNTRY = {"DNK": "Denmark", "NOR": "Norway", "SWZ": "Switzerland", "AUT": "Austria", "SWE": "Sweden",
+                 "POL": "Poland", "ROU": "Romania", "FIN": "Finland", "IRL": "Ireland", "BRA": "Brazil",
+                 "ARG": "Argentina", "MEX": "Mexico", "USA": "USA", "JPN": "Japan", "CHN": "China"}
 
 
 # ---------- utilidades ----------

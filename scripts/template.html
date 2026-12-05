@@ -133,7 +133,8 @@ details{margin:8px 20px 20px;color:var(--mut);font-size:13.5px}summary{font-weig
   <p><b>Resultado:</b> mezcla del modelo propio, las cuotas de las casas de apuestas y el ranking Elo (cuando está disponible).</p>
   <p><b>Marcador y goles:</b> modelo Dixon-Coles con esta temporada y la anterior; lo reciente pesa más.</p>
   <p><b>Córners y tarjetas:</b> lo que genera y concede cada equipo, el árbitro y si es clásico.</p>
-  <p><b>Liga BetPlay (IA):</b> sin fuente gratis de estadísticas; la IA estima con información pública.</p>
+  <p><b>Marcados con IA</b> (Champions, Europa League, Conference League, Liga BetPlay y otros torneos sin estadísticas gratis): la IA los analiza cada día con información pública y estima goles, córners y tarjetas.</p>
+  <p><b>Torneos:</b> cada liga aparece cuando tiene partidos y desaparece sola cuando termina.</p>
   <p><b>Confianza:</b> alta desde 75 %, media desde 62 %. Son probabilidades, no certezas.</p>
   <p id="info"></p>
  </details>
@@ -171,7 +172,7 @@ function card(m){
   <div class="conf"><span class="chip ${cc}">${cl}</span><span class="chip pk">${esc(m.pick.label)} · ${+m.pick.p}%</span></div>
   <button class="open-b" aria-expanded="false">✦ Ver análisis ${ARROW}</button>
   <div class="det">
-   ${m.nota?`<div class="blk nota">${esc(m.nota)}</div>`:''}
+   ${m.nota?`<div class="blk nota"><b>${m.ia?'Análisis IA':'Análisis'}</b><br>${esc(m.nota)}</div>`:''}
    <div class="blk"><h4>Resultado <span>local · empate · visita</span></h4>
     <div class="cmp"><div class="hd"></div><div class="hd">Local</div><div class="hd">Empate</div><div class="hd">Visita</div>${cm('model','Modelo')}${cm('market','Casas')}${cm('elo','Elo')}${cm('ia','IA')}</div></div>
    <div class="blk"><h4>Goles <span>esperados ${+m.xg[0]} – ${+m.xg[1]}</span></h4>${row('Más de 1.5',m.over15)}${row('Más de 2.5',m.over25)}${row('Más de 3.5',m.over35)}${row('Ambos anotan',m.btts)}
@@ -203,7 +204,7 @@ function renderAcie(){
    <div class="real">${esc(h)} - ${esc(a)} <span class="pts${r.hit===false?' no':''}">${r.hit===true?'✓ Acertó':r.hit===false?'✗ Falló':'Sin dato'}</span></div>
    <div class="pred"><small>Pronóstico:</small><span style="font-weight:800">${esc(r.pick)} · ${+r.pp}%</span></div></article>`}).join('')
    ||'<div class="empty">Aquí verás qué tanto acierta el bot. Se llena solo a medida que se juegan los partidos pronosticados.</div>'}
-function ligasOrd(){const ORD=["Premier League","LaLiga","Serie A","Bundesliga","Ligue 1","Liga BetPlay (IA)","Liga Portugal","Eredivisie","Süper Lig","Championship","2. Bundesliga","Serie B","Ligue 2"];
+function ligasOrd(){const ORD=["Champions League","Europa League","Conference League","Premier League","LaLiga","Serie A","Bundesliga","Ligue 1","Liga BetPlay","Liga Portugal","Eredivisie","Süper Lig","Championship","2. Bundesliga","Serie B","Ligue 2"];
   return [...new Set(D.map(m=>m.liga))].sort((a,b)=>(ORD.indexOf(a)+99)%99-(ORD.indexOf(b)+99)%99||a.localeCompare(b))}
 function todayLabel(){const t=new Date();const DI=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"],ME=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];return `${DI[t.getDay()]} ${t.getDate()} ${ME[t.getMonth()]}`}
 function renderHome(){
