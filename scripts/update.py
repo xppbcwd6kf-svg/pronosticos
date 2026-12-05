@@ -33,6 +33,13 @@ if BACKTEST.exists():   # pesos elegidos por la prueba con la temporada pasada (
         OU_W = float(_bt["over"]["best"])
     except (KeyError, TypeError, ValueError):
         pass
+GOALS_FROM_MARKET = bool(BACKTEST.exists() and _bt.get("goles_fuente", {}).get("best") == "casas") if BACKTEST.exists() else False
+COUNTS_METHOD = {}
+if BACKTEST.exists():
+    try:
+        COUNTS_METHOD = {k: _bt["conteos"][k]["best"] for k in ("corners", "cards")}
+    except (KeyError, TypeError, NameError):
+        COUNTS_METHOD = {}
 
 status = {}   # estado de cada fuente para mostrarlo en la página
 
@@ -230,12 +237,26 @@ def predictions(results, fixtures):
             print(f"{name}: pocos datos, se omite")
             continue
         gm = model.fit_goals(rows, now, xg_w=XG_W)
-        cm = model.fit_counts([r for r in rows if "c_h" in r], name, now)
+        stat_rows = [r for r in rows if "c_h" in r]
+        cm = model.fit_counts(stat_rows, name, now)
+        rates = {}
+        if len(stat_rows) >= 150:
+            if COUNTS_METHOD.get("corners") == "equipos":
+                rates["c"] = model.fit_rates(stat_rows, "c_h", "c_a", now)
+            if COUNTS_METHOD.get("cards") == "equipos":
+                rates["k"] = model.fit_rates(stat_rows, "k_h", "k_a", now)
+        if COUNTS_METHOD.get("corners") == "promedio":   # la prueba dijo que el promedio de la liga funciona mejor
+            cm = dict(cm, cf={}, cag={})
+        if COUNTS_METHOD.get("cards") == "promedio":
+            cm = dict(cm, kr={}, kp={})
         n = 0
         for f in fixtures:
             if f["code"] != code:
                 continue
-            p = model.predict(f, gm, cm, name, ou_w=OU_W)
+            lam = None
+            if GOALS_FROM_MARKET and f.get("market") and f.get("market_o25") is not None:
+                lam = model.market_lambdas(f["market"], f["market_o25"])
+            p = model.predict(f, gm, cm, name, ou_w=OU_W, lam=lam, rates=rates or None)
             if not p:
                 print(f"  sin datos para {f['home']} - {f['away']}")
                 continue

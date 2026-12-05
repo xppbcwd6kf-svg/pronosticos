@@ -107,6 +107,62 @@ def scale_to_over(lh, la, rho, target):
     return lh * k, la * k
 
 
+def market_lambdas(p3, o25, rho=-0.05, start=(1.4, 1.1)):
+    """Goles esperados de cada equipo que reproducen a la vez el 1X2 y el más/menos 2.5 de las casas.
+    Así el marcador, ambos anotan y las otras líneas de goles quedan coherentes con el mercado."""
+    def loss(x):
+        lh, la = math.exp(x[0]), math.exp(x[1])
+        g = goal_grid(lh, la, rho)
+        tri = np.add.outer(np.arange(g.shape[0]), np.arange(g.shape[0]))
+        ph = float(np.tril(g, -1).sum()); pd = float(np.trace(g)); pa = 1 - ph - pd
+        ov = float(g[tri > 2].sum())
+        return (ph - p3[0]) ** 2 + (pa - p3[2]) ** 2 + 0.5 * (pd - p3[1]) ** 2 + (ov - o25) ** 2
+    r = minimize(loss, [math.log(start[0]), math.log(start[1])], method="Nelder-Mead",
+                 options=dict(xatol=1e-4, fatol=1e-9, maxiter=300))
+    return math.exp(r.x[0]), math.exp(r.x[1])
+
+
+def fit_rates(rows, kh, ka, now, ridge=2.0, ref_key_name="ref"):
+    """Modelo de conteos (córners o tarjetas) como el de goles: cada equipo tiene una fuerza 'a favor' y una
+    'en contra', más la localía y, opcionalmente, el efecto del árbitro. Poisson con decaimiento temporal."""
+    teams = sorted({r["home"] for r in rows} | {r["away"] for r in rows})
+    refs = sorted({r.get(ref_key_name) for r in rows if r.get(ref_key_name)})
+    ti = {t: i for i, t in enumerate(teams)}
+    ri = {t: i for i, t in enumerate(refs)}
+    n, m = len(teams), len(refs)
+    hi = np.array([ti[r["home"]] for r in rows]); ai = np.array([ti[r["away"]] for r in rows])
+    rr = np.array([ri.get(r.get(ref_key_name), -1) for r in rows])
+    yh = np.array([r[kh] for r in rows], dtype=float); ya = np.array([r[ka] for r in rows], dtype=float)
+    w = np.array([_weight(r["ts"], now) for r in rows])
+    has_ref = rr >= 0
+
+    def unpack(p):
+        return p[:n], p[n:2 * n], p[2 * n], p[2 * n + 1], p[2 * n + 2], p[2 * n + 3:]
+
+    def nll(p):
+        fo, ag, base, home, _unused, ref = unpack(p)
+        re = np.where(has_ref, ref[np.clip(rr, 0, None)] if m else 0, 0)
+        mh = np.exp(base + home + fo[hi] + ag[ai] + re)
+        ma = np.exp(base + fo[ai] + ag[hi] + re)
+        ll = yh * np.log(mh) - mh + ya * np.log(ma) - ma
+        pen = ridge * ((fo ** 2).sum() + (ag ** 2).sum()) + (ridge * 2 * (ref ** 2).sum() if m else 0)
+        return -(w * ll).sum() + pen
+
+    x0 = np.concatenate([np.zeros(2 * n), [math.log(max((yh.mean() + ya.mean()) / 2, 0.1)), 0.1, 0.0], np.zeros(m)])
+    res = minimize(nll, x0, method="L-BFGS-B")
+    fo, ag, base, home, _u, ref = unpack(res.x)
+    return dict(fo={t: fo[i] for t, i in ti.items()}, ag={t: ag[i] for t, i in ti.items()}, base=base, home=home,
+                ref={t: ref[i] for t, i in ri.items()})
+
+
+def rate_means(rm, h, a, ref=None):
+    if h not in rm["fo"] or a not in rm["fo"]:
+        return None
+    re = rm["ref"].get(ref, 0.0) if ref else 0.0
+    return (math.exp(rm["base"] + rm["home"] + rm["fo"][h] + rm["ag"][a] + re),
+            math.exp(rm["base"] + rm["fo"][a] + rm["ag"][h] + re))
+
+
 def goal_grid(lh, la, rho):
     x = np.arange(MAX_GOALS + 1)
     g = np.outer(poisson.pmf(x, lh), poisson.pmf(x, la))
@@ -180,13 +236,17 @@ def ref_key(name):
     return (name or "").split(",")[0].strip()
 
 
-def predict(fx, gm, cm, liga, market=None, ou_w=0.0):
+def predict(fx, gm, cm, liga, market=None, ou_w=0.0, lam=None, rates=None):
+    """lam: goles esperados ya calculados (por ejemplo, desde las cuotas). rates: modelos de córners y tarjetas
+    por equipo (fit_rates) para usar en vez de las tasas simples."""
     h, a = fx["home"], fx["away"]
     if h not in gm["att"] or a not in gm["att"]:
         return None
     lh = math.exp(gm["att"][h] + gm["de"][a] + gm["home"])
     la = math.exp(gm["att"][a] + gm["de"][h])
-    if ou_w and fx.get("market_o25") is not None:   # los goles totales también escuchan al mercado
+    if lam:
+        lh, la = lam
+    elif ou_w and fx.get("market_o25") is not None:   # los goles totales también escuchan al mercado
         g0 = goal_grid(lh, la, gm["rho"])
         tri0 = np.add.outer(np.arange(g0.shape[0]), np.arange(g0.shape[0]))
         mo = float(g0[tri0 > 2].sum())
@@ -201,14 +261,23 @@ def predict(fx, gm, cm, liga, market=None, ou_w=0.0):
     btts = round(float(g[1:, 1:].sum()) * 100)
     flat = sorted(((g[i, j], i, j) for i in range(6) for j in range(6)), reverse=True)[:3]
 
-    c_h = cm["ch"] * cm["cf"].get(h, 1) * cm["cag"].get(a, 1)
-    c_a = cm["ca"] * cm["cf"].get(a, 1) * cm["cag"].get(h, 1)
     derby = is_derby(h, a)
     rk = ref_key(fx.get("ref"))
-    rf = cm["ref"].get(rk, 1.0)
     dk = 1.12 if derby else 1.0
-    k_h = cm["kh"] * cm["kr"].get(h, 1) * cm["kp"].get(a, 1) * rf * dk
-    k_a = cm["ka"] * cm["kr"].get(a, 1) * cm["kp"].get(h, 1) * rf * dk
+    cr = rate_means(rates["c"], h, a) if rates and rates.get("c") else None
+    kr = rate_means(rates["k"], h, a, rk) if rates and rates.get("k") else None
+    if cr:
+        c_h, c_a = cr
+    else:
+        c_h = cm["ch"] * cm["cf"].get(h, 1) * cm["cag"].get(a, 1)
+        c_a = cm["ca"] * cm["cf"].get(a, 1) * cm["cag"].get(h, 1)
+    if kr:
+        rf = math.exp(rates["k"]["ref"].get(rk, 0.0)) if rk else 1.0
+        k_h, k_a = kr[0] * dk, kr[1] * dk
+    else:
+        rf = cm["ref"].get(rk, 1.0)
+        k_h = cm["kh"] * cm["kr"].get(h, 1) * cm["kp"].get(a, 1) * rf * dk
+        k_a = cm["ka"] * cm["kr"].get(a, 1) * cm["kp"].get(h, 1) * rf * dk
     ct, kt = c_h + c_a, k_h + k_a
     return dict(
         liga=liga, home=h, away=a, ts=fx["ts"], derby=derby, ref=rk or None,
