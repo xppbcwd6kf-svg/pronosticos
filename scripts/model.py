@@ -55,18 +55,22 @@ def _tau(x, y, lh, la, rho):
     return np.clip(t, 1e-6, None)
 
 
-def fit_goals(matches, now):
-    """matches: lista de dict con home, away, hg, ag, ts. Devuelve ratings Dixon-Coles."""
+def fit_goals(matches, now, xg_w=0.0):
+    """matches: lista de dict con home, away, hg, ag, ts (y xh, xa si hay xG). Devuelve ratings Dixon-Coles.
+    xg_w: cuánto pesa el xG frente a los goles reales (0 = solo goles)."""
     teams = sorted({m["home"] for m in matches} | {m["away"] for m in matches})
     idx = {t: i for i, t in enumerate(teams)}
     n = len(teams)
     hi = np.array([idx[m["home"]] for m in matches])
     ai = np.array([idx[m["away"]] for m in matches])
-    hg = np.array([m["hg"] for m in matches])
+    hg = np.array([m["hg"] for m in matches])   # goles reales: para la corrección de marcadores bajos
     ag = np.array([m["ag"] for m in matches])
+    # objetivo del ajuste: mezcla de goles reales y xG cuando el partido lo tiene
+    th = np.array([(1 - xg_w) * m["hg"] + xg_w * m["xh"] if xg_w and "xh" in m else m["hg"] for m in matches], dtype=float)
+    ta = np.array([(1 - xg_w) * m["ag"] + xg_w * m["xa"] if xg_w and "xa" in m else m["ag"] for m in matches], dtype=float)
     w = np.array([_weight(m["ts"], now) for m in matches])
-    lg_h = np.array([math.lgamma(g + 1) for g in hg])
-    lg_a = np.array([math.lgamma(g + 1) for g in ag])
+    lg_h = np.array([math.lgamma(g + 1) for g in th])
+    lg_a = np.array([math.lgamma(g + 1) for g in ta])
 
     def nll(p):
         att = p[:n] - p[:n].mean()
@@ -75,8 +79,8 @@ def fit_goals(matches, now):
         lh = np.exp(att[hi] + de[ai] + home)
         la = np.exp(att[ai] + de[hi])
         ll = (np.log(_tau(hg, ag, lh, la, rho))
-              + hg * np.log(lh) - lh - lg_h
-              + ag * np.log(la) - la - lg_a)
+              + th * np.log(lh) - lh - lg_h
+              + ta * np.log(la) - la - lg_a)
         return -(w * ll).sum() + 0.05 * (att ** 2).sum() + 0.05 * (de ** 2).sum()
 
     x0 = np.concatenate([np.zeros(n), np.zeros(n), [0.25, -0.05]])
@@ -86,6 +90,21 @@ def fit_goals(matches, now):
     att = p[:n] - p[:n].mean()
     return dict(att={t: att[i] for t, i in idx.items()}, de={t: p[n + i] for t, i in idx.items()},
                 home=p[2 * n], rho=p[2 * n + 1], base_goals=float(np.average(hg + ag, weights=w)))
+
+
+def scale_to_over(lh, la, rho, target):
+    """Escala los goles esperados de ambos equipos para que P(más de 2.5) sea `target` (mantiene la proporción)."""
+    lo, hi = 0.4, 2.5
+    for _ in range(30):
+        mid = (lo + hi) / 2
+        g = goal_grid(lh * mid, la * mid, rho)
+        tri = np.add.outer(np.arange(g.shape[0]), np.arange(g.shape[0]))
+        if float(g[tri > 2].sum()) < target:
+            lo = mid
+        else:
+            hi = mid
+    k = (lo + hi) / 2
+    return lh * k, la * k
 
 
 def goal_grid(lh, la, rho):
@@ -161,12 +180,17 @@ def ref_key(name):
     return (name or "").split(",")[0].strip()
 
 
-def predict(fx, gm, cm, liga, market=None):
+def predict(fx, gm, cm, liga, market=None, ou_w=0.0):
     h, a = fx["home"], fx["away"]
     if h not in gm["att"] or a not in gm["att"]:
         return None
     lh = math.exp(gm["att"][h] + gm["de"][a] + gm["home"])
     la = math.exp(gm["att"][a] + gm["de"][h])
+    if ou_w and fx.get("market_o25") is not None:   # los goles totales también escuchan al mercado
+        g0 = goal_grid(lh, la, gm["rho"])
+        tri0 = np.add.outer(np.arange(g0.shape[0]), np.arange(g0.shape[0]))
+        mo = float(g0[tri0 > 2].sum())
+        lh, la = scale_to_over(lh, la, gm["rho"], (1 - ou_w) * mo + ou_w * fx["market_o25"])
     g = goal_grid(lh, la, gm["rho"])
     N = g.shape[0]
     tri = np.add.outer(np.arange(N), np.arange(N))

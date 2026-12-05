@@ -1,0 +1,42 @@
+name: Prueba con la temporada pasada
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 9 1 * *"   # el día 1 de cada mes: vuelve a medir y ajustar los pesos
+  push:
+    branches: [main]
+    paths: ["scripts/backtest.py", "scripts/model.py", ".github/workflows/backtest.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy requests
+      - name: Probar el modelo con la temporada pasada
+        run: python scripts/backtest.py
+      - name: Regenerar la página con los nuevos pesos
+        env:
+          ACCESS_PASSWORD: ${{ secrets.ACCESS_PASSWORD }}
+          FOOTBALL_DATA_ORG_KEY: ${{ secrets.FOOTBALL_DATA_ORG_KEY }}
+        run: python scripts/update.py
+      - name: Publicar
+        run: |
+          git config user.name "robot-pronosticos"
+          git config user.email "robot-pronosticos@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Prueba con la temporada pasada y pesos ajustados"
+          git pull --rebase origin main
+          git push

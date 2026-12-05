@@ -139,6 +139,14 @@ def fdco_results(code, season):
         c = [_int(row.get(k)) for k in ("HC", "AC", "HY", "AY", "HR", "AR")]
         if None not in c[:4]:
             m.update(c_h=c[0], c_a=c[1], k_h=c[2] + (c[4] or 0), k_a=c[3] + (c[5] or 0))
+        xh, xa = _float(row.get("HxG")), _float(row.get("AxG"))
+        if xh is not None and xa is not None and xh >= 0 and xa >= 0:
+            m.update(xh=xh, xa=xa)
+        mk, ou = _odds(row), _ou(row)
+        if mk:
+            m["market"] = mk
+        if ou is not None:
+            m["market_o25"] = ou
         out.append(m)
     return out
 
@@ -158,6 +166,15 @@ def fdco_extra_results(code, days=500):
     return out
 
 
+def _ou(row):
+    """Probabilidad de más de 2.5 goles según las casas, sin margen."""
+    for o_k, u_k in (("Avg>2.5", "Avg<2.5"), ("B365>2.5", "B365<2.5"), ("Max>2.5", "Max<2.5"), ("BbAv>2.5", "BbAv<2.5")):
+        o, u = _float(row.get(o_k)), _float(row.get(u_k))
+        if o and u and o > 1 and u > 1:
+            return (1 / o) / (1 / o + 1 / u)
+    return None
+
+
 def _odds(row):
     for keys in (("AvgH", "AvgD", "AvgA"), ("B365H", "B365D", "B365A"), ("MaxH", "MaxD", "MaxA")):
         o = [_float(row.get(k)) for k in keys]
@@ -174,7 +191,8 @@ def fdco_fixtures():
     for row in rows:
         if row.get("Div") in LEAGUES and LEAGUES[row["Div"]][3] == "main" and row.get("HomeTeam") and row.get("Date"):
             out.append(dict(code=row["Div"], home=row["HomeTeam"].strip(), away=row["AwayTeam"].strip(),
-                            ts=_fdco_ts(row), ref=ref_key(row.get("Referee")), market=_odds(row), src="fdco"))
+                            ts=_fdco_ts(row), ref=ref_key(row.get("Referee")), market=_odds(row),
+                            market_o25=_ou(row), src="fdco"))
     return out
 
 
@@ -186,7 +204,7 @@ def fdco_extra_fixtures():
         code = by_country.get((row.get("Country") or "").strip())
         if code and row.get("Home") and row.get("Date"):
             out.append(dict(code=code, home=row["Home"].strip(), away=row["Away"].strip(), ts=_fdco_ts(row),
-                            ref="", market=_odds(row), src="fdco"))
+                            ref="", market=_odds(row), market_o25=_ou(row), src="fdco"))
     return out
 
 

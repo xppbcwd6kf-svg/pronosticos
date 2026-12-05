@@ -98,6 +98,13 @@ details{margin:8px 20px 20px;color:var(--mut);font-size:13.5px}summary{font-weig
 .lg small{background:var(--lime);border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:900;flex:none}
 .home .sec-t{margin:20px 4px 10px}
 .nav div{grid-template-columns:repeat(4,1fr)!important}.nav button{font-size:13px!important;flex-direction:column;gap:2px!important;padding:8px 4px!important;border-radius:16px!important}
+.btp{margin:16px;background:var(--navy);color:#fff;border-radius:22px;padding:16px}
+.btp h3{margin:0;color:var(--lime);font-size:18px;font-weight:900}.btp p{margin:4px 0 12px;color:#c9d6e4;font-size:13.5px}
+.btg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.btg div{background:var(--navy2);border-radius:14px;padding:10px 12px}.btg b{display:block;font-size:24px;font-weight:900;color:var(--lime)}.btg span{font-size:12.5px;color:#c9d6e4}
+.btl{margin-top:12px;font-size:13px}.btl h4{margin:10px 0 6px;font-size:13.5px;color:var(--lime)}
+.btr{display:grid;grid-template-columns:minmax(0,1fr) 54px 54px;gap:8px;padding:4px 0;border-top:1px solid #23466c}.btr b{text-align:right}
+.btr.hd{color:#c9d6e4;border-top:0;font-weight:700}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div id="gate"><form id="gf"><div class="lg">⚽</div><h2>Pronósticos</h2><p>Ingresa la clave de acceso</p>
@@ -127,7 +134,7 @@ details{margin:8px 20px 20px;color:var(--mut);font-size:13.5px}summary{font-weig
   <div class="list" id="list"></div>
  </main>
  <main class="view" id="v-dest"><div class="sec-t">Las opciones más probables</div><div class="list" id="dest"></div></main>
- <main class="view" id="v-acie"><div class="sec-t" id="acie-t">Resultados recientes</div><div class="list" id="acie"></div></main>
+ <main class="view" id="v-acie"><div id="bt"></div><div class="sec-t" id="acie-t">Resultados recientes</div><div class="list" id="acie"></div></main>
  <details id="how"><summary>Fuentes y cómo se calcula</summary>
   <div class="src" id="src"></div>
   <p><b>Resultado:</b> mezcla del modelo propio, las cuotas de las casas de apuestas y el ranking Elo (cuando está disponible).</p>
@@ -135,6 +142,7 @@ details{margin:8px 20px 20px;color:var(--mut);font-size:13.5px}summary{font-weig
   <p><b>Córners y tarjetas:</b> lo que genera y concede cada equipo, el árbitro y si es clásico.</p>
   <p><b>Marcados con IA</b> (Champions, Europa League, Conference League, Liga BetPlay y otros torneos sin estadísticas gratis): la proyección de goles usa estimaciones de entrada generadas por IA. No sustituye a un histórico verificable.</p>
   <p><b>Torneos:</b> cada liga aparece cuando tiene partidos y desaparece sola cuando termina.</p>
+  <p><b>Pesos actuales</b> (elegidos por la prueba con la temporada pasada): <span id="pesos"></span></p>
   <p><b>Probabilidad:</b> estimación del modelo, no garantía de acierto.</p>
   <p id="info"></p>
  </details>
@@ -209,7 +217,22 @@ function renderTop(){
 }
 function renderList(){$('list').innerHTML=filtered().map(card).join('')||'<div class="empty">No hay partidos con ese filtro.</div>'}
 function renderDest(){$('dest').innerHTML=filtered().sort((a,b)=>b.pick.p-a.pick.p).slice(0,12).map(card).join('')||'<div class="empty">No hay partidos con ese filtro.</div>'}
-function renderAcie(){
+function renderBt(){
+  const b=META.backtest;if(!b||!b.n){$('bt').innerHTML='';return}
+  const d=b.destacados||{},t=b.destacados_total||{};
+  const tile=(v,l)=>v==null?'':`<div><b>${+v}%</b><span>${esc(l)}</span></div>`;
+  $('bt').innerHTML=`<section class="btp"><h3>Prueba con la temporada ${esc(b.temporada)}</h3>
+   <p>El bot pronosticó ${+b.n} partidos de la temporada pasada sin conocer el resultado, semana a semana.</p>
+   <div class="btg">${tile(t.pct,'Destacado acertado')}${tile(b.acierto_ganador,'Ganador acertado')}${tile(b.acierto_o25,'Más/menos 2.5 goles')}${tile(b.acierto_btts,'Ambos anotan')}</div>
+   <div class="btl"><h4>Destacados según la probabilidad</h4>
+    <div class="btr hd"><span>Probabilidad</span><span>Partidos</span><b>Acierto</b></div>
+    ${['alta','media','baja'].filter(k=>d[k]&&d[k].n).map(k=>`<div class="btr"><span>${k[0].toUpperCase()+k.slice(1)}</span><span>${+d[k].n}</span><b>${+d[k].pct}%</b></div>`).join('')}
+    ${(b.calibracion||[]).length?`<h4>¿Cumple lo que promete? (favorito)</h4><div class="btr hd"><span>Decía</span><span>Partidos</span><b>Ganó</b></div>
+    ${b.calibracion.map(c=>`<div class="btr"><span>${esc(c.rango)}</span><span>${+c.n}</span><b>${+c.real}%</b></div>`).join('')}`:''}
+    <h4>Por liga (destacado)</h4><div class="btr hd"><span>Liga</span><span>Partidos</span><b>Acierto</b></div>
+    ${Object.entries(b.ligas||{}).map(([k,v])=>`<div class="btr"><span>${esc(k)}</span><span>${+v.n}</span><b>${+v.destacado}%</b></div>`).join('')}
+   </div></section>`}
+function renderAcie(){renderBt();
   const t=META.track||{},rs=(t.recent||[]).filter(r=>L==="Todas"||r.liga===L);
   $('acie-t').textContent=t.total?`Resultados recientes · ${t.total} calificados`:'Resultados recientes';
   $('acie').innerHTML=rs.map(r=>{const[h,a]=String(r.score).split('-');return `<article class="m"><div class="when">${esc(r.date)} · ${esc(r.liga)}</div>
@@ -244,6 +267,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.open-b');if(!b)
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));window.scrollTo(0,0)};
 $('upd').innerHTML='Actualizado<br>'+esc(META.updated);
+{const w=META.pesos||{};$('pesos').textContent=`casas de apuestas ${w.casas??'—'} % en el resultado, xG ${w.xg??'—'} % en la fuerza de los equipos y casas ${w.goles_casas??'—'} % en los goles totales.`}
 $('src').innerHTML=Object.entries(META.sources||{}).map(([k,v])=>`<span class="${v.ok===true?'ok':v.ok===false?'ko':''}" title="${esc(v.detail)}"><i></i>${esc(k)}</span>`).join('');
 $('info').textContent='Partidos usados por liga: '+Object.entries(META.info||{}).map(([k,v])=>`${k} ${v.partidos}`).join(' · ');
 function show(){$('gate').style.display='none';$('app').hidden=false;$('nav').hidden=false;renderAll()}

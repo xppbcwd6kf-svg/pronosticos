@@ -21,6 +21,18 @@ TZ = ZoneInfo("America/Bogota")
 SALT = "pronosticos-v1"
 DAYS_AHEAD = 8
 WEIGHTS = {"model": 0.4, "market": 0.4, "elo": 0.2}   # cómo se mezclan las probabilidades 1X2
+XG_W = 0.0   # peso del xG frente a los goles reales al entrenar
+OU_W = 0.0   # peso de las casas en más/menos 2.5 goles
+BACKTEST = ROOT / "data" / "backtest.json"
+if BACKTEST.exists():   # pesos elegidos por la prueba con la temporada pasada (scripts/backtest.py)
+    try:
+        _bt = json.loads(BACKTEST.read_text(encoding="utf-8"))
+        _mw = float(_bt["market"]["best"])
+        WEIGHTS = {"model": 0.8 * (1 - _mw), "market": 0.8 * _mw, "elo": 0.2}
+        XG_W = float(_bt["xg"]["best"])
+        OU_W = float(_bt["over"]["best"])
+    except (KeyError, TypeError, ValueError):
+        pass
 
 status = {}   # estado de cada fuente para mostrarlo en la página
 
@@ -217,13 +229,13 @@ def predictions(results, fixtures):
         if len(rows) < 30:
             print(f"{name}: pocos datos, se omite")
             continue
-        gm = model.fit_goals(rows, now)
+        gm = model.fit_goals(rows, now, xg_w=XG_W)
         cm = model.fit_counts([r for r in rows if "c_h" in r], name, now)
         n = 0
         for f in fixtures:
             if f["code"] != code:
                 continue
-            p = model.predict(f, gm, cm, name)
+            p = model.predict(f, gm, cm, name, ou_w=OU_W)
             if not p:
                 print(f"  sin datos para {f['home']} - {f['away']}")
                 continue
@@ -401,7 +413,17 @@ def render(preds, info, track):
         t = datetime.fromtimestamp(p["ts"], TZ)
         p.update(day=f"{DIAS[t.weekday()]} {t.day} {MESES[t.month - 1]}", hour=hour(t))
     upd = datetime.now(TZ)
-    meta = dict(updated=f"{upd.day} {MESES[upd.month - 1]}, {hour(upd)}", info=info, sources=status, track=track, kits=kits())
+    bt = None
+    if BACKTEST.exists():
+        try:
+            b = json.loads(BACKTEST.read_text(encoding="utf-8"))
+            bt = {k: b.get(k) for k in ("temporada", "generado", "n", "acierto_ganador", "acierto_ganador_casas", "acierto_o25",
+                                        "acierto_btts", "destacados", "destacados_total", "calibracion", "ligas")}
+        except (ValueError, OSError):
+            pass
+    meta = dict(updated=f"{upd.day} {MESES[upd.month - 1]}, {hour(upd)}", info=info, sources=status, track=track, kits=kits(),
+                backtest=bt, pesos=dict(casas=round(WEIGHTS["market"] / (WEIGHTS["market"] + WEIGHTS["model"]) * 100),
+                                         xg=round(XG_W * 100), goles_casas=round(OU_W * 100)))
     gate = hashlib.sha256((SALT + PASSWORD).encode()).hexdigest() if PASSWORD else ""
     tpl = (ROOT / "scripts" / "template.html").read_text(encoding="utf-8")
     def script_json(value):
