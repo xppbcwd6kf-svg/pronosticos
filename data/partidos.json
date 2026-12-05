@@ -1,0 +1,1160 @@
+{
+ "nota": "Generado por el robot: próximos partidos con datos. La IA escribe sus previas en data/notas.json usando estos nombres exactos.",
+ "partidos": [
+  {
+   "liga": "J1 League Japón",
+   "home": "Chiba",
+   "away": "Kashima Antlers",
+   "fecha": "2026-12-04",
+   "hora": "23:00"
+  },
+  {
+   "liga": "J1 League Japón",
+   "home": "Urawa Reds",
+   "away": "Nagoya Grampus",
+   "fecha": "2026-12-05",
+   "hora": "00:00"
+  },
+  {
+   "liga": "J1 League Japón",
+   "home": "Verdy",
+   "away": "Kyoto",
+   "fecha": "2026-12-05",
+   "hora": "00:00"
+  },
+  {
+   "liga": "J1 League Japón",
+   "home": "Cerezo Osaka",
+   "away": "Mito",
+   "fecha": "2026-12-05",
+   "hora": "01:00"
+  },
+  {
+   "liga": "J1 League Japón",
+   "home": "V-Varen Nagasaki",
+   "away": "Shimizu S-Pulse",
+   "fecha": "2026-12-05",
+   "hora": "01:00"
+  },
+  {
+   "liga": "Süper Lig",
+   "home": "Konyaspor",
+   "away": "Gaziantep",
+   "fecha": "2026-12-05",
+   "hora": "05:30"
+  },
+  {
+   "liga": "2. Bundesliga",
+   "home": "Kaiserslautern",
+   "away": "Greuther Furth",
+   "fecha": "2026-12-05",
+   "hora": "07:00"
+  },
+  {
+   "liga": "2. Bundesliga",
+   "home": "Karlsruhe",
+   "away": "Holstein Kiel",
+   "fecha": "2026-12-05",
+   "hora": "07:00"
+  },
+  {
+   "liga": "2. Bundesliga",
+   "home": "Nurnberg",
+   "away": "Bochum",
+   "fecha": "2026-12-05",
+   "hora": "07:00"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Chelsea",
+   "away": "Liverpool",
+   "fecha": "2026-12-05",
+   "hora": "07:30"
+  },
+  {
+   "liga": "Championship",
+   "home": "Bolton",
+   "away": "Blackburn",
+   "fecha": "2026-12-05",
+   "hora": "07:30"
+  },
+  {
+   "liga": "Championship",
+   "home": "Bristol City",
+   "away": "Swansea",
+   "fecha": "2026-12-05",
+   "hora": "07:30"
+  },
+  {
+   "liga": "Championship",
+   "home": "Middlesbrough",
+   "away": "Derby",
+   "fecha": "2026-12-05",
+   "hora": "07:30"
+  },
+  {
+   "liga": "Championship",
+   "home": "Watford",
+   "away": "Millwall",
+   "fecha": "2026-12-05",
+   "hora": "07:30"
+  },
+  {
+   "liga": "LaLiga",
+   "home": "Santander",
+   "away": "La Coruna",
+   "fecha": "2026-12-05",
+   "hora": "08:00"
+  },
+  {
+   "liga": "Ligue 2",
+   "home": "Dunkerque",
+   "away": "Red Star",
+   "fecha": "2026-12-05",
+   "hora": "08:00"
+  },
+  {
+   "liga": "Süper Lig",
+   "home": "Amedspor",
+   "away": "Alanyaspor",
+   "fecha": "2026-12-05",
+   "hora": "08:00"
+  },
+  {
+   "liga": "Ekstraklasa Polonia",
+   "home": "Cracovia",
+   "away": "Widzew Lodz",
+   "fecha": "2026-12-05",
+   "hora": "08:45"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Monza",
+   "away": "Como",
+   "fecha": "2026-12-05",
+   "hora": "09:00"
+  },
+  {
+   "liga": "Serie B",
+   "home": "Cesena",
+   "away": "Carrarese",
+   "fecha": "2026-12-05",
+   "hora": "09:00"
+  },
+  {
+   "liga": "Serie B",
+   "home": "Mantova",
+   "away": "Ascoli",
+   "fecha": "2026-12-05",
+   "hora": "09:00"
+  },
+  {
+   "liga": "Serie B",
+   "home": "Modena",
+   "away": "Arezzo",
+   "fecha": "2026-12-05",
+   "hora": "09:00"
+  },
+  {
+   "liga": "Bundesliga",
+   "home": "Augsburg",
+   "away": "FC Koln",
+   "fecha": "2026-12-05",
+   "hora": "09:30"
+  },
+  {
+   "liga": "Bundesliga",
+   "home": "Freiburg",
+   "away": "Hoffenheim",
+   "fecha": "2026-12-05",
+   "hora": "09:30"
+  },
+  {
+   "liga": "Bundesliga",
+   "home": "Leverkusen",
+   "away": "M'gladbach",
+   "fecha": "2026-12-05",
+   "hora": "09:30"
+  },
+  {
+   "liga": "Bundesliga",
+   "home": "RB Leipzig",
+   "away": "Mainz",
+   "fecha": "2026-12-05",
+   "hora": "09:30"
+  },
+  {
+   "liga": "Bundesliga",
+   "home": "Union Berlin",
+   "away": "Hamburg",
+   "fecha": "2026-12-05",
+   "hora": "09:30"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Aston Villa",
+   "away": "Crystal Palace",
+   "fecha": "2026-12-05",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Bournemouth",
+   "away": "Hull",
+   "fecha": "2026-12-05",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Leeds",
+   "away": "Ipswich",
+   "fecha": "2026-12-05",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Man United",
+   "away": "Coventry",
+   "fecha": "2026-12-05",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Championship",
+   "home": "Cardiff",
+   "away": "Lincoln",
+   "fecha": "2026-12-05",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Championship",
+   "home": "Charlton",
+   "away": "Birmingham",
+   "fecha": "2026-12-05",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Championship",
+   "home": "Norwich",
+   "away": "Wrexham",
+   "fecha": "2026-12-05",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Championship",
+   "home": "Portsmouth",
+   "away": "West Brom",
+   "fecha": "2026-12-05",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Championship",
+   "home": "Stoke",
+   "away": "QPR",
+   "fecha": "2026-12-05",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Championship",
+   "home": "Wolves",
+   "away": "Southampton",
+   "fecha": "2026-12-05",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Premiership Escocia",
+   "home": "Aberdeen",
+   "away": "Dundee United",
+   "fecha": "2026-12-05",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Premiership Escocia",
+   "home": "Celtic",
+   "away": "St Johnstone",
+   "fecha": "2026-12-05",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Premiership Escocia",
+   "home": "Dundee",
+   "away": "Falkirk",
+   "fecha": "2026-12-05",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Premiership Escocia",
+   "home": "Motherwell",
+   "away": "Kilmarnock",
+   "fecha": "2026-12-05",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Eliteserien Noruega",
+   "home": "Aalesund",
+   "away": "Bodo/Glimt",
+   "fecha": "2026-12-05",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Liga 1 Rumania",
+   "home": "Csikszereda M. Ciuc",
+   "away": "FC Arges",
+   "fecha": "2026-12-05",
+   "hora": "10:00"
+  },
+  {
+   "liga": "LaLiga",
+   "home": "Vallecano",
+   "away": "Levante",
+   "fecha": "2026-12-05",
+   "hora": "10:15"
+  },
+  {
+   "liga": "Eredivisie",
+   "home": "Willem II",
+   "away": "Feyenoord",
+   "fecha": "2026-12-05",
+   "hora": "10:30"
+  },
+  {
+   "liga": "Liga Portugal",
+   "home": "Nacional",
+   "away": "Benfica",
+   "fecha": "2026-12-05",
+   "hora": "10:30"
+  },
+  {
+   "liga": "Süper Lig",
+   "home": "Buyuksehyr",
+   "away": "Fenerbahce",
+   "fecha": "2026-12-05",
+   "hora": "11:00"
+  },
+  {
+   "liga": "Superliga Dinamarca",
+   "home": "Aarhus",
+   "away": "Randers FC",
+   "fecha": "2026-12-05",
+   "hora": "11:00"
+  },
+  {
+   "liga": "Bundesliga Austria",
+   "home": "Hartberg",
+   "away": "Grazer AK",
+   "fecha": "2026-12-05",
+   "hora": "11:00"
+  },
+  {
+   "liga": "Ligue 1",
+   "home": "Lille",
+   "away": "Auxerre",
+   "fecha": "2026-12-05",
+   "hora": "11:15"
+  },
+  {
+   "liga": "Serie B",
+   "home": "Padova",
+   "away": "Vicenza",
+   "fecha": "2026-12-05",
+   "hora": "11:15"
+  },
+  {
+   "liga": "Ekstraklasa Polonia",
+   "home": "Motor Lublin",
+   "away": "Lech Poznan",
+   "fecha": "2026-12-05",
+   "hora": "11:30"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Frosinone",
+   "away": "Inter",
+   "fecha": "2026-12-05",
+   "hora": "12:00"
+  },
+  {
+   "liga": "Eliteserien Noruega",
+   "home": "Valerenga",
+   "away": "Rosenborg",
+   "fecha": "2026-12-05",
+   "hora": "12:00"
+  },
+  {
+   "liga": "Super League Suiza",
+   "home": "Thun",
+   "away": "Luzern",
+   "fecha": "2026-12-05",
+   "hora": "12:00"
+  },
+  {
+   "liga": "Super League Suiza",
+   "home": "Vaduz",
+   "away": "Young Boys",
+   "fecha": "2026-12-05",
+   "hora": "12:00"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Nott'm Forest",
+   "away": "Brighton",
+   "fecha": "2026-12-05",
+   "hora": "12:30"
+  },
+  {
+   "liga": "LaLiga",
+   "home": "Villarreal",
+   "away": "Sociedad",
+   "fecha": "2026-12-05",
+   "hora": "12:30"
+  },
+  {
+   "liga": "Bundesliga",
+   "home": "Ein Frankfurt",
+   "away": "Werder Bremen",
+   "fecha": "2026-12-05",
+   "hora": "12:30"
+  },
+  {
+   "liga": "Premiership Escocia",
+   "home": "St Mirren",
+   "away": "Hearts",
+   "fecha": "2026-12-05",
+   "hora": "12:30"
+  },
+  {
+   "liga": "Eredivisie",
+   "home": "Sparta Rotterdam",
+   "away": "Nijmegen",
+   "fecha": "2026-12-05",
+   "hora": "12:45"
+  },
+  {
+   "liga": "Liga Portugal",
+   "home": "Santa Clara",
+   "away": "Porto",
+   "fecha": "2026-12-05",
+   "hora": "13:00"
+  },
+  {
+   "liga": "Liga 1 Rumania",
+   "home": "CFR Cluj",
+   "away": "FC Rapid Bucuresti",
+   "fecha": "2026-12-05",
+   "hora": "13:00"
+  },
+  {
+   "liga": "Serie B",
+   "home": "Juve Stabia",
+   "away": "Benevento",
+   "fecha": "2026-12-05",
+   "hora": "13:30"
+  },
+  {
+   "liga": "Bundesliga Austria",
+   "home": "SK Rapid",
+   "away": "LASK",
+   "fecha": "2026-12-05",
+   "hora": "13:30"
+  },
+  {
+   "liga": "Eredivisie",
+   "home": "AZ Alkmaar",
+   "away": "PSV Eindhoven",
+   "fecha": "2026-12-05",
+   "hora": "14:00"
+  },
+  {
+   "liga": "Ekstraklasa Polonia",
+   "home": "GKS Katowice",
+   "away": "Legia",
+   "fecha": "2026-12-05",
+   "hora": "14:15"
+  },
+  {
+   "liga": "2. Bundesliga",
+   "home": "Hannover",
+   "away": "Hertha",
+   "fecha": "2026-12-05",
+   "hora": "14:30"
+  },
+  {
+   "liga": "Super League Suiza",
+   "home": "Zurich",
+   "away": "Lugano",
+   "fecha": "2026-12-05",
+   "hora": "14:30"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Napoli",
+   "away": "Lecce",
+   "fecha": "2026-12-05",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Ligue 1",
+   "home": "Lens",
+   "away": "Le Havre",
+   "fecha": "2026-12-05",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Ligue 1",
+   "home": "Monaco",
+   "away": "Angers",
+   "fecha": "2026-12-05",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Ligue 1",
+   "home": "Paris FC",
+   "away": "Le Mans",
+   "fecha": "2026-12-05",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Ligue 1",
+   "home": "Strasbourg",
+   "away": "Lorient",
+   "fecha": "2026-12-05",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Ligue 2",
+   "home": "St Etienne",
+   "away": "Nancy",
+   "fecha": "2026-12-05",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Brentford",
+   "away": "Man City",
+   "fecha": "2026-12-05",
+   "hora": "15:00"
+  },
+  {
+   "liga": "LaLiga",
+   "home": "Barcelona",
+   "away": "Celta",
+   "fecha": "2026-12-05",
+   "hora": "15:00"
+  },
+  {
+   "liga": "Eredivisie",
+   "home": "For Sittard",
+   "away": "Zwolle",
+   "fecha": "2026-12-05",
+   "hora": "15:00"
+  },
+  {
+   "liga": "Liga Portugal",
+   "home": "Sp Braga",
+   "away": "Arouca",
+   "fecha": "2026-12-05",
+   "hora": "15:30"
+  },
+  {
+   "liga": "MLS",
+   "home": "New England Revolution",
+   "away": "Columbus Crew",
+   "fecha": "2026-12-05",
+   "hora": "19:30"
+  },
+  {
+   "liga": "Liga MX",
+   "home": "Cruz Azul",
+   "away": "Toluca",
+   "fecha": "2026-12-05",
+   "hora": "22:00"
+  },
+  {
+   "liga": "J1 League Japón",
+   "home": "Sanfrecce Hiroshima",
+   "away": "Vissel Kobe",
+   "fecha": "2026-12-06",
+   "hora": "00:00"
+  },
+  {
+   "liga": "J1 League Japón",
+   "home": "Gamba Osaka",
+   "away": "Yokohama F. Marinos",
+   "fecha": "2026-12-06",
+   "hora": "01:00"
+  },
+  {
+   "liga": "J1 League Japón",
+   "home": "Kashiwa Reysol",
+   "away": "Avispa Fukuoka",
+   "fecha": "2026-12-06",
+   "hora": "02:00"
+  },
+  {
+   "liga": "J1 League Japón",
+   "home": "Machida",
+   "away": "Okayama",
+   "fecha": "2026-12-06",
+   "hora": "02:00"
+  },
+  {
+   "liga": "Süper Lig",
+   "home": "Erzurumspor",
+   "away": "Kocaelispor",
+   "fecha": "2026-12-06",
+   "hora": "05:30"
+  },
+  {
+   "liga": "Eredivisie",
+   "home": "Heerenveen",
+   "away": "Cambuur",
+   "fecha": "2026-12-06",
+   "hora": "06:15"
+  },
+  {
+   "liga": "Ekstraklasa Polonia",
+   "home": "Radomiak Radom",
+   "away": "Rakow",
+   "fecha": "2026-12-06",
+   "hora": "06:15"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Genoa",
+   "away": "Torino",
+   "fecha": "2026-12-06",
+   "hora": "06:30"
+  },
+  {
+   "liga": "Championship",
+   "home": "Burnley",
+   "away": "Preston",
+   "fecha": "2026-12-06",
+   "hora": "07:00"
+  },
+  {
+   "liga": "2. Bundesliga",
+   "home": "Darmstadt",
+   "away": "Braunschweig",
+   "fecha": "2026-12-06",
+   "hora": "07:30"
+  },
+  {
+   "liga": "2. Bundesliga",
+   "home": "St Pauli",
+   "away": "Heidenheim",
+   "fecha": "2026-12-06",
+   "hora": "07:30"
+  },
+  {
+   "liga": "2. Bundesliga",
+   "home": "Wolfsburg",
+   "away": "Magdeburg",
+   "fecha": "2026-12-06",
+   "hora": "07:30"
+  },
+  {
+   "liga": "Liga 1 Rumania",
+   "home": "UTA Arad",
+   "away": "FC Voluntari",
+   "fecha": "2026-12-06",
+   "hora": "07:30"
+  },
+  {
+   "liga": "LaLiga",
+   "home": "Osasuna",
+   "away": "Elche",
+   "fecha": "2026-12-06",
+   "hora": "08:00"
+  },
+  {
+   "liga": "Süper Lig",
+   "home": "Besiktas",
+   "away": "Samsunspor",
+   "fecha": "2026-12-06",
+   "hora": "08:00"
+  },
+  {
+   "liga": "Süper Lig",
+   "home": "Genclerbirligi",
+   "away": "Eyupspor",
+   "fecha": "2026-12-06",
+   "hora": "08:00"
+  },
+  {
+   "liga": "Super League Grecia",
+   "home": "Kalamata",
+   "away": "Levadeiakos",
+   "fecha": "2026-12-06",
+   "hora": "08:00"
+  },
+  {
+   "liga": "Superliga Dinamarca",
+   "home": "Midtjylland",
+   "away": "Silkeborg",
+   "fecha": "2026-12-06",
+   "hora": "08:00"
+  },
+  {
+   "liga": "Superliga Dinamarca",
+   "home": "Nordsjaelland",
+   "away": "Lyngby",
+   "fecha": "2026-12-06",
+   "hora": "08:00"
+  },
+  {
+   "liga": "Super League Suiza",
+   "home": "Basel",
+   "away": "Servette",
+   "fecha": "2026-12-06",
+   "hora": "08:00"
+  },
+  {
+   "liga": "Eredivisie",
+   "home": "Ajax",
+   "away": "Utrecht",
+   "fecha": "2026-12-06",
+   "hora": "08:30"
+  },
+  {
+   "liga": "Eredivisie",
+   "home": "Go Ahead Eagles",
+   "away": "Twente",
+   "fecha": "2026-12-06",
+   "hora": "08:30"
+  },
+  {
+   "liga": "Eliteserien Noruega",
+   "home": "Sarpsborg 08",
+   "away": "Brann",
+   "fecha": "2026-12-06",
+   "hora": "08:30"
+  },
+  {
+   "liga": "Bundesliga Austria",
+   "home": "Ried",
+   "away": "Tirol",
+   "fecha": "2026-12-06",
+   "hora": "08:30"
+  },
+  {
+   "liga": "Bundesliga Austria",
+   "home": "Wolfsberger AC",
+   "away": "A. Lustenau",
+   "fecha": "2026-12-06",
+   "hora": "08:30"
+  },
+  {
+   "liga": "Ekstraklasa Polonia",
+   "home": "Pogon Szczecin",
+   "away": "Gornik Zabrze",
+   "fecha": "2026-12-06",
+   "hora": "08:45"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Everton",
+   "away": "Fulham",
+   "fecha": "2026-12-06",
+   "hora": "09:00"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Newcastle",
+   "away": "Sunderland",
+   "fecha": "2026-12-06",
+   "hora": "09:00"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Lazio",
+   "away": "Atalanta",
+   "fecha": "2026-12-06",
+   "hora": "09:00"
+  },
+  {
+   "liga": "Ligue 1",
+   "home": "Troyes",
+   "away": "Lyon",
+   "fecha": "2026-12-06",
+   "hora": "09:00"
+  },
+  {
+   "liga": "Serie B",
+   "home": "Avellino",
+   "away": "Sudtirol",
+   "fecha": "2026-12-06",
+   "hora": "09:00"
+  },
+  {
+   "liga": "Serie B",
+   "home": "Cremonese",
+   "away": "Catanzaro",
+   "fecha": "2026-12-06",
+   "hora": "09:00"
+  },
+  {
+   "liga": "Super League Grecia",
+   "home": "Asteras Tripolis",
+   "away": "Kifisia",
+   "fecha": "2026-12-06",
+   "hora": "09:00"
+  },
+  {
+   "liga": "Bundesliga",
+   "home": "Schalke 04",
+   "away": "Dortmund",
+   "fecha": "2026-12-06",
+   "hora": "09:30"
+  },
+  {
+   "liga": "Superliga Dinamarca",
+   "home": "Brondby",
+   "away": "Odense",
+   "fecha": "2026-12-06",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Liga 1 Rumania",
+   "home": "FC Botosani",
+   "away": "U. Cluj",
+   "fecha": "2026-12-06",
+   "hora": "10:00"
+  },
+  {
+   "liga": "LaLiga",
+   "home": "Ath Bilbao",
+   "away": "Real Madrid",
+   "fecha": "2026-12-06",
+   "hora": "10:15"
+  },
+  {
+   "liga": "Liga Portugal",
+   "home": "Estrela",
+   "away": "Gil Vicente",
+   "fecha": "2026-12-06",
+   "hora": "10:30"
+  },
+  {
+   "liga": "Liga Portugal",
+   "home": "Rio Ave",
+   "away": "Casa Pia",
+   "fecha": "2026-12-06",
+   "hora": "10:30"
+  },
+  {
+   "liga": "Super League Grecia",
+   "home": "Panathinaikos",
+   "away": "Aris",
+   "fecha": "2026-12-06",
+   "hora": "10:30"
+  },
+  {
+   "liga": "Super League Suiza",
+   "home": "Lausanne",
+   "away": "Sion",
+   "fecha": "2026-12-06",
+   "hora": "10:30"
+  },
+  {
+   "liga": "Super League Suiza",
+   "home": "St. Gallen",
+   "away": "Grasshoppers",
+   "fecha": "2026-12-06",
+   "hora": "10:30"
+  },
+  {
+   "liga": "Eredivisie",
+   "home": "Den Haag",
+   "away": "Excelsior",
+   "fecha": "2026-12-06",
+   "hora": "10:45"
+  },
+  {
+   "liga": "Süper Lig",
+   "home": "Trabzonspor",
+   "away": "Corum",
+   "fecha": "2026-12-06",
+   "hora": "11:00"
+  },
+  {
+   "liga": "Super League Grecia",
+   "home": "OFI Crete",
+   "away": "Iraklis",
+   "fecha": "2026-12-06",
+   "hora": "11:00"
+  },
+  {
+   "liga": "Eliteserien Noruega",
+   "home": "KFUM Oslo",
+   "away": "Fredrikstad",
+   "fecha": "2026-12-06",
+   "hora": "11:00"
+  },
+  {
+   "liga": "Eliteserien Noruega",
+   "home": "Kristiansund",
+   "away": "Lillestrom",
+   "fecha": "2026-12-06",
+   "hora": "11:00"
+  },
+  {
+   "liga": "Eliteserien Noruega",
+   "home": "Tromso",
+   "away": "Start",
+   "fecha": "2026-12-06",
+   "hora": "11:00"
+  },
+  {
+   "liga": "Bundesliga Austria",
+   "home": "Sturm Graz",
+   "away": "Austria Vienna",
+   "fecha": "2026-12-06",
+   "hora": "11:00"
+  },
+  {
+   "liga": "Ligue 1",
+   "home": "Rennes",
+   "away": "Brest",
+   "fecha": "2026-12-06",
+   "hora": "11:15"
+  },
+  {
+   "liga": "Serie B",
+   "home": "Verona",
+   "away": "Palermo",
+   "fecha": "2026-12-06",
+   "hora": "11:15"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Tottenham",
+   "away": "Arsenal",
+   "fecha": "2026-12-06",
+   "hora": "11:30"
+  },
+  {
+   "liga": "Bundesliga",
+   "home": "Elversberg",
+   "away": "Stuttgart",
+   "fecha": "2026-12-06",
+   "hora": "11:30"
+  },
+  {
+   "liga": "Ekstraklasa Polonia",
+   "home": "Piast Gliwice",
+   "away": "Jagiellonia",
+   "fecha": "2026-12-06",
+   "hora": "11:30"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Juventus",
+   "away": "Udinese",
+   "fecha": "2026-12-06",
+   "hora": "12:00"
+  },
+  {
+   "liga": "Superliga Dinamarca",
+   "home": "Horsens",
+   "away": "FC Copenhagen",
+   "fecha": "2026-12-06",
+   "hora": "12:00"
+  },
+  {
+   "liga": "MLS",
+   "home": "Charlotte",
+   "away": "FC Cincinnati",
+   "fecha": "2026-12-06",
+   "hora": "12:00"
+  },
+  {
+   "liga": "LaLiga",
+   "home": "Getafe",
+   "away": "Valencia",
+   "fecha": "2026-12-06",
+   "hora": "12:30"
+  },
+  {
+   "liga": "Super League Grecia",
+   "home": "PAOK",
+   "away": "Volos NFC",
+   "fecha": "2026-12-06",
+   "hora": "12:30"
+  },
+  {
+   "liga": "Liga Portugal",
+   "home": "Estoril",
+   "away": "Guimaraes",
+   "fecha": "2026-12-06",
+   "hora": "13:00"
+  },
+  {
+   "liga": "Liga 1 Rumania",
+   "home": "Petrolul",
+   "away": "Univ. Craiova",
+   "fecha": "2026-12-06",
+   "hora": "13:00"
+  },
+  {
+   "liga": "Eliteserien Noruega",
+   "home": "HamKam",
+   "away": "Sandefjord",
+   "fecha": "2026-12-06",
+   "hora": "13:15"
+  },
+  {
+   "liga": "Serie B",
+   "home": "Virtus Entella",
+   "away": "Empoli",
+   "fecha": "2026-12-06",
+   "hora": "13:30"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Milan",
+   "away": "Parma",
+   "fecha": "2026-12-06",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Ligue 1",
+   "home": "Marseille",
+   "away": "Nice",
+   "fecha": "2026-12-06",
+   "hora": "14:45"
+  },
+  {
+   "liga": "LaLiga",
+   "home": "Ath Madrid",
+   "away": "Betis",
+   "fecha": "2026-12-06",
+   "hora": "15:00"
+  },
+  {
+   "liga": "Liga Portugal",
+   "home": "Famalicao",
+   "away": "Academico Viseu",
+   "fecha": "2026-12-06",
+   "hora": "15:30"
+  },
+  {
+   "liga": "MLS",
+   "home": "FC Dallas",
+   "away": "St. Louis City",
+   "fecha": "2026-12-06",
+   "hora": "15:30"
+  },
+  {
+   "liga": "Liga Profesional Argentina",
+   "home": "River Plate",
+   "away": "Independiente",
+   "fecha": "2026-12-06",
+   "hora": "17:00"
+  },
+  {
+   "liga": "MLS",
+   "home": "Vancouver Whitecaps",
+   "away": "San Jose Earthquakes",
+   "fecha": "2026-12-06",
+   "hora": "18:30"
+  },
+  {
+   "liga": "Liga Profesional Argentina",
+   "home": "Rosario Central",
+   "away": "Boca Juniors",
+   "fecha": "2026-12-06",
+   "hora": "20:00"
+  },
+  {
+   "liga": "Liga MX",
+   "home": "Guadalajara Chivas",
+   "away": "Monterrey",
+   "fecha": "2026-12-06",
+   "hora": "21:07"
+  },
+  {
+   "liga": "Liga 1 Rumania",
+   "home": "Sepsi Sf. Gheorghe",
+   "away": "Corvinul",
+   "fecha": "2026-12-07",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Süper Lig",
+   "home": "Kasimpasa",
+   "away": "Goztep",
+   "fecha": "2026-12-07",
+   "hora": "12:00"
+  },
+  {
+   "liga": "Super League Grecia",
+   "home": "Panetolikos",
+   "away": "Atromitos",
+   "fecha": "2026-12-07",
+   "hora": "12:00"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Venezia",
+   "away": "Sassuolo",
+   "fecha": "2026-12-07",
+   "hora": "12:30"
+  },
+  {
+   "liga": "Superliga Dinamarca",
+   "home": "Viborg",
+   "away": "Sonderjyske",
+   "fecha": "2026-12-07",
+   "hora": "13:00"
+  },
+  {
+   "liga": "Ekstraklasa Polonia",
+   "home": "Wisla Plock",
+   "away": "Slask Wroclaw",
+   "fecha": "2026-12-07",
+   "hora": "13:00"
+  },
+  {
+   "liga": "Liga 1 Rumania",
+   "home": "Dinamo Bucuresti",
+   "away": "Otelul",
+   "fecha": "2026-12-07",
+   "hora": "13:00"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Fiorentina",
+   "away": "Cagliari",
+   "fecha": "2026-12-07",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Ligue 2",
+   "home": "Rodez",
+   "away": "Reims",
+   "fecha": "2026-12-07",
+   "hora": "14:45"
+  },
+  {
+   "liga": "LaLiga",
+   "home": "Sevilla",
+   "away": "Malaga",
+   "fecha": "2026-12-07",
+   "hora": "15:00"
+  },
+  {
+   "liga": "Premiership Escocia",
+   "home": "Hibernian",
+   "away": "Rangers",
+   "fecha": "2026-12-07",
+   "hora": "15:00"
+  },
+  {
+   "liga": "Liga Portugal",
+   "home": "Alverca",
+   "away": "Moreirense",
+   "fecha": "2026-12-07",
+   "hora": "15:15"
+  }
+ ]
+}
