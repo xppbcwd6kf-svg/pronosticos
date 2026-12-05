@@ -85,6 +85,19 @@ details{margin:8px 20px 20px;color:var(--mut);font-size:13.5px}summary{font-weig
 #gate input{width:100%;font-size:16px;padding:14px;border-radius:14px;border:0;margin-bottom:10px;text-align:center;font-family:inherit}
 #gate button{width:100%;font-size:16px;padding:14px;border-radius:14px;border:0;background:var(--lime);color:var(--navy);font-weight:900}
 #err{color:#ffb4b6;min-height:20px;margin-top:10px;font-weight:700}
+.home{padding:16px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{border:0;text-align:left;background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:6px;min-height:118px;box-shadow:0 1px 2px rgba(11,42,74,.04)}
+.tile .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--bg)}
+.tile b{font-size:17px;font-weight:900;color:var(--navy);line-height:1.15}.tile span{font-size:13px;color:var(--mut);font-weight:700}
+.tile.big{grid-column:1/-1;background:var(--navy);border-color:var(--navy);flex-direction:row;align-items:center;gap:14px;min-height:0}
+.tile.big .ic{background:var(--lime)}.tile.big b{color:#fff;font-size:19px}.tile.big span{color:#c9d6e4}
+.tile.lime .ic{background:var(--lime)}.tile.sky .ic{background:#dff3fa}
+.lg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lg{border:1px solid var(--line);background:#fff;border-radius:16px;padding:12px 14px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:var(--navy);font-size:14.5px}
+.lg small{background:var(--lime);border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:900;flex:none}
+.home .sec-t{margin:20px 4px 10px}
+.nav div{grid-template-columns:repeat(4,1fr)!important}.nav button{font-size:13px!important;flex-direction:column;gap:2px!important;padding:8px 4px!important;border-radius:16px!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div id="gate"><form id="gf"><div class="lg">⚽</div><h2>Pronósticos</h2><p>Ingresa la clave de acceso</p>
@@ -98,13 +111,24 @@ details{margin:8px 20px 20px;color:var(--mut);font-size:13.5px}summary{font-weig
   <div class="pills" id="pills"></div>
   <div class="kpis"><div><b id="k1">0</b><span>Partidos</span></div><div><b id="k2">—</b><span>Precisión</span></div><div><b id="k3">0</b><span>Goles prom.</span></div></div>
  </section>
- <main class="view on" id="v-part">
+ <main class="view on" id="v-home"><div class="home">
+  <div class="tiles">
+   <button class="tile big" data-go="v-part" data-day="hoy"><span class="ic">📅</span><div><b>Partidos de hoy</b><span id="t-hoy"></span></div></button>
+   <button class="tile lime" data-go="v-part"><span class="ic">⚽</span><b>Todos los partidos</b><span id="t-all"></span></button>
+   <button class="tile sky" data-go="v-dest"><span class="ic">⭐</span><b>Destacados</b><span>Las opciones más probables</span></button>
+   <button class="tile sky" data-go="v-acie"><span class="ic">✓</span><b>Aciertos</b><span id="t-acie"></span></button>
+   <button class="tile lime" data-go="how"><span class="ic">ℹ️</span><b>Cómo funciona</b><span>Fuentes y cálculo</span></button>
+  </div>
+  <div class="sec-t">Ligas</div>
+  <div class="lg-grid" id="lg-grid"></div>
+ </div></main>
+ <main class="view" id="v-part">
   <div class="tools"><input class="search" id="q" type="search" placeholder="Buscar equipo…" autocomplete="off"><div class="days" id="days"></div></div>
   <div class="list" id="list"></div>
  </main>
  <main class="view" id="v-dest"><div class="sec-t">Las opciones más probables</div><div class="list" id="dest"></div></main>
  <main class="view" id="v-acie"><div class="sec-t" id="acie-t">Resultados recientes</div><div class="list" id="acie"></div></main>
- <details><summary>Fuentes y cómo se calcula</summary>
+ <details id="how"><summary>Fuentes y cómo se calcula</summary>
   <div class="src" id="src"></div>
   <p><b>Resultado:</b> mezcla del modelo propio, las cuotas de las casas de apuestas y el ranking Elo (cuando está disponible).</p>
   <p><b>Marcador y goles:</b> modelo Dixon-Coles con esta temporada y la anterior; lo reciente pesa más.</p>
@@ -115,7 +139,8 @@ details{margin:8px 20px 20px;color:var(--mut);font-size:13.5px}summary{font-weig
  </details>
 </div>
 <nav class="nav" id="nav" hidden><div>
- <button class="on" data-v="v-part"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.5-1 4h-4l-1-4z"/></svg>Partidos</button>
+ <button class="on" data-v="v-home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Inicio</button>
+ <button data-v="v-part"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.5-1 4h-4l-1-4z"/></svg>Partidos</button>
  <button data-v="v-dest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Destacados</button>
  <button data-v="v-acie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>Aciertos</button>
 </div></nav>
@@ -159,8 +184,7 @@ function card(m){
   </article>`}
 function filtered(){const q=Q.trim().toLowerCase();return D.filter(m=>(L==="Todas"||m.liga===L)&&(Dy==="Todos"||m.day===Dy)&&(!q||(m.home+' '+m.away).toLowerCase().includes(q)))}
 function renderTop(){
-  const ORD=["Premier League","LaLiga","Serie A","Bundesliga","Ligue 1","Liga BetPlay (IA)","Liga Portugal","Eredivisie","Süper Lig","Championship","2. Bundesliga","Serie B","Ligue 2"];
-  const ligas=["Todas",...[...new Set(D.map(m=>m.liga))].sort((a,b)=>(ORD.indexOf(a)+99)%99-(ORD.indexOf(b)+99)%99||a.localeCompare(b))];
+  const ligas=["Todas",...ligasOrd()];
   $('pills').innerHTML=ligas.map(l=>`<button class="pill${l===L?' on':''}" data-l="${esc(l)}">⚽ ${esc(l)}</button>`).join('');
   const f=filtered();
   $('k1').textContent=f.length;
@@ -179,7 +203,26 @@ function renderAcie(){
    <div class="real">${esc(h)} - ${esc(a)} <span class="pts${r.hit===false?' no':''}">${r.hit===true?'✓ Acertó':r.hit===false?'✗ Falló':'Sin dato'}</span></div>
    <div class="pred"><small>Pronóstico:</small><span style="font-weight:800">${esc(r.pick)} · ${+r.pp}%</span></div></article>`}).join('')
    ||'<div class="empty">Aquí verás qué tanto acierta el bot. Se llena solo a medida que se juegan los partidos pronosticados.</div>'}
-function renderAll(){renderTop();renderList();renderDest();renderAcie()}
+function ligasOrd(){const ORD=["Premier League","LaLiga","Serie A","Bundesliga","Ligue 1","Liga BetPlay (IA)","Liga Portugal","Eredivisie","Süper Lig","Championship","2. Bundesliga","Serie B","Ligue 2"];
+  return [...new Set(D.map(m=>m.liga))].sort((a,b)=>(ORD.indexOf(a)+99)%99-(ORD.indexOf(b)+99)%99||a.localeCompare(b))}
+function todayLabel(){const t=new Date();const DI=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"],ME=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];return `${DI[t.getDay()]} ${t.getDate()} ${ME[t.getMonth()]}`}
+function renderHome(){
+  const hoy=D.filter(m=>m.day===todayLabel()).length;
+  $('t-hoy').textContent=hoy?`${hoy} partidos hoy`:'Hoy no hay partidos · ver los próximos';
+  $('t-all').textContent=`${D.length} en los próximos días`;
+  const t=META.track||{};const pk=(t.summary||{}).pick||{};
+  $('t-acie').textContent=pk.pct!=null?`${pk.pct}% de acierto`:'Se llena con los resultados';
+  $('lg-grid').innerHTML=ligasOrd().map(l=>`<button class="lg" data-liga="${esc(l)}">${esc(l)}<small>${D.filter(m=>m.liga===l).length}</small></button>`).join('');
+}
+function renderAll(){renderTop();renderList();renderDest();renderAcie();renderHome()}
+function go(v){const b=document.querySelector(`.nav button[data-v="${v}"]`);if(b)b.click()}
+$('v-home').onclick=e=>{const lg=e.target.closest('.lg'),t=e.target.closest('.tile');
+  if(lg){L=lg.dataset.liga;Dy="Todos";renderAll();go('v-part');return}
+  if(!t)return;
+  if(t.dataset.go==='how'){const d=$('how');d.open=true;d.scrollIntoView({behavior:'smooth'});return}
+  if(t.dataset.day==='hoy'){L="Todas";const h=todayLabel();Dy=D.some(m=>m.day===h)?h:"Todos";renderAll()}
+  else if(t.dataset.go==='v-part'){L="Todas";Dy="Todos";renderAll()}
+  go(t.dataset.go)};
 $('pills').onclick=e=>{const b=e.target.closest('.pill');if(b){L=b.dataset.l;renderAll()}};
 $('days').onclick=e=>{const b=e.target.closest('.day');if(b){Dy=b.dataset.d;renderAll()}};
 $('q').oninput=e=>{Q=e.target.value;renderTop();renderList();renderDest()};
