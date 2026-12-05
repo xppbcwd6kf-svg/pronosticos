@@ -1,43 +1,51 @@
 name: Resultados rápidos
 
+# Un solo turno largo que revisa cada 10 minutos durante casi 6 horas.
+# (Los horarios de GitHub de "cada 10 minutos" se retrasan o se saltan; así no dependemos de ellos.)
 on:
   schedule:
-    - cron: "*/10 * * * *"   # cada 10 minutos: marcadores finales de las ligas grandes (football-data.org)
+    - cron: "3 */6 * * *"     # arranca un turno nuevo cada 6 horas
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/resultados.yml", "scripts/live_results.py"]
 
 permissions:
   contents: write
 
 concurrency:
-  group: actualizar
-  cancel-in-progress: false
+  group: resultados
+  cancel-in-progress: true
 
 jobs:
   resultados:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 358
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install numpy scipy requests
-      - name: Buscar marcadores y publicar
+      - name: Buscar marcadores cada 10 minutos y publicar
         env:
           ACCESS_PASSWORD: ${{ secrets.ACCESS_PASSWORD }}
           FOOTBALL_DATA_ORG_KEY: ${{ secrets.FOOTBALL_DATA_ORG_KEY }}
         run: |
           git config user.name "robot-pronosticos"
           git config user.email "robot-pronosticos@users.noreply.github.com"
-          for i in 1 2 3 4; do
-            git fetch -q origin main && git reset -q --hard origin/main
-            python scripts/live_results.py | tee /tmp/live.txt
-            grep -q "CAMBIOS=1" /tmp/live.txt || exit 0
-            python scripts/update.py
-            git add -A
-            if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
-            git commit -qm "Resultados rápidos"
-            if git push -q origin HEAD:main; then exit 0; fi
-            echo "Otro proceso guardó primero; reintento $i"; sleep 15
+          end=$(( $(date +%s) + 345*60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            for i in 1 2 3 4; do
+              git fetch -q origin main && git reset -q --hard origin/main
+              python scripts/live_results.py | tee /tmp/live.txt
+              grep -q "CAMBIOS=1" /tmp/live.txt || break
+              python scripts/update.py > /tmp/update.txt 2>&1 || { tail -5 /tmp/update.txt; break; }
+              git add -A
+              if git diff --cached --quiet; then break; fi
+              git commit -qm "Resultados rápidos"
+              if git push -q origin HEAD:main; then echo "Publicado"; break; fi
+              echo "Otro proceso guardó primero; reintento $i"; sleep 15
+            done
+            sleep 600
           done
-          exit 1
