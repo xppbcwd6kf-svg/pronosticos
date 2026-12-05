@@ -11,6 +11,8 @@ Este documento guía a la IA que analiza cada día los partidos sin datos gratui
 5. **Historial**: enfrentamientos directos recientes (pesan poco si cambió mucho la plantilla o el técnico) y estilo de cada técnico.
 6. **Árbitro designado**: promedio de tarjetas por partido. Para córners, el promedio que genera y concede cada equipo.
 
+7. **Previas de sitios de pronósticos** (por ejemplo SportyTrader y similares): útiles para enterarse rápido de bajas, alineaciones probables y el contexto de cada partido, y para ver la opinión de otros analistas. Úsalas como una fuente más para contrastar, nunca como la respuesta: los pronósticos de tipsters en promedio no le ganan a las cuotas. No copies sus textos; resume con tus palabras solo los hechos verificables.
+
 Para la Liga BetPlay sirven además Dimayor, Win Sports, El Espectador, El Tiempo, Futbolred, ESPN y las tablas de posiciones y reclasificación.
 
 ## 2. Cómo convertir la evidencia en números
