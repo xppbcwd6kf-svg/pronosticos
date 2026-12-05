@@ -418,7 +418,7 @@ def render(preds, info, track):
         try:
             b = json.loads(BACKTEST.read_text(encoding="utf-8"))
             bt = {k: b.get(k) for k in ("temporada", "generado", "n", "acierto_ganador", "acierto_ganador_casas", "acierto_o25",
-                                        "acierto_btts", "destacados", "destacados_total", "calibracion", "ligas")}
+                                        "acierto_btts", "destacados", "destacados_total", "calibracion", "ligas", "c95", "k45")}
         except (ValueError, OSError):
             pass
     meta = dict(updated=f"{upd.day} {MESES[upd.month - 1]}, {hour(upd)}", info=info, sources=status, track=track, kits=kits(),

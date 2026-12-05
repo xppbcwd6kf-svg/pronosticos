@@ -217,18 +217,22 @@ function renderTop(){
 }
 function renderList(){$('list').innerHTML=filtered().map(card).join('')||'<div class="empty">No hay partidos con ese filtro.</div>'}
 function renderDest(){$('dest').innerHTML=filtered().sort((a,b)=>b.pick.p-a.pick.p).slice(0,12).map(card).join('')||'<div class="empty">No hay partidos con ese filtro.</div>'}
+function skill(x,l){if(!x||!x.brier_promedio)return'';const g=(1-x.brier_modelo/x.brier_promedio)*100;
+  const t=g>=3?'mejora claramente al promedio de la liga':g>=1?'mejora un poco al promedio de la liga':'casi no mejora al promedio de la liga: tómalo con cuidado';
+  return `<h4>${esc(l)}</h4><p style="margin:0;color:#c9d6e4">El pronóstico ${t} (${g.toFixed(1)} % mejor).</p>`}
 function renderBt(){
   const b=META.backtest;if(!b||!b.n){$('bt').innerHTML='';return}
   const d=b.destacados||{},t=b.destacados_total||{};
   const tile=(v,l)=>v==null?'':`<div><b>${+v}%</b><span>${esc(l)}</span></div>`;
   $('bt').innerHTML=`<section class="btp"><h3>Prueba con la temporada ${esc(b.temporada)}</h3>
-   <p>El bot pronosticó ${+b.n} partidos de la temporada pasada sin conocer el resultado, semana a semana.</p>
+   <p>El bot pronosticó ${+b.n} partidos de la temporada pasada sin conocer el resultado, semana a semana. Ojo: los destacados aciertan mucho porque suelen ser opciones seguras con cuota baja; acertar no siempre significa ganar dinero.</p>
    <div class="btg">${tile(t.pct,'Destacado acertado')}${tile(b.acierto_ganador,'Ganador acertado')}${tile(b.acierto_o25,'Más/menos 2.5 goles')}${tile(b.acierto_btts,'Ambos anotan')}</div>
    <div class="btl"><h4>Destacados según la probabilidad</h4>
     <div class="btr hd"><span>Probabilidad</span><span>Partidos</span><b>Acierto</b></div>
     ${['alta','media','baja'].filter(k=>d[k]&&d[k].n).map(k=>`<div class="btr"><span>${k[0].toUpperCase()+k.slice(1)}</span><span>${+d[k].n}</span><b>${+d[k].pct}%</b></div>`).join('')}
     ${(b.calibracion||[]).length?`<h4>¿Cumple lo que promete? (favorito)</h4><div class="btr hd"><span>Decía</span><span>Partidos</span><b>Ganó</b></div>
     ${b.calibracion.map(c=>`<div class="btr"><span>${esc(c.rango)}</span><span>${+c.n}</span><b>${+c.real}%</b></div>`).join('')}`:''}
+    ${skill(b.c95,'Córners (más de 9.5)')}${skill(b.k45,'Tarjetas (más de 4.5)')}
     <h4>Por liga (destacado)</h4><div class="btr hd"><span>Liga</span><span>Partidos</span><b>Acierto</b></div>
     ${Object.entries(b.ligas||{}).map(([k,v])=>`<div class="btr"><span>${esc(k)}</span><span>${+v.n}</span><b>${+v.destacado}%</b></div>`).join('')}
    </div></section>`}
