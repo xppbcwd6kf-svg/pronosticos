@@ -254,13 +254,6 @@
    "hora": "10:00"
   },
   {
-   "liga": "Championship",
-   "home": "Southampton",
-   "away": "Southampton",
-   "fecha": "2026-12-05",
-   "hora": "10:00"
-  },
-  {
    "liga": "Premiership Escocia",
    "home": "Aberdeen",
    "away": "Dundee United",
@@ -1624,6 +1617,27 @@
    "away": "Famalicao",
    "fecha": "2026-12-13",
    "hora": "10:30"
+  },
+  {
+   "liga": "Ligue 1",
+   "home": "Rennes",
+   "away": "Monaco",
+   "fecha": "2026-12-13",
+   "hora": "11:15"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Coventry",
+   "away": "Aston Villa",
+   "fecha": "2026-12-13",
+   "hora": "11:30"
+  },
+  {
+   "liga": "Bundesliga",
+   "home": "Hoffenheim",
+   "away": "Bayern Munich",
+   "fecha": "2026-12-13",
+   "hora": "11:30"
   }
  ]
 }

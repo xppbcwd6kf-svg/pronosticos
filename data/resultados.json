@@ -162,6 +162,34 @@
    "fecha": "2026-12-05",
    "hg": 3,
    "ag": 0
+  },
+  {
+   "home": "Augsburg",
+   "away": "FC Koln",
+   "fecha": "2026-12-05",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "home": "Freiburg",
+   "away": "Hoffenheim",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "home": "Leverkusen",
+   "away": "M'gladbach",
+   "fecha": "2026-12-05",
+   "hg": 3,
+   "ag": 1
+  },
+  {
+   "home": "RB Leipzig",
+   "away": "Mainz",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 3
   }
  ]
 }
