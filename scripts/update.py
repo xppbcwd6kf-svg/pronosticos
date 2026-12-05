@@ -191,6 +191,24 @@ def grade(key, hg, ag, corners, cards):
     return g.get(key)
 
 
+def estimate_counts(p, cm):
+    """Ligas sin córners ni tarjetas publicados: estimación con el promedio de la liga, ajustada por los goles
+    esperados (quien domina genera más córners) y por lo parejo del partido (más tarjetas). Solo orientativo."""
+    lh, la = p["xg"]
+    tot = lh + la
+    c_tot = (cm["ch"] + cm["ca"]) * (1 + 0.08 * (tot - 2.7))
+    sh = lh ** 0.6 / (lh ** 0.6 + la ** 0.6)
+    close = 1 - abs(p["p"][0] - p["p"][2]) / 100
+    k_tot = (cm["kh"] + cm["ka"]) * (0.85 + 0.3 * close) * (1.12 if p.get("derby") else 1)
+    k_h = k_tot * (0.5 - 0.2 * (sh - 0.5))
+    nb = lambda mean, line, d: round(model.nb_over(mean, line, d) * 100)
+    p["counts_est"] = True
+    p["corners"] = dict(total=round(c_tot, 1), home=round(c_tot * sh, 1), away=round(c_tot * (1 - sh), 1),
+                        o85=nb(c_tot, 8.5, 1.35), o95=nb(c_tot, 9.5, 1.35), o105=nb(c_tot, 10.5, 1.35))
+    p["cards"] = dict(total=round(k_tot, 1), home=round(k_h, 1), away=round(k_tot - k_h, 1),
+                      o35=nb(k_tot, 3.5, 1.3), o45=nb(k_tot, 4.5, 1.3), o55=nb(k_tot, 5.5, 1.3))
+
+
 def predictions(results, fixtures):
     now = model.now_ts()
     preds, info = [], {}
@@ -216,6 +234,8 @@ def predictions(results, fixtures):
             p["p"] = blend({"model": pm, "market": f.get("market"), "elo": f.get("elo")})
             p["code"] = code
             p["counts_ok"] = cm["n"] >= 15
+            if not p["counts_ok"]:
+                estimate_counts(p, cm)
             p["form"] = [form(rows, p["home"]), form(rows, p["away"])]
             p["analysis"] = match_analysis.describe(p, rows, as_of=now)
             p["pick"] = best_pick(p)

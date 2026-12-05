@@ -80,6 +80,14 @@ class MatchAnalysisTest(unittest.TestCase):
         sections = dict(analysis.describe(m))
         self.assertIn("60 % contra 45 %", sections["Modelo contra casas de apuestas"])
 
+    def test_leagues_without_stats_get_estimated_corners_and_cards(self):
+        p = dict(self.match, derby=False, over15=80, over25=55, over35=30, btts=45)
+        update.estimate_counts(p, dict(ch=5.2, ca=4.3, kh=2.0, ka=2.3))
+        self.assertTrue(p["counts_est"])
+        self.assertGreater(p["corners"]["home"], p["corners"]["away"])
+        self.assertIn("orientación", dict(analysis.describe(p))["Córners y tarjetas (estimación)"])
+        self.assertNotIn(update.best_pick(p)["key"], {"c85", "c95", "uc105", "k35", "k45", "uk55"})
+
     def test_generate_html_without_live_fixtures(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

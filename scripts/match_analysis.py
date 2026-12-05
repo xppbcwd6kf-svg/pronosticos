@@ -85,6 +85,11 @@ def describe(match, rows=(), as_of=None):
         elif match.get("ref") and rf <= 0.92:
             extra = f" El árbitro {match['ref']} suele sacar menos tarjetas que el promedio."
         sections.append(("Córners y tarjetas", f"Se proyectan {n(c['total'])} córners y {n(k['total'])} tarjetas.{extra}"))
+    elif match.get("counts_est"):
+        c, k = match["corners"], match["cards"]
+        sections.append(("Córners y tarjetas (estimación)",
+                         f"Alrededor de {n(c['total'])} córners y {n(k['total'])} tarjetas, según el promedio de la liga y quién "
+                         "domina el partido. Esta liga no publica esas estadísticas gratis: tómalo como orientación; no entra en los destacados."))
     else:
         sections.append(("Datos insuficientes", "La muestra disponible no respalda pronósticos de córners o tarjetas."))
     if match.get("derby"):
