@@ -61,6 +61,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tri div{background:var(--bg);border-radius:14px;padding:9px 8px;text-align:center;font-size:12.5px;color:var(--mut);font-weight:700;line-height:1.3}
 .tri b{display:block;color:var(--navy);font-size:13px;font-weight:900}.tri .rl{font-size:15px;color:var(--tx);font-weight:900;margin-top:2px}
 .tri .ok{background:#eaf9d6}.tri .no{background:#fde2e3}
+.live{display:flex;justify-content:center;margin-top:10px}.live a{display:inline-flex;align-items:center;gap:6px;background:#e5484d;color:#fff;text-decoration:none;font-weight:800;font-size:14px;border-radius:999px;padding:8px 16px}
+.live a.soon{background:var(--navy)}
 .safe{text-align:center;font-size:13.5px;color:var(--mut);font-weight:700;margin-top:8px}.safe b{color:var(--navy)}
 .open-b{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;border:0;background:none;padding:12px 0 6px;font-weight:900;font-size:16px;color:var(--navy)}
 .open-b svg{transition:transform .2s}.m.open .open-b svg{transform:rotate(90deg)}
@@ -224,6 +226,7 @@ function card(m){
   <div class="plab"><span>Local ${Math.round(m.p[0])}%</span><span>Empate ${Math.round(m.p[1])}%</span><span>Visita ${Math.round(m.p[2])}%</span></div>
   <div class="conf"><span class="chip ${cc}">${cl}</span><span class="chip pk">⭐ ${esc(m.pick.label)} · ${+m.pick.p}%</span></div>
   ${m.safe?`<div class="safe">Más seguro: <b>${esc(m.safe.label)} · ${+m.safe.p}%</b></div>`:''}
+  ${liveLink(m.home,m.away,m.ts)}
   <button class="open-b" aria-expanded="false">✦ Ver análisis ${ARROW}</button>
   <div class="det">
    <div class="favs">${[m.home,m.away].map(t=>`<button class="fav-b${FAV.has(t)?' on':''}" data-fav="${esc(t)}">${FAV.has(t)?'★ Siguiendo':'☆ Seguir'} ${esc(t)}</button>`).join('')}</div>
@@ -272,6 +275,10 @@ function renderBt(){
     ${Object.entries(b.ligas||{}).map(([k,v])=>`<div class="btr"><span>${esc(k)}</span><span>${+v.n}</span><b>${+v.destacado}%</b></div>`).join('')}
    </div></section>`}
 let AD="Todos";
+function liveLink(home,away,ts){const now=Date.now(),t=ts*1000;
+  if(!(t-3*3600e3<now&&now<t+3*3600e3))return'';   // desde 3 horas antes hasta 3 horas después del inicio
+  const on=now>=t;const q=encodeURIComponent(`${home} vs ${away}`);
+  return `<div class="live"><a class="${on?'':'soon'}" href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">${on?'🔴 Ver en vivo':'📺 Seguir el partido'}</a></div>`}
 function tri(t){if(!t)return'';const it=(x,ttl)=>{if(!x)return `<div><b>${ttl}</b>Sin pronóstico</div>`;
   const ic=x.hit===true?'✓':x.hit===false?'✗':'⏳';const cl=x.hit===true?'ok':x.hit===false?'no':'';
   return `<div class="${cl}"><b>${ttl} ${ic}</b>${esc(x.label)} · ${+x.p}%<div class="rl">${x.real!=null?'Real: '+(+x.real):(x.exp!=null?'Esp. '+(+x.exp):'')}</div></div>`};
@@ -291,7 +298,7 @@ function renderAcie(){
   $('acie-t').textContent=t.total?`Resultados recientes · ${t.total} calificados`:'Resultados recientes · los resultados se completan cada mañana';
   $('acie').innerHTML=rs.map(r=>{if(r.pending)return `<article class="m"><div class="when">${esc(r.day||r.date)}${r.hour?' · '+esc(r.hour):''} · ${esc(r.liga)}</div>
    <div class="teams"><div class="tm">${badge(r.home)}<div>${esc(r.home)}</div></div><div class="vs">vs</div><div class="tm r">${badge(r.away)}<div>${esc(r.away)}</div></div></div>
-   <div class="real" style="font-size:18px"><span class="pts" style="background:#eef1f4;color:var(--mut)">⏳ Esperando resultado</span></div>
+   <div class="real" style="font-size:18px"><span class="pts" style="background:#eef1f4;color:var(--mut)">⏳ Esperando resultado</span></div>${r.ts?liveLink(r.home,r.away,r.ts):''}
    <div class="pred"><small>Pronóstico:</small><span style="font-weight:800">${esc(r.pick)} · ${+r.pp}%</span></div>
    ${r.safe?`<div class="safe">Más seguro: <b>${esc(r.safe)} · ${+r.sp}%</b></div>`:''}${tri(r.three)}</article>`;
    const[h,a]=String(r.score).split('-');return `<article class="m"><div class="when">${esc(r.day||r.date)}${r.hour?' · '+esc(r.hour):''} · ${esc(r.liga)}</div>
