@@ -460,6 +460,47 @@ def hkey(code, home, away, ts):
     return f"{code}|{datetime.fromtimestamp(ts, TZ).date()}|{home}|{away}"
 
 
+def three(h):
+    """Goles, córners y tarjetas de un partido del historial: lo pronosticado, lo real y si acertó."""
+    r = h.get("result") or {}
+    o = h.get("over25")
+    goals = None
+    if o is not None:
+        over = o >= 50
+        goals = dict(label=f"{'Más' if over else 'Menos'} de 2.5 goles", p=round(o if over else 100 - o),
+                     real=(r["hg"] + r["ag"]) if r else None, hit=r.get("hit_o25") if r else None,
+                     exp=round(sum(h["xg"]), 1) if h.get("xg") else None)
+    out = dict(goles=goals)
+    for kind in ("corners", "cards"):
+        lp = h.get(kind)
+        out[kind] = None if not lp else dict(label=lp["label"], p=lp["p"], exp=lp.get("total"),
+                                             real=r.get(kind) if r else None, hit=r.get(f"hit_{kind}") if r else None)
+    return out
+
+
+LINES = {"corners": (("o85", 8.5), ("o95", 9.5), ("o105", 10.5)), "cards": (("o35", 3.5), ("o45", 4.5), ("o55", 5.5))}
+
+
+def line_pick(block, kind):
+    """De las tres líneas (por ejemplo 8.5, 9.5 y 10.5 córners) toma la más clara: la que más se aleja del 50 %."""
+    if not block:
+        return None
+    best = max(LINES[kind], key=lambda kl: abs(block.get(kl[0], 50) - 50))
+    pv = block.get(best[0])
+    if pv is None:
+        return None
+    word = "córners" if kind == "corners" else "tarjetas"
+    over = pv >= 50
+    return dict(line=best[1], over=over, p=round(pv if over else 100 - pv),
+                label=f"{'Más' if over else 'Menos'} de {best[1]} {word}", total=block.get("total"))
+
+
+def line_hit(lp, real):
+    if not lp or real is None:
+        return None
+    return (real > lp["line"]) == lp["over"]
+
+
 def update_history(preds, results):
     hist = json.loads(HIST.read_text(encoding="utf-8")) if HIST.exists() else {}
     now = model.now_ts()
@@ -468,21 +509,36 @@ def update_history(preds, results):
         if k in hist and hist[k].get("result"):
             continue
         if p["ts"] > now:   # solo se guarda lo pronosticado antes del partido
+            counts = p.get("counts_ok") or p.get("counts_est") or p.get("counts_ia")
             hist[k] = dict(liga=p["liga"], home=p["home"], away=p["away"], ts=p["ts"], p=p["p"],
-                           over25=p["over25"], btts=p["btts"], pick=p["pick"], safe=p.get("safe"))
+                           over25=p["over25"], btts=p["btts"], pick=p["pick"], safe=p.get("safe"),
+                           xg=p.get("xg"),
+                           corners=line_pick(p.get("corners"), "corners") if counts else None,
+                           cards=line_pick(p.get("cards"), "cards") if counts else None)
     quick = ai_results()
     for code, rows in list(results.items()) + [("*", quick)]:
         recent = [r for r in rows if r["ts"] > now - 40 * 86400]
         for k, h in hist.items():
-            if h.get("result") or (code != "*" and not k.startswith(code + "|")):
+            if code != "*" and not k.startswith(code + "|"):
                 continue
+            res0 = h.get("result")
+            if res0 and res0.get("corners") is not None and res0.get("cards") is not None:
+                continue   # ya calificado del todo
             for r in recent:
                 if r["home"] == h["home"] and r["away"] == h["away"] and abs(r["ts"] - h["ts"]) < 2 * 86400:
                     corners = r["c_h"] + r["c_a"] if "c_h" in r else None
                     cards = r["k_h"] + r["k_a"] if "k_h" in r else None
                     hg, ag = r["hg"], r["ag"]
                     real = 0 if hg > ag else 1 if hg == ag else 2
+                    if res0:   # ya tenía marcador: solo completar córners o tarjetas que antes no se sabían
+                        if res0.get("corners") is None and corners is not None:
+                            res0.update(corners=corners, hit_corners=line_hit(h.get("corners"), corners))
+                        if res0.get("cards") is None and cards is not None:
+                            res0.update(cards=cards, hit_cards=line_hit(h.get("cards"), cards))
+                        break
                     h["result"] = dict(hg=hg, ag=ag, corners=corners, cards=cards,
+                                       hit_corners=line_hit(h.get("corners"), corners),
+                                       hit_cards=line_hit(h.get("cards"), cards),
                                        hit_1x2=max(range(3), key=lambda i: h["p"][i]) == real,
                                        hit_o25=(h["over25"] >= 50) == (hg + ag > 2.5),
                                        hit_btts=(h["btts"] >= 50) == (hg > 0 and ag > 0),
@@ -501,7 +557,7 @@ def update_history(preds, results):
         return dict(n=len(v), pct=round(100 * sum(v) / len(v)) if v else None)
 
     last30 = [h for h in done if h["ts"] > now - 30 * 86400]
-    summary = {k: rate(last30, f"hit_{k}") for k in ("pick", "safe", "1x2", "o25", "btts")}
+    summary = {k: rate(last30, f"hit_{k}") for k in ("pick", "safe", "1x2", "o25", "btts", "corners", "cards")}
     recent = []
     # partidos ya jugados que esperan resultado (para que la pestaña no quede vacía mientras llega el marcador)
     pending = sorted((h for h in hist.values() if not h.get("result") and now - 3 * 86400 < h["ts"] < now - 2 * 3600),
@@ -511,7 +567,8 @@ def update_history(preds, results):
         recent.append(dict(liga=h["liga"], home=h["home"], away=h["away"], date=f"{t.day}/{t.month}", ts=h["ts"],
                            day=f"{DIAS[t.weekday()]} {t.day} {MESES[t.month - 1]}", hour=hour(t), score=None,
                            pick=h["pick"]["label"], pp=h["pick"]["p"], hit=None, pending=True,
-                           safe=(h.get("safe") or {}).get("label"), sp=(h.get("safe") or {}).get("p"), hit_safe=None))
+                           safe=(h.get("safe") or {}).get("label"), sp=(h.get("safe") or {}).get("p"), hit_safe=None,
+                           three=three(h)))
     for h in done[:80]:
         t = datetime.fromtimestamp(h["ts"], TZ)
         recent.append(dict(liga=h["liga"], home=h["home"], away=h["away"], date=f"{t.day}/{t.month}", ts=h["ts"],
@@ -519,7 +576,7 @@ def update_history(preds, results):
                            score=f"{h['result']['hg']}-{h['result']['ag']}", pick=h["pick"]["label"],
                            pp=h["pick"]["p"], hit=h["result"]["hit_pick"],
                            safe=(h.get("safe") or {}).get("label"), sp=(h.get("safe") or {}).get("p"),
-                           hit_safe=h["result"].get("hit_safe")))
+                           hit_safe=h["result"].get("hit_safe"), three=three(h)))
     recent.sort(key=lambda r: -r["ts"])
     return dict(summary=summary, recent=recent, total=len(done))
 

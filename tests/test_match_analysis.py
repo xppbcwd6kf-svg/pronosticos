@@ -118,6 +118,20 @@ class MatchAnalysisTest(unittest.TestCase):
         self.assertTrue(track["recent"][0]["hit"])
         self.assertTrue(track["recent"][0]["hit_safe"])
 
+    def test_three_markets_are_graded(self):
+        h = dict(over25=40, xg=[1.1, 0.9],
+                 corners=update.line_pick(dict(total=10.4, o85=72, o95=58, o105=45), "corners"),
+                 cards=update.line_pick(dict(total=3.6, o35=52, o45=30, o55=15), "cards"),
+                 result=dict(hg=1, ag=0, corners=8, cards=5, hit_o25=True))
+        h["result"].update(hit_corners=update.line_hit(h["corners"], 8), hit_cards=update.line_hit(h["cards"], 5))
+        t = update.three(h)
+        self.assertEqual(t["goles"]["label"], "Menos de 2.5 goles")
+        self.assertTrue(t["goles"]["hit"])
+        self.assertEqual(t["corners"]["label"], "Más de 8.5 córners")
+        self.assertFalse(t["corners"]["hit"])
+        self.assertEqual(t["cards"]["label"], "Menos de 5.5 tarjetas")
+        self.assertTrue(t["cards"]["hit"])
+
     def test_generate_html_without_live_fixtures(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
