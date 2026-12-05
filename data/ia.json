@@ -68,7 +68,12 @@
     2.0,
     1.5
    ],
-   "nota": "Segunda ronda de la FA Cup: Dover (10.º de la National League South, quinta categoría inferior) recibe a Leicester, 9.º de League One con Russell Martin. Leicester tiene cuatro bajas (Smallbone, McFarlane, Stolarczyk y Nelson). El mercado da a Leicester un 79 % de ganar (cuota 1,17) y paga el más de 2,5 goles a 1,33; lo transmite BBC Two."
+   "nota": "Segunda ronda de la FA Cup: Dover (10.º de la National League South, quinta categoría inferior) recibe a Leicester, 9.º de League One con Russell Martin. Leicester tiene cuatro bajas (Smallbone, McFarlane, Stolarczyk y Nelson). El mercado da a Leicester un 79 % de ganar (cuota 1,17) y paga el más de 2,5 goles a 1,33; lo transmite BBC Two.",
+   "resultado": {
+    "hg": 0,
+    "ag": 5,
+    "cards": 4
+   }
   },
   {
    "liga": "División Profesional Bolivia",

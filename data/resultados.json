@@ -431,6 +431,29 @@
    "fecha": "2026-12-05",
    "hg": 0,
    "ag": 0
+  },
+  {
+   "home": "St Mirren",
+   "away": "Hearts",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 0,
+   "cards": 3
+  },
+  {
+   "home": "Sparta Rotterdam",
+   "away": "Nijmegen",
+   "fecha": "2026-12-05",
+   "hg": 0,
+   "ag": 3,
+   "corners": 8
+  },
+  {
+   "home": "CFR Cluj",
+   "away": "FC Rapid Bucuresti",
+   "fecha": "2026-12-05",
+   "hg": 0,
+   "ag": 1
   }
  ]
 }
