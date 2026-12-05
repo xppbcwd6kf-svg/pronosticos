@@ -1,0 +1,5 @@
+{
+ "nota": "Resultados de partidos ya jugados que la IA busca la mañana siguiente, para calificar los aciertos sin esperar a la fuente de datos. Nombres exactos de data/partidos.json.",
+ "actualizado": "2026-12-05",
+ "resultados": []
+}

@@ -73,3 +73,7 @@ Consulta varias por partido y cruza lo que dicen. Solo para leer y resumir con t
 - Dimayor, Win Sports, Futbolred, El Espectador, El Tiempo, Promiedos (estadísticas por equipo, incluidas tarjetas).
 
 **Cómo pesar las fuentes:** las cuotas y los modelos serios (Opta, ClubElo) pesan más; los tipsters y previas sirven para bajas, alineaciones y contexto, no para los números. Si varias fuentes serias coinciden contra tu estimación, revísala. Si una baja importante aparece en dos fuentes confiables, menciónala en la nota.
+
+## 8. Resultados rápidos (data/resultados.json)
+
+Para que los aciertos se califiquen la mañana siguiente, busca el marcador final de los partidos de `data/partidos.json` que ya se jugaron en las últimas 48 horas y agrégalos con los nombres exactos: `{"resultados": [{"home", "away", "fecha": "AAAA-MM-DD", "hg", "ag", opcional "corners" (total), "cards" (total amarillas + rojas)}]}`. Solo marcadores confirmados por una fuente confiable (Flashscore, la liga, prensa). Borra los de más de 10 días.

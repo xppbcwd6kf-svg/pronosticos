@@ -1,4 +1,5 @@
 import json
+from datetime import datetime
 import sys
 import tempfile
 import unittest
@@ -100,6 +101,22 @@ class MatchAnalysisTest(unittest.TestCase):
     def test_blend_without_odds_uses_model(self):
         with patch.object(update, "WEIGHTS", {"model": 0.0, "market": 0.8, "elo": 0.2}):
             self.assertEqual(update.blend({"model": [0.5, 0.3, 0.2], "market": None, "elo": None}), [50.0, 30.0, 20.0])
+
+    def test_ai_results_grade_history_quickly(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            res = Path(tmp) / "resultados.json"
+            hist = Path(tmp) / "history.json"
+            ts = datetime(2026, 12, 4, 23, 0, tzinfo=update.TZ).timestamp()
+            res.write_text(json.dumps({"resultados": [dict(home="Chiba", away="Kashima", fecha="2026-12-04", hg=0, ag=2)]}))
+            hist.write_text(json.dumps({"E0|2026-12-04|Chiba|Kashima": dict(liga="J1", home="Chiba", away="Kashima", ts=ts,
+                p=[30, 28, 42], over25=45, btts=48, pick=dict(key="win_a", label="Gana Kashima", p=42),
+                safe=dict(key="dc_a", label="Kashima o empate", p=70))}))
+            with patch.object(update, "RESULTADOS", res), patch.object(update, "HIST", hist), \
+                 patch.object(update.model, "now_ts", return_value=ts + 86400):
+                track = update.update_history([], {})
+        self.assertEqual(track["total"], 1)
+        self.assertTrue(track["recent"][0]["hit"])
+        self.assertTrue(track["recent"][0]["hit_safe"])
 
     def test_generate_html_without_live_fixtures(self):
         with tempfile.TemporaryDirectory() as tmp:

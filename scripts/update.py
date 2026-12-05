@@ -425,6 +425,35 @@ def attach_notes(preds):
     return k
 
 
+# ---------- resultados rápidos de la IA (data/resultados.json) ----------
+
+RESULTADOS = ROOT / "data" / "resultados.json"
+
+
+def ai_results():
+    """Resultados que la IA busca la mañana siguiente, para calificar sin esperar a la fuente de datos.
+    Formato: {"resultados": [{"home", "away", "fecha", "hg", "ag", opcional "corners", "cards"}]}."""
+    if not RESULTADOS.exists():
+        return []
+    try:
+        rows = json.loads(RESULTADOS.read_text(encoding="utf-8")).get("resultados", [])
+    except ValueError:
+        return []
+    out = []
+    for r in rows:
+        try:
+            ts = datetime.strptime(r["fecha"], "%Y-%m-%d").replace(hour=15, tzinfo=TZ).timestamp()
+            row = dict(home=r["home"], away=r["away"], hg=int(r["hg"]), ag=int(r["ag"]), ts=ts)
+        except (KeyError, TypeError, ValueError):
+            continue
+        if r.get("corners") is not None:
+            row.update(c_h=int(r["corners"]), c_a=0)
+        if r.get("cards") is not None:
+            row.update(k_h=int(r["cards"]), k_a=0)
+        out.append(row)
+    return out
+
+
 # ---------- historial de aciertos ----------
 
 def hkey(code, home, away, ts):
@@ -441,10 +470,11 @@ def update_history(preds, results):
         if p["ts"] > now:   # solo se guarda lo pronosticado antes del partido
             hist[k] = dict(liga=p["liga"], home=p["home"], away=p["away"], ts=p["ts"], p=p["p"],
                            over25=p["over25"], btts=p["btts"], pick=p["pick"], safe=p.get("safe"))
-    for code, rows in results.items():
+    quick = ai_results()
+    for code, rows in list(results.items()) + [("*", quick)]:
         recent = [r for r in rows if r["ts"] > now - 40 * 86400]
         for k, h in hist.items():
-            if h.get("result") or not k.startswith(code + "|"):
+            if h.get("result") or (code != "*" and not k.startswith(code + "|")):
                 continue
             for r in recent:
                 if r["home"] == h["home"] and r["away"] == h["away"] and abs(r["ts"] - h["ts"]) < 2 * 86400:
