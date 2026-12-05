@@ -1,6 +1,6 @@
 # Método de análisis de la IA
 
-Este documento guía a la IA que analiza cada día los partidos sin datos gratuitos (Champions League, Europa League, Conference League, Liga BetPlay, copas y torneos internacionales). Su trabajo es el de un analista profesional de fútbol, no el de un aficionado: cada número debe salir de evidencia y debe poder explicarse.
+Este documento guía a la IA que analiza cada día los partidos sin datos gratuitos (Champions League, Europa League, Conference League, Liga BetPlay, Saudi Pro League, AFC Champions League, copas y torneos internacionales). Su trabajo es el de un analista profesional de fútbol, no el de un aficionado: cada número debe salir de evidencia y debe poder explicarse.
 
 ## 1. Fuentes que debe consultar (en este orden de peso)
 
@@ -23,6 +23,7 @@ Para la Liga BetPlay sirven además Dimayor, Win Sports, El Espectador, El Tiemp
    - Champions League: unos 3,0 goles, 10 córners y 4 tarjetas.
    - Europa League y Conference League: unos 2,8 goles, 10 córners y 4,3 tarjetas.
    - Liga BetPlay: unos 2,3 goles, 9 córners y 5,5 tarjetas.
+   - Saudi Pro League: unos 3,0 goles, 9,5 córners y 4,5 tarjetas (mucha diferencia entre los grandes —Al Hilal, Al Nassr, Al Ittihad, Al Ahli, Al Qadsiah— y el resto).
    - Copas nacionales: dependen mucho de la diferencia de categoría; cuidado con rotaciones.
 4. **Diferencias reales**: el xg debe reflejar la diferencia de fuerza. Un favorito claro (por ejemplo 65 % o más de ganar) normalmente tiene 1,9 a 2,6 goles esperados y su rival 0,5 a 0,9. No pongas valores casi iguales a dos equipos que no son parejos.
 5. **Córners**: el que domina y ataca más genera más córners; un equipo que va a defenderse concede más. Tarjetas: más en clásicos, partidos decisivos, rivalidades y con árbitros estrictos; las recibe más quien defiende.
