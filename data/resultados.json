@@ -1,5 +1,28 @@
 {
  "nota": "Resultados de partidos ya jugados que la IA busca la mañana siguiente, para calificar los aciertos sin esperar a la fuente de datos. Nombres exactos de data/partidos.json.",
  "actualizado": "2026-12-05",
- "resultados": []
+ "resultados": [
+  {
+   "home": "Chiba",
+   "away": "Kashima Antlers",
+   "fecha": "2026-12-04",
+   "hg": 3,
+   "ag": 2
+  },
+  {
+   "home": "Verdy",
+   "away": "Kyoto",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 0,
+   "corners": 9
+  },
+  {
+   "home": "Urawa Reds",
+   "away": "Nagoya Grampus",
+   "fecha": "2026-12-05",
+   "hg": 0,
+   "ag": 0
+  }
+ ]
 }
