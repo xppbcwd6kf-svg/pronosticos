@@ -64,7 +64,7 @@ def main():
         print("Sin partidos terminados pendientes de las ligas cubiertas.")
         return
     d0 = (datetime.now(timezone.utc) - timedelta(days=2)).date().isoformat()
-    d1 = datetime.now(timezone.utc).date().isoformat()
+    d1 = (datetime.now(timezone.utc) + timedelta(days=1)).date().isoformat()  # dateTo no incluye ese día
     r = requests.get("https://api.football-data.org/v4/matches", params={"dateFrom": d0, "dateTo": d1},
                      headers={"X-Auth-Token": KEY}, timeout=30)
     r.raise_for_status()
