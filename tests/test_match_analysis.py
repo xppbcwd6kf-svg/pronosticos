@@ -140,7 +140,7 @@ class MatchAnalysisTest(unittest.TestCase):
             (root / "scripts" / "template.html").write_text(template.read_text())
             with patch.object(update, "ROOT", root):
                 update.render([], {}, {})
-                self.assertIn("const D=[]", (root / "index.html").read_text())
+                self.assertIn("let D=[]", (root / "index.html").read_text())
                 p = dict(self.match, analysis=[("Prueba", "<dato>")])
                 update.render([p], {}, {})
                 html = (root / "index.html").read_text()
