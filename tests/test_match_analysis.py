@@ -97,6 +97,10 @@ class MatchAnalysisTest(unittest.TestCase):
                 self.assertEqual(update.attach_notes([p]), 1)
         self.assertEqual(p["analysis"][0], ("Previa IA", "Baja del 9 titular."))
 
+    def test_blend_without_odds_uses_model(self):
+        with patch.object(update, "WEIGHTS", {"model": 0.0, "market": 0.8, "elo": 0.2}):
+            self.assertEqual(update.blend({"model": [0.5, 0.3, 0.2], "market": None, "elo": None}), [50.0, 30.0, 20.0])
+
     def test_generate_html_without_live_fixtures(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -167,6 +167,8 @@ def evaluate(recs):
                  counts_ok=False, corners={}, cards={})
         pk = U.best_pick(p)
         hit = U.grade(pk["key"], r["hg"], r["ag"], None, None)
+        sk = U.safe_pick(p)
+        res.setdefault("_safe", []).append(int(bool(U.grade(sk["key"], r["hg"], r["ag"], None, None))))
         if hit is None:
             continue
         band = "alta" if pk["p"] >= 75 else "media" if pk["p"] >= 62 else "baja"
@@ -175,6 +177,8 @@ def evaluate(recs):
         L["n"] += 1
         L["pick"].append(int(hit))
         L["win"].append(int(np.argmax(p3) == real(r)))
+    sv = res.pop("_safe", [])
+    res["seguro_total"] = dict(n=len(sv), pct=pct(np.mean(sv)) if sv else None)
     res["destacados"] = {b: dict(n=len(v), pct=pct(np.mean(v)) if v else None) for b, v in bands.items()}
     allp = sum(bands.values(), [])
     res["destacados_total"] = dict(n=len(allp), pct=pct(np.mean(allp)) if allp else None)
@@ -285,7 +289,7 @@ def main():
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({k: res.get(k) for k in ("n", "xg", "market", "over", "goles_fuente", "marcador", "conteos", "acierto_ganador",
-                                              "acierto_o25", "acierto_btts", "acierto_btts_casas", "destacados_total")},
+                                              "acierto_o25", "acierto_btts", "acierto_btts_casas", "destacados_total", "seguro_total")},
                      ensure_ascii=False, indent=1))
 
 

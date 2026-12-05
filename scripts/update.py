@@ -178,6 +178,9 @@ def form(rows, team, n=5):
 
 def blend(parts):
     tot = sum(WEIGHTS[k] for k, v in parts.items() if v)
+    if tot <= 0:   # sin cuotas ni Elo y con peso 0 al modelo: se usa el modelo propio
+        parts = {"model": parts["model"]}
+        return [round(x * 100, 1) for x in parts["model"]]
     return [round(sum(WEIGHTS[k] * v[i] for k, v in parts.items() if v) / tot * 100, 1) for i in range(3)]
 
 
@@ -197,11 +200,22 @@ def candidates(p):
     return c
 
 
+MAIN_KEYS = {"win_h", "win_a", "o25", "u25", "btts", "nobtts", "k35", "k45", "uk55"}
+SAFE_KEYS = {"dc_h", "dc_a", "o15", "u35"}
+# los córners no entran en los destacados: la prueba mostró que casi no se pueden predecir
+
+
 def best_pick(p):
-    # las apuestas "fáciles" (doble oportunidad, +1.5, menos de 3.5) cuentan un poco menos
-    easy = {"dc_h", "dc_a", "o15", "u35", "uc105", "uk55"}
-    ok = [(k, l, v) for k, l, v in candidates(p) if v <= 93]
-    k, l, v = max(ok, key=lambda x: x[2] - (6 if x[0] in easy else 0))
+    """Pronóstico principal: el mercado informativo más probable (ganador, más/menos 2.5, ambos anotan, tarjetas)."""
+    ok = [(k, l, v) for k, l, v in candidates(p) if k in MAIN_KEYS and v <= 93]
+    k, l, v = max(ok, key=lambda x: x[2])
+    return dict(key=k, label=l, p=round(v))
+
+
+def safe_pick(p):
+    """Opción más segura: doble oportunidad, más de 1.5 o menos de 3.5 goles (cuota baja, acierta más)."""
+    ok = [(k, l, v) for k, l, v in candidates(p) if k in SAFE_KEYS and v <= 95]
+    k, l, v = max(ok, key=lambda x: x[2])
     return dict(key=k, label=l, p=round(v))
 
 
@@ -280,6 +294,7 @@ def predictions(results, fixtures):
             p["form"] = [form(rows, p["home"]), form(rows, p["away"])]
             p["analysis"] = match_analysis.describe(p, rows, as_of=now)
             p["pick"] = best_pick(p)
+            p["safe"] = safe_pick(p)
             preds.append(p)
             n += 1
         info[name] = dict(partidos=len(rows), estadisticas=cm["n"], proximos=n)
@@ -356,6 +371,7 @@ def ia_matches():
                 pass
             p["analysis"] = match_analysis.describe(p)
             p["pick"] = best_pick(p)
+            p["safe"] = safe_pick(p)
             preds.append(p)
     return preds, played
 
@@ -424,7 +440,7 @@ def update_history(preds, results):
             continue
         if p["ts"] > now:   # solo se guarda lo pronosticado antes del partido
             hist[k] = dict(liga=p["liga"], home=p["home"], away=p["away"], ts=p["ts"], p=p["p"],
-                           over25=p["over25"], btts=p["btts"], pick=p["pick"])
+                           over25=p["over25"], btts=p["btts"], pick=p["pick"], safe=p.get("safe"))
     for code, rows in results.items():
         recent = [r for r in rows if r["ts"] > now - 40 * 86400]
         for k, h in hist.items():
@@ -440,7 +456,8 @@ def update_history(preds, results):
                                        hit_1x2=max(range(3), key=lambda i: h["p"][i]) == real,
                                        hit_o25=(h["over25"] >= 50) == (hg + ag > 2.5),
                                        hit_btts=(h["btts"] >= 50) == (hg > 0 and ag > 0),
-                                       hit_pick=grade(h["pick"]["key"], hg, ag, corners, cards))
+                                       hit_pick=grade(h["pick"]["key"], hg, ag, corners, cards),
+                                       hit_safe=grade(h["safe"]["key"], hg, ag, corners, cards) if h.get("safe") else None)
                     break
     # se guardan los últimos 120 días
     hist = {k: v for k, v in hist.items() if v["ts"] > now - 120 * 86400}
@@ -454,13 +471,15 @@ def update_history(preds, results):
         return dict(n=len(v), pct=round(100 * sum(v) / len(v)) if v else None)
 
     last30 = [h for h in done if h["ts"] > now - 30 * 86400]
-    summary = {k: rate(last30, f"hit_{k}") for k in ("pick", "1x2", "o25", "btts")}
+    summary = {k: rate(last30, f"hit_{k}") for k in ("pick", "safe", "1x2", "o25", "btts")}
     recent = []
     for h in done[:25]:
         t = datetime.fromtimestamp(h["ts"], TZ)
         recent.append(dict(liga=h["liga"], home=h["home"], away=h["away"], date=f"{t.day}/{t.month}",
                            score=f"{h['result']['hg']}-{h['result']['ag']}", pick=h["pick"]["label"],
-                           pp=h["pick"]["p"], hit=h["result"]["hit_pick"]))
+                           pp=h["pick"]["p"], hit=h["result"]["hit_pick"],
+                           safe=(h.get("safe") or {}).get("label"), sp=(h.get("safe") or {}).get("p"),
+                           hit_safe=h["result"].get("hit_safe")))
     return dict(summary=summary, recent=recent, total=len(done))
 
 
@@ -521,7 +540,7 @@ def main():
     if not any(len(v) >= 30 for v in results.values()):
         raise SystemExit("ERROR: ninguna fuente dio resultados; la página no se toca.")
     fixtures = load_fixtures(results, year)
-    attach_elo(fixtures)
+    # ClubElo no responde desde los servidores de GitHub: se deja desactivado (attach_elo sigue disponible)
     print(f"Próximos partidos: {len(fixtures)} · con Elo: {sum(1 for f in fixtures if f.get('elo'))} · "
           f"con cuotas: {sum(1 for f in fixtures if f.get('market'))}")
     preds, info = predictions(results, fixtures)
