@@ -25,16 +25,21 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install numpy scipy requests
-      - name: Descargar datos y recalcular
+      - name: Descargar datos, recalcular y publicar
         env:
           ACCESS_PASSWORD: ${{ secrets.ACCESS_PASSWORD }}
           FOOTBALL_DATA_ORG_KEY: ${{ secrets.FOOTBALL_DATA_ORG_KEY }}
-        run: python scripts/update.py
-      - name: Publicar cambios
         run: |
           git config user.name "robot-pronosticos"
           git config user.email "robot-pronosticos@users.noreply.github.com"
-          git add -A
-          git diff --cached --quiet || git commit -m "Actualizar pronósticos"
-          git pull --rebase origin main
-          git push
+          # siempre sobre la última versión: si otro proceso guardó antes, se regenera encima y se reintenta
+          for i in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python scripts/update.py
+            git add -A
+            if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+            git commit -qm "Actualizar pronósticos"
+            if git push -q origin HEAD:main; then exit 0; fi
+            echo "Otro proceso guardó primero; reintento $i"; sleep 15
+          done
+          exit 1
