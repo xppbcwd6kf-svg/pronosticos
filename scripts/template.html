@@ -306,7 +306,7 @@ function renderBt(){
 let AD="Todos";
 const LN={corners:[['o85',8.5],['o95',9.5],['o105',10.5]],cards:[['o35',3.5],['o45',4.5],['o55',5.5]]};
 function linePickJS(b,kind){if(!b)return null;let best=null;for(const[k,l] of LN[kind]){if(b[k]==null)continue;if(!best||Math.abs(b[k]-50)>Math.abs(best[2]-50))best=[k,l,b[k]]}
-  if(!best)return null;const over=best[2]>=50;return{label:`${over?'Más':'Menos'} de ${best[1]} ${kind==='corners'?'córners':'tarjetas'}`,p:Math.round(over?best[2]:100-best[2])}}
+  if(!best)return null;const over=best[2]>=50;return{line:best[1],over,label:`${over?'Más':'Menos'} de ${best[1]} ${kind==='corners'?'córners':'tarjetas'}`,p:Math.round(over?best[2]:100-best[2])}}
 function goalLine(m){const o=m.over25>=50;return{label:`${o?'Más':'Menos'} de 2.5 goles`,p:Math.round(o?m.over25:100-m.over25)}}
 function hasCounts(m){return m.counts_ok||m.counts_ia||m.counts_est}
 function p3(m){const g=goalLine(m),c=hasCounts(m)?linePickJS(m.corners,'corners'):null,k=hasCounts(m)?linePickJS(m.cards,'cards'):null;
@@ -333,12 +333,20 @@ function tri(t){if(!t)return'';const it=(x,ttl)=>{if(!x)return `<div><b>${ttl}</
   const ic=x.hit===true?'✓':x.hit===false?'✗':'⏳';const cl=x.hit===true?'ok':x.hit===false?'no':'';
   return `<div class="${cl}"><b>${ttl} ${ic}</b>${esc(x.label)} · ${+x.p}%<div class="rl">${x.real!=null?'Real: '+(+x.real):(x.exp!=null?'Esp. '+(+x.exp):'')}</div></div>`};
   return `<div class="tri">${it(t.goles,'⚽ Goles')}${it(t.corners,'🚩 Córners')}${it(t.cards,'🟨 Tarjetas')}</div>`}
+function liveRows(rec){const now=Date.now()/1000,have=new Set(rec.map(r=>r.liga+'|'+r.home+'|'+r.away));
+  return D.filter(m=>m.ts<=now&&m.ts>now-3*86400&&!have.has(m.liga+'|'+m.home+'|'+m.away)).map(m=>{
+    const c=hasCounts(m)?linePickJS(m.corners,'corners'):null,k=hasCounts(m)?linePickJS(m.cards,'cards'):null,g=goalLine(m);
+    const t=new Date(m.ts*1000);
+    return {liga:m.liga,home:m.home,away:m.away,ts:m.ts,day:m.day,hour:m.hour,score:null,pending:true,live:now<m.ts+2*3600,
+      pick:m.pick.label,pp:m.pick.p,hit:null,safe:m.safe&&m.safe.label,sp:m.safe&&m.safe.p,hit_safe:null,
+      three:{goles:{label:g.label,p:g.p,exp:Math.round(((m.xg||[0,0])[0]+(m.xg||[0,0])[1])*10)/10||null},corners:c&&{label:c.label,p:c.p,exp:m.corners.total},cards:k&&{label:k.label,p:k.p,exp:m.cards.total}},
+      g:{pk:m.pick.key,sk:m.safe&&m.safe.key,o25:m.over25,cl:c?[c.line,c.over]:null,kl:k?[k.line,k.over]:null,fav:m.p.indexOf(Math.max(...m.p))}}})}
 function renderAcie(){
   const t=META.track||{};
   const lbl=d=>{const n=new Date();const DI=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"],ME=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
     const f=x=>`${DI[x.getDay()]} ${x.getDate()} ${ME[x.getMonth()]}`;const y=new Date(n);y.setDate(n.getDate()-1);
     return d===f(n)?'Hoy':d===f(y)?'Ayer':d};
-  const REC=(t.recent||[]).map(applyManual);
+  const REC0=t.recent||[];const REC=[...liveRows(REC0),...REC0].sort((a,b)=>b.ts-a.ts).map(applyManual);
   const days=[...new Set(REC.map(r=>r.day).filter(Boolean))];
   if(AD!=="Todos"&&!days.includes(AD))AD="Todos";
   $('adays').innerHTML=days.length?[["Todos","Todos"],...days.map(d=>[d,lbl(d)])].map(([k,x])=>`<button class="day${k===AD?' on':''}" data-ad="${esc(k)}">${esc(x)}</button>`).join(''):'';
@@ -355,10 +363,10 @@ function renderAcie(){
     <div class="sm">${[sm('pick','⭐ Principal'),sm('safe','🛡️ Más seguro'),sm('1x2','🏆 Ganador')].join('')}</div>
     ${pk.n<30?'<p class="nt">Todavía son pocos partidos: el porcentaje se vuelve confiable a partir de unos 30.</p>':''}`:'';
   $('bt').innerHTML=sumH?`<section class="btp" style="margin:16px 16px 0"><h3>Aciertos de los últimos 30 días</h3>${sumH}</section>`:'';
-  $('acie-t').textContent=t.total?`Resultados recientes · ${t.total} calificados`:'Resultados recientes · los resultados se completan cada mañana';
+  const nj=REC.filter(r=>r.live).length;$('acie-t').textContent=(t.total?`Resultados recientes · ${t.total} calificados`:'Resultados recientes')+(nj?` · ${nj} en juego`:'');
   $('acie').innerHTML=rs.map(r=>{const id=esc(rid(r));if(r.pending)return `<article class="m" data-rid="${id}"><div class="when">${esc(r.day||r.date)}${r.hour?' · '+esc(r.hour):''} · ${esc(r.liga)}</div>
    <div class="teams"><div class="tm">${badge(r.home)}<div>${esc(r.home)}</div></div><div class="vs">vs</div><div class="tm r">${badge(r.away)}<div>${esc(r.away)}</div></div></div>
-   <div class="real" style="font-size:18px"><span class="pts" style="background:#eef1f4;color:var(--mut)">⏳ Esperando resultado</span></div>${r.ts?liveLink(r.home,r.away,r.ts):''}
+   <div class="real" style="font-size:18px">${r.live?'<span class="pts" style="background:#ffe3e3;color:#c92a2a">🔴 En juego</span>':'<span class="pts" style="background:#eef1f4;color:var(--mut)">⏳ Esperando resultado</span>'}</div>${r.ts?liveLink(r.home,r.away,r.ts):''}
    <div class="pred"><small>Pronóstico:</small><span style="font-weight:800">${esc(r.pick)} · ${+r.pp}%</span></div>
    ${r.safe?`<div class="safe">Más seguro: <b>${esc(r.safe)} · ${+r.sp}%</b></div>`:''}${tri(r.three)}
    ${r.g?`<button class="editb">✏️ Ingresar resultado</button>
