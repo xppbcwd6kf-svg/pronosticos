@@ -69,7 +69,9 @@ def main():
                      headers={"X-Auth-Token": KEY}, timeout=30)
     r.raise_for_status()
     done = []
-    for m in r.json().get("matches", []):
+    api = r.json().get("matches", [])
+    print(f"API: {len(api)} partidos entre {d0} y {d1}; " + ", ".join(sorted({m.get('status', '?') for m in api})))
+    for m in api:
         if m.get("status") not in ("FINISHED", "AWARDED"):
             continue
         ft = (m.get("score") or {}).get("fullTime") or {}
@@ -88,6 +90,11 @@ def main():
                 done.append(p)
                 print(f"Resultado: {p['home']} {ft['home']}-{ft['away']} {p['away']}")
                 break
+    if os.environ.get("SOLO_VER"):
+        for m in api:
+            if m.get("status") != "SCHEDULED":
+                print("  ", m.get("status"), m["homeTeam"].get("shortName"), "-", m["awayTeam"].get("shortName"), (m.get("score") or {}).get("fullTime"))
+        return
     if done:
         res["actualizado"] = datetime.now(TZ).strftime("%Y-%m-%d")
         RES.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
