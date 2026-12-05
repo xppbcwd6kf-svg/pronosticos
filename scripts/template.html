@@ -436,7 +436,7 @@ $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.qu
 function nextRun(){const n=new Date(),t=new Date(n);t.setMinutes(7,0,0);if(t<=n)t.setHours(t.getHours()+1);
   if(t.getHours()>0&&t.getHours()<9)t.setHours(9,7,0,0);return `${t.getHours()%12||12}:07 ${t.getHours()<12?'am':'pm'}`}
 function stamp(){$('upd').innerHTML='Actualizado<br>'+esc(META.updated);
-  $('refr-t').textContent=`Última actualización: ${META.updated} · próxima búsqueda de resultados: ${nextRun()}`}
+  $('refr-t').textContent=`Última actualización: ${META.updated} · Ligas grandes: cada 10 min · Las demás: ${nextRun()}`}
 stamp();
 function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3500)}
 let busy=false;
@@ -447,7 +447,7 @@ async function refreshData(manual){if(busy)return;busy=true;const b=$('refr');if
     const nd=JSON.parse(body.slice(0,k)),nm=JSON.parse(body.slice(k+7));
     const before=(META.track||{}).total||0,after=(nm.track||{}).total||0,changed=nm.updated!==META.updated;
     D=nd;META=nm;stamp();renderAll();
-    if(manual)toast(after>before?`✅ ${after-before} ${after-before===1?'resultado nuevo':'resultados nuevos'} calificados`:changed?'✅ Página actualizada':'Ya tienes lo más reciente. Los resultados nuevos llegan a las '+nextRun())}
+    if(manual)toast(after>before?`✅ ${after-before} ${after-before===1?'resultado nuevo':'resultados nuevos'} calificados`:changed?'✅ Página actualizada':'Ya tienes lo más reciente. Ligas grandes: cada 10 min; las demás a las '+nextRun())}
   catch(e){if(manual)toast('No se pudo actualizar. Revisa la conexión.')}
   finally{busy=false;if(manual){b.disabled=false;b.textContent='🔄 Actualizar resultados'}}}
 $('refr').onclick=()=>refreshData(true);

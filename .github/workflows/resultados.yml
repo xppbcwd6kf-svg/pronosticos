@@ -1,0 +1,43 @@
+name: Resultados rápidos
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # cada 10 minutos: marcadores finales de las ligas grandes (football-data.org)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar
+  cancel-in-progress: false
+
+jobs:
+  resultados:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy requests
+      - name: Buscar marcadores y publicar
+        env:
+          ACCESS_PASSWORD: ${{ secrets.ACCESS_PASSWORD }}
+          FOOTBALL_DATA_ORG_KEY: ${{ secrets.FOOTBALL_DATA_ORG_KEY }}
+        run: |
+          git config user.name "robot-pronosticos"
+          git config user.email "robot-pronosticos@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python scripts/live_results.py | tee /tmp/live.txt
+            grep -q "CAMBIOS=1" /tmp/live.txt || exit 0
+            python scripts/update.py
+            git add -A
+            if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+            git commit -qm "Resultados rápidos"
+            if git push -q origin HEAD:main; then exit 0; fi
+            echo "Otro proceso guardó primero; reintento $i"; sleep 15
+          done
+          exit 1

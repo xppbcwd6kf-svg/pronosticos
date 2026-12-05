@@ -3,6 +3,7 @@ import csv
 import difflib
 import io
 import os
+import time
 import re
 import unicodedata
 from datetime import datetime, timedelta, timezone
@@ -265,6 +266,7 @@ def fdorg_matches(code, season_year):
     comp = LEAGUES[code][2]
     if not FDORG_KEY or not comp:
         return None
+    time.sleep(6.5)   # plan gratis: máximo 10 consultas por minuto
     j = _get(f"https://api.football-data.org/v4/competitions/{comp}/matches",
              params={"season": season_year}, headers={"X-Auth-Token": FDORG_KEY}).json()
     out = []
