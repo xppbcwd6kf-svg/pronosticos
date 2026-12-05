@@ -1,0 +1,180 @@
+{
+ "xg": {
+  "scores": {},
+  "best": 0.0
+ },
+ "market": {
+  "scores": {
+   "0.0": 1.0220029777324213,
+   "0.25": 1.0099972716599732,
+   "0.4": 1.004625190062471,
+   "0.5": 1.0016834853662433,
+   "0.6": 0.9992158784056642,
+   "0.75": 0.9963582621299052,
+   "1.0": 0.9937554660038366
+  },
+  "best": 1.0,
+  "n": 4455
+ },
+ "over": {
+  "scores": {
+   "0.0": 0.7050359943702161,
+   "0.25": 0.6931451799959227,
+   "0.5": 0.6852442779813532,
+   "0.75": 0.6804355378232185,
+   "1.0": 0.6784000580743461
+  },
+  "best": 1.0,
+  "n": 4455
+ },
+ "n": 4455,
+ "acierto_ganador": 50.9,
+ "acierto_o25": 56.2,
+ "acierto_btts": 53.0,
+ "acierto_ganador_casas": 50.9,
+ "calibracion": [
+  {
+   "rango": "30-40 %",
+   "pred": 37.7,
+   "real": 37.1,
+   "n": 912
+  },
+  {
+   "rango": "40-50 %",
+   "pred": 44.5,
+   "real": 45.3,
+   "n": 1684
+  },
+  {
+   "rango": "50-60 %",
+   "pred": 54.5,
+   "real": 54.5,
+   "n": 992
+  },
+  {
+   "rango": "60-70 %",
+   "pred": 64.6,
+   "real": 67.0,
+   "n": 528
+  },
+  {
+   "rango": "70-80 %",
+   "pred": 74.4,
+   "real": 78.3,
+   "n": 272
+  },
+  {
+   "rango": "80-90 %",
+   "pred": 83.0,
+   "real": 89.6,
+   "n": 67
+  }
+ ],
+ "destacados": {
+  "alta": {
+   "n": 4222,
+   "pct": 82.1
+  },
+  "media": {
+   "n": 233,
+   "pct": 71.7
+  },
+  "baja": {
+   "n": 0,
+   "pct": null
+  }
+ },
+ "destacados_total": {
+  "n": 4455,
+  "pct": 81.5
+ },
+ "ligas": {
+  "Eredivisie": {
+   "n": 272,
+   "destacado": 84.9,
+   "ganador": 52.9
+  },
+  "Super League Grecia": {
+   "n": 209,
+   "destacado": 84.2,
+   "ganador": 49.8
+  },
+  "Bundesliga": {
+   "n": 270,
+   "destacado": 84.1,
+   "ganador": 54.8
+  },
+  "Süper Lig": {
+   "n": 276,
+   "destacado": 84.1,
+   "ganador": 54.3
+  },
+  "2. Bundesliga": {
+   "n": 270,
+   "destacado": 83.7,
+   "ganador": 50.0
+  },
+  "LaLiga": {
+   "n": 341,
+   "destacado": 82.4,
+   "ganador": 54.8
+  },
+  "Serie B": {
+   "n": 340,
+   "destacado": 82.4,
+   "ganador": 48.8
+  },
+  "Ligue 1": {
+   "n": 271,
+   "destacado": 81.5,
+   "ganador": 52.4
+  },
+  "Championship": {
+   "n": 504,
+   "destacado": 81.5,
+   "ganador": 46.8
+  },
+  "Serie A": {
+   "n": 341,
+   "destacado": 81.5,
+   "ganador": 53.4
+  },
+  "Premiership Escocia": {
+   "n": 206,
+   "destacado": 81.1,
+   "ganador": 53.4
+  },
+  "Premier League": {
+   "n": 340,
+   "destacado": 79.4,
+   "ganador": 49.1
+  },
+  "Liga Portugal": {
+   "n": 271,
+   "destacado": 78.6,
+   "ganador": 57.2
+  },
+  "Pro League Bélgica": {
+   "n": 274,
+   "destacado": 78.5,
+   "ganador": 46.0
+  },
+  "Ligue 2": {
+   "n": 270,
+   "destacado": 75.9,
+   "ganador": 43.3
+  }
+ },
+ "c95": {
+  "n": 4455,
+  "brier_modelo": 0.2494,
+  "brier_promedio": 0.25
+ },
+ "k45": {
+  "n": 4455,
+  "brier_modelo": 0.2358,
+  "brier_promedio": 0.243
+ },
+ "generado": "2026-12-05",
+ "temporada": "2025-2026"
+}
