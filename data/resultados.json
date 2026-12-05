@@ -1,580 +1,587 @@
 {
-  "nota": "Resultados de partidos ya jugados que la IA busca la mañana siguiente, para calificar los aciertos sin esperar a la fuente de datos. Nombres exactos de data/partidos.json.",
-  "actualizado": "2026-12-05",
-  "resultados": [
-    {
-      "home": "Chiba",
-      "away": "Kashima Antlers",
-      "fecha": "2026-12-04",
-      "hg": 3,
-      "ag": 2
-    },
-    {
-      "home": "Verdy",
-      "away": "Kyoto",
-      "fecha": "2026-12-05",
-      "hg": 1,
-      "ag": 0,
-      "corners": 9
-    },
-    {
-      "home": "Urawa Reds",
-      "away": "Nagoya Grampus",
-      "fecha": "2026-12-05",
-      "hg": 0,
-      "ag": 0
-    },
-    {
-      "home": "Cerezo Osaka",
-      "away": "Mito",
-      "fecha": "2026-12-05",
-      "hg": 1,
-      "ag": 1,
-      "cards": 4
-    },
-    {
-      "home": "V-Varen Nagasaki",
-      "away": "Shimizu S-Pulse",
-      "fecha": "2026-12-05",
-      "hg": 2,
-      "ag": 2
-    },
-    {
-      "home": "Bristol City",
-      "away": "Swansea",
-      "fecha": "2026-12-05",
-      "hg": 2,
-      "ag": 4
-    },
-    {
-      "home": "Middlesbrough",
-      "away": "Derby",
-      "fecha": "2026-12-05",
-      "hg": 1,
-      "ag": 1
-    },
-    {
-      "home": "Bolton",
-      "away": "Blackburn",
-      "fecha": "2026-12-05",
-      "hg": 3,
-      "ag": 1
-    },
-    {
-      "home": "Chelsea",
-      "away": "Liverpool",
-      "fecha": "2026-12-05",
-      "hg": 3,
-      "ag": 0
-    },
-    {
-      "home": "Watford",
-      "away": "Millwall",
-      "fecha": "2026-12-05",
-      "hg": 1,
-      "ag": 2
-    },
-    {
-      "home": "Konyaspor",
-      "away": "Gaziantep",
-      "fecha": "2026-12-05",
-      "hg": 2,
-      "ag": 0
-    },
-    {
-      "home": "Kaiserslautern",
-      "away": "Greuther Furth",
-      "fecha": "2026-12-05",
-      "hg": 3,
-      "ag": 2
-    },
-    {
-      "home": "Karlsruhe",
-      "away": "Holstein Kiel",
-      "fecha": "2026-12-05",
-      "hg": 0,
-      "ag": 1
-    },
-    {
-      "home": "Nurnberg",
-      "away": "Bochum",
-      "fecha": "2026-12-05",
-      "hg": 1,
-      "ag": 3
-    },
-    {
-      "home": "Santander",
-      "away": "La Coruna",
-      "fecha": "2026-12-05",
-      "hg": 1,
-      "ag": 2
-    },
-    {
-      "home": "Dunkerque",
-      "away": "Red Star",
-      "fecha": "2026-12-05",
-      "hg": 3,
-      "ag": 2
-    },
-    {
-      "home": "Amedspor",
-      "away": "Alanyaspor",
-      "fecha": "2026-12-05",
-      "hg": 1,
-      "ag": 1,
-      "cards": 10
-    },
-    {
-      "home": "Cracovia",
-      "away": "Widzew Lodz",
-      "fecha": "2026-12-05",
-      "hg": 3,
-      "ag": 1,
-      "corners": 17,
-      "cards": 3
-    },
-    {
-      "home": "Monza",
-      "away": "Como",
-      "fecha": "2026-12-05",
-      "hg": 2,
-      "ag": 0,
-      "corners": 6,
-      "cards": 1
-    },
-    {
-      "home": "Cesena",
-      "away": "Carrarese",
-      "fecha": "2026-12-05",
-      "hg": 0,
-      "ag": 2
-    },
-    {
-      "home": "Mantova",
-      "away": "Ascoli",
-      "fecha": "2026-12-05",
-      "hg": 2,
-      "ag": 2
-    },
-    {
-      "home": "Modena",
-      "away": "Arezzo",
-      "fecha": "2026-12-05",
-      "hg": 3,
-      "ag": 0
-    },
-    {
-      "home": "Augsburg",
-      "away": "FC Koln",
-      "fecha": "2026-12-05",
-      "hg": 2,
-      "ag": 0
-    },
-    {
-      "home": "Freiburg",
-      "away": "Hoffenheim",
-      "fecha": "2026-12-05",
-      "hg": 1,
-      "ag": 1
-    },
-    {
-      "home": "Leverkusen",
-      "away": "M'gladbach",
-      "fecha": "2026-12-05",
-      "hg": 3,
-      "ag": 1
-    },
-    {
-      "home": "RB Leipzig",
-      "away": "Mainz",
-      "fecha": "2026-12-05",
-      "hg": 1,
-      "ag": 3
-    },
-    {
-      "home": "Union Berlin",
-      "away": "Hamburg",
-      "fecha": "2026-12-05",
-      "hg": 1,
-      "ag": 2
-    },
-    {
-      "home": "Cardiff",
-      "away": "Lincoln",
-      "fecha": "2026-12-05",
-      "hg": 3,
-      "ag": 2
-    },
-    {
-      "home": "Bournemouth",
-      "away": "Hull",
-      "fecha": "2026-12-05",
-      "hg": 1,
-      "ag": 2
-    },
-    {
-      "home": "Norwich",
-      "away": "Wrexham",
-      "fecha": "2026-12-05",
-      "hg": 1,
-      "ag": 1
-    },
-    {
-      "home": "Stoke",
-      "away": "QPR",
-      "fecha": "2026-12-05",
-      "hg": 1,
-      "ag": 0
-    },
-    {
-      "home": "Aston Villa",
-      "away": "Crystal Palace",
-      "fecha": "2026-12-05",
-      "hg": 3,
-      "ag": 3
-    },
-    {
-      "home": "Portsmouth",
-      "away": "West Brom",
-      "fecha": "2026-12-05",
-      "hg": 0,
-      "ag": 2
-    },
-    {
-      "home": "Leeds",
-      "away": "Ipswich",
-      "fecha": "2026-12-05",
-      "hg": 2,
-      "ag": 1
-    },
-    {
-      "home": "Charlton",
-      "away": "Birmingham",
-      "fecha": "2026-12-05",
-      "hg": 2,
-      "ag": 1
-    },
-    {
-      "home": "Wolves",
-      "away": "Southampton",
-      "fecha": "2026-12-05",
-      "hg": 4,
-      "ag": 1
-    },
-    {
-      "home": "Aberdeen",
-      "away": "Dundee United",
-      "fecha": "2026-12-05",
-      "hg": 1,
-      "ag": 2
-    },
-    {
-      "home": "Celtic",
-      "away": "St Johnstone",
-      "fecha": "2026-12-05",
-      "hg": 5,
-      "ag": 1
-    },
-    {
-      "home": "Dundee",
-      "away": "Falkirk",
-      "fecha": "2026-12-05",
-      "hg": 1,
-      "ag": 0
-    },
-    {
-      "home": "Motherwell",
-      "away": "Kilmarnock",
-      "fecha": "2026-12-05",
-      "hg": 0,
-      "ag": 1
-    },
-    {
-      "home": "Aalesund",
-      "away": "Bodo/Glimt",
-      "fecha": "2026-12-05",
-      "hg": 1,
-      "ag": 4
-    },
-    {
-      "home": "Csikszereda M. Ciuc",
-      "away": "FC Arges",
-      "fecha": "2026-12-05",
-      "hg": 0,
-      "ag": 0
-    },
-    {
-      "home": "Vallecano",
-      "away": "Levante",
-      "fecha": "2026-12-05",
-      "hg": 2,
-      "ag": 1
-    },
-    {
-      "home": "Willem II",
-      "away": "Feyenoord",
-      "fecha": "2026-12-05",
-      "hg": 1,
-      "ag": 0
-    },
-    {
-      "home": "Nacional",
-      "away": "Benfica",
-      "fecha": "2026-12-05",
-      "hg": 0,
-      "ag": 4
-    },
-    {
-      "home": "Buyuksehyr",
-      "away": "Fenerbahce",
-      "fecha": "2026-12-05",
-      "hg": 2,
-      "ag": 2,
-      "cards": 4
-    },
-    {
-      "home": "Aarhus",
-      "away": "Randers FC",
-      "fecha": "2026-12-05",
-      "hg": 2,
-      "ag": 2
-    },
-    {
-      "home": "Hartberg",
-      "away": "Grazer AK",
-      "fecha": "2026-12-05",
-      "hg": 1,
-      "ag": 2
-    },
-    {
-      "home": "Lille",
-      "away": "Auxerre",
-      "fecha": "2026-12-05",
-      "hg": 1,
-      "ag": 1
-    },
-    {
-      "home": "Man United",
-      "away": "Coventry",
-      "fecha": "2026-12-05",
-      "hg": 3,
-      "ag": 1
-    },
-    {
-      "home": "Padova",
-      "away": "Vicenza",
-      "fecha": "2026-12-05",
-      "hg": 1,
-      "ag": 1
-    },
-    {
-      "home": "Motor Lublin",
-      "away": "Lech Poznan",
-      "fecha": "2026-12-05",
-      "hg": 2,
-      "ag": 2,
-      "corners": 10
-    },
-    {
-      "home": "Frosinone",
-      "away": "Inter",
-      "fecha": "2026-12-05",
-      "hg": 4,
-      "ag": 4
-    },
-    {
-      "home": "Valerenga",
-      "away": "Rosenborg",
-      "fecha": "2026-12-05",
-      "hg": 3,
-      "ag": 3,
-      "corners": 13
-    },
-    {
-      "home": "Thun",
-      "away": "Luzern",
-      "fecha": "2026-12-05",
-      "hg": 3,
-      "ag": 3
-    },
-    {
-      "home": "Vaduz",
-      "away": "Young Boys",
-      "fecha": "2026-12-05",
-      "hg": 0,
-      "ag": 1
-    },
-    {
-      "home": "Nott'm Forest",
-      "away": "Brighton",
-      "fecha": "2026-12-05",
-      "hg": 0,
-      "ag": 0
-    },
-    {
-      "home": "Villarreal",
-      "away": "Sociedad",
-      "fecha": "2026-12-05",
-      "hg": 3,
-      "ag": 1
-    },
-    {
-      "home": "Ein Frankfurt",
-      "away": "Werder Bremen",
-      "fecha": "2026-12-05",
-      "hg": 2,
-      "ag": 1
-    },
-    {
-      "home": "Tottenham",
-      "away": "Brighton",
-      "fecha": "2026-12-05",
-      "hg": 0,
-      "ag": 0
-    },
-    {
-      "home": "St Mirren",
-      "away": "Hearts",
-      "fecha": "2026-12-05",
-      "hg": 1,
-      "ag": 0,
-      "cards": 3
-    },
-    {
-      "home": "Sparta Rotterdam",
-      "away": "Nijmegen",
-      "fecha": "2026-12-05",
-      "hg": 0,
-      "ag": 3,
-      "corners": 8
-    },
-    {
-      "home": "CFR Cluj",
-      "away": "FC Rapid Bucuresti",
-      "fecha": "2026-12-05",
-      "hg": 0,
-      "ag": 1
-    },
-    {
-      "home": "Santa Clara",
-      "away": "Porto",
-      "fecha": "2026-12-05",
-      "hg": 2,
-      "ag": 2
-    },
-    {
-      "home": "Juve Stabia",
-      "away": "Benevento",
-      "fecha": "2026-12-05",
-      "hg": 2,
-      "ag": 1
-    },
-    {
-      "home": "SK Rapid",
-      "away": "LASK",
-      "fecha": "2026-12-05",
-      "hg": 0,
-      "ag": 1
-    },
-    {
-      "home": "AZ Alkmaar",
-      "away": "PSV Eindhoven",
-      "fecha": "2026-12-05",
-      "hg": 1,
-      "ag": 2
-    },
-    {
-      "home": "GKS Katowice",
-      "away": "Legia",
-      "fecha": "2026-12-05",
-      "hg": 1,
-      "ag": 1
-    },
-    {
-      "home": "Hannover",
-      "away": "Hertha",
-      "fecha": "2026-12-05",
-      "hg": 3,
-      "ag": 3
-    },
-    {
-      "home": "Zurich",
-      "away": "Lugano",
-      "fecha": "2026-12-05",
-      "hg": 1,
-      "ag": 1
-    },
-    {
-      "home": "Napoli",
-      "away": "Lecce",
-      "fecha": "2026-12-05",
-      "hg": 0,
-      "ag": 1
-    },
-    {
-      "home": "Lens",
-      "away": "Le Havre",
-      "fecha": "2026-12-05",
-      "hg": 0,
-      "ag": 1
-    },
-    {
-      "home": "Monaco",
-      "away": "Angers",
-      "fecha": "2026-12-05",
-      "hg": 2,
-      "ag": 1
-    },
-    {
-      "home": "Paris FC",
-      "away": "Le Mans",
-      "fecha": "2026-12-05",
-      "hg": 0,
-      "ag": 0
-    },
-    {
-      "home": "Strasbourg",
-      "away": "Lorient",
-      "fecha": "2026-12-05",
-      "hg": 0,
-      "ag": 2
-    },
-    {
-      "home": "St Etienne",
-      "away": "Nancy",
-      "fecha": "2026-12-05",
-      "hg": 0,
-      "ag": 0
-    },
-    {
-      "home": "Brentford",
-      "away": "Man City",
-      "fecha": "2026-12-05",
-      "hg": 1,
-      "ag": 1,
-      "corners": 11,
-      "cards": 2
-    },
-    {
-      "home": "Barcelona",
-      "away": "Celta",
-      "fecha": "2026-12-05",
-      "hg": 4,
-      "ag": 1
-    },
-    {
-      "home": "For Sittard",
-      "away": "Zwolle",
-      "fecha": "2026-12-05",
-      "hg": 0,
-      "ag": 0
-    },
-    {
-      "home": "Sp Braga",
-      "away": "Arouca",
-      "fecha": "2026-12-05",
-      "hg": 3,
-      "ag": 2
-    }
-  ]
+ "nota": "Resultados de partidos ya jugados que la IA busca la mañana siguiente, para calificar los aciertos sin esperar a la fuente de datos. Nombres exactos de data/partidos.json.",
+ "actualizado": "2026-12-05",
+ "resultados": [
+  {
+   "home": "Chiba",
+   "away": "Kashima Antlers",
+   "fecha": "2026-12-04",
+   "hg": 3,
+   "ag": 2
+  },
+  {
+   "home": "Verdy",
+   "away": "Kyoto",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 0,
+   "corners": 9
+  },
+  {
+   "home": "Urawa Reds",
+   "away": "Nagoya Grampus",
+   "fecha": "2026-12-05",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "home": "Cerezo Osaka",
+   "away": "Mito",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 1,
+   "cards": 4
+  },
+  {
+   "home": "V-Varen Nagasaki",
+   "away": "Shimizu S-Pulse",
+   "fecha": "2026-12-05",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "home": "Bristol City",
+   "away": "Swansea",
+   "fecha": "2026-12-05",
+   "hg": 2,
+   "ag": 4
+  },
+  {
+   "home": "Middlesbrough",
+   "away": "Derby",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "home": "Bolton",
+   "away": "Blackburn",
+   "fecha": "2026-12-05",
+   "hg": 3,
+   "ag": 1
+  },
+  {
+   "home": "Chelsea",
+   "away": "Liverpool",
+   "fecha": "2026-12-05",
+   "hg": 3,
+   "ag": 0
+  },
+  {
+   "home": "Watford",
+   "away": "Millwall",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "home": "Konyaspor",
+   "away": "Gaziantep",
+   "fecha": "2026-12-05",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "home": "Kaiserslautern",
+   "away": "Greuther Furth",
+   "fecha": "2026-12-05",
+   "hg": 3,
+   "ag": 2
+  },
+  {
+   "home": "Karlsruhe",
+   "away": "Holstein Kiel",
+   "fecha": "2026-12-05",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "home": "Nurnberg",
+   "away": "Bochum",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 3
+  },
+  {
+   "home": "Santander",
+   "away": "La Coruna",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "home": "Dunkerque",
+   "away": "Red Star",
+   "fecha": "2026-12-05",
+   "hg": 3,
+   "ag": 2
+  },
+  {
+   "home": "Amedspor",
+   "away": "Alanyaspor",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 1,
+   "cards": 10
+  },
+  {
+   "home": "Cracovia",
+   "away": "Widzew Lodz",
+   "fecha": "2026-12-05",
+   "hg": 3,
+   "ag": 1,
+   "corners": 17,
+   "cards": 3
+  },
+  {
+   "home": "Monza",
+   "away": "Como",
+   "fecha": "2026-12-05",
+   "hg": 2,
+   "ag": 0,
+   "corners": 6,
+   "cards": 1
+  },
+  {
+   "home": "Cesena",
+   "away": "Carrarese",
+   "fecha": "2026-12-05",
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "home": "Mantova",
+   "away": "Ascoli",
+   "fecha": "2026-12-05",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "home": "Modena",
+   "away": "Arezzo",
+   "fecha": "2026-12-05",
+   "hg": 3,
+   "ag": 0
+  },
+  {
+   "home": "Augsburg",
+   "away": "FC Koln",
+   "fecha": "2026-12-05",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "home": "Freiburg",
+   "away": "Hoffenheim",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "home": "Leverkusen",
+   "away": "M'gladbach",
+   "fecha": "2026-12-05",
+   "hg": 3,
+   "ag": 1
+  },
+  {
+   "home": "RB Leipzig",
+   "away": "Mainz",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 3
+  },
+  {
+   "home": "Union Berlin",
+   "away": "Hamburg",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "home": "Cardiff",
+   "away": "Lincoln",
+   "fecha": "2026-12-05",
+   "hg": 3,
+   "ag": 2
+  },
+  {
+   "home": "Bournemouth",
+   "away": "Hull",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "home": "Norwich",
+   "away": "Wrexham",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "home": "Stoke",
+   "away": "QPR",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "home": "Aston Villa",
+   "away": "Crystal Palace",
+   "fecha": "2026-12-05",
+   "hg": 3,
+   "ag": 3
+  },
+  {
+   "home": "Portsmouth",
+   "away": "West Brom",
+   "fecha": "2026-12-05",
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "home": "Leeds",
+   "away": "Ipswich",
+   "fecha": "2026-12-05",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "home": "Charlton",
+   "away": "Birmingham",
+   "fecha": "2026-12-05",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "home": "Wolves",
+   "away": "Southampton",
+   "fecha": "2026-12-05",
+   "hg": 4,
+   "ag": 1
+  },
+  {
+   "home": "Aberdeen",
+   "away": "Dundee United",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "home": "Celtic",
+   "away": "St Johnstone",
+   "fecha": "2026-12-05",
+   "hg": 5,
+   "ag": 1
+  },
+  {
+   "home": "Dundee",
+   "away": "Falkirk",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "home": "Motherwell",
+   "away": "Kilmarnock",
+   "fecha": "2026-12-05",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "home": "Aalesund",
+   "away": "Bodo/Glimt",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 4
+  },
+  {
+   "home": "Csikszereda M. Ciuc",
+   "away": "FC Arges",
+   "fecha": "2026-12-05",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "home": "Vallecano",
+   "away": "Levante",
+   "fecha": "2026-12-05",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "home": "Willem II",
+   "away": "Feyenoord",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "home": "Nacional",
+   "away": "Benfica",
+   "fecha": "2026-12-05",
+   "hg": 0,
+   "ag": 4
+  },
+  {
+   "home": "Buyuksehyr",
+   "away": "Fenerbahce",
+   "fecha": "2026-12-05",
+   "hg": 2,
+   "ag": 2,
+   "cards": 4
+  },
+  {
+   "home": "Aarhus",
+   "away": "Randers FC",
+   "fecha": "2026-12-05",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "home": "Hartberg",
+   "away": "Grazer AK",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "home": "Lille",
+   "away": "Auxerre",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "home": "Man United",
+   "away": "Coventry",
+   "fecha": "2026-12-05",
+   "hg": 3,
+   "ag": 1
+  },
+  {
+   "home": "Padova",
+   "away": "Vicenza",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "home": "Motor Lublin",
+   "away": "Lech Poznan",
+   "fecha": "2026-12-05",
+   "hg": 2,
+   "ag": 2,
+   "corners": 10
+  },
+  {
+   "home": "Frosinone",
+   "away": "Inter",
+   "fecha": "2026-12-05",
+   "hg": 4,
+   "ag": 4
+  },
+  {
+   "home": "Valerenga",
+   "away": "Rosenborg",
+   "fecha": "2026-12-05",
+   "hg": 3,
+   "ag": 3,
+   "corners": 13
+  },
+  {
+   "home": "Thun",
+   "away": "Luzern",
+   "fecha": "2026-12-05",
+   "hg": 3,
+   "ag": 3
+  },
+  {
+   "home": "Vaduz",
+   "away": "Young Boys",
+   "fecha": "2026-12-05",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "home": "Nott'm Forest",
+   "away": "Brighton",
+   "fecha": "2026-12-05",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "home": "Villarreal",
+   "away": "Sociedad",
+   "fecha": "2026-12-05",
+   "hg": 3,
+   "ag": 1
+  },
+  {
+   "home": "Ein Frankfurt",
+   "away": "Werder Bremen",
+   "fecha": "2026-12-05",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "home": "Tottenham",
+   "away": "Brighton",
+   "fecha": "2026-12-05",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "home": "St Mirren",
+   "away": "Hearts",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 0,
+   "cards": 3
+  },
+  {
+   "home": "Sparta Rotterdam",
+   "away": "Nijmegen",
+   "fecha": "2026-12-05",
+   "hg": 0,
+   "ag": 3,
+   "corners": 8
+  },
+  {
+   "home": "CFR Cluj",
+   "away": "FC Rapid Bucuresti",
+   "fecha": "2026-12-05",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "home": "Santa Clara",
+   "away": "Porto",
+   "fecha": "2026-12-05",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "home": "Juve Stabia",
+   "away": "Benevento",
+   "fecha": "2026-12-05",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "home": "SK Rapid",
+   "away": "LASK",
+   "fecha": "2026-12-05",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "home": "AZ Alkmaar",
+   "away": "PSV Eindhoven",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "home": "GKS Katowice",
+   "away": "Legia",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "home": "Hannover",
+   "away": "Hertha",
+   "fecha": "2026-12-05",
+   "hg": 3,
+   "ag": 3
+  },
+  {
+   "home": "Zurich",
+   "away": "Lugano",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "home": "Napoli",
+   "away": "Lecce",
+   "fecha": "2026-12-05",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "home": "Lens",
+   "away": "Le Havre",
+   "fecha": "2026-12-05",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "home": "Monaco",
+   "away": "Angers",
+   "fecha": "2026-12-05",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "home": "Paris FC",
+   "away": "Le Mans",
+   "fecha": "2026-12-05",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "home": "Strasbourg",
+   "away": "Lorient",
+   "fecha": "2026-12-05",
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "home": "St Etienne",
+   "away": "Nancy",
+   "fecha": "2026-12-05",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "home": "Brentford",
+   "away": "Man City",
+   "fecha": "2026-12-05",
+   "hg": 1,
+   "ag": 1,
+   "corners": 11,
+   "cards": 2
+  },
+  {
+   "home": "Barcelona",
+   "away": "Celta",
+   "fecha": "2026-12-05",
+   "hg": 4,
+   "ag": 1
+  },
+  {
+   "home": "For Sittard",
+   "away": "Zwolle",
+   "fecha": "2026-12-05",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "home": "Sp Braga",
+   "away": "Arouca",
+   "fecha": "2026-12-05",
+   "hg": 3,
+   "ag": 2
+  },
+  {
+   "home": "Paris SG",
+   "away": "Le Mans",
+   "fecha": "2026-12-05",
+   "hg": 0,
+   "ag": 0
+  }
+ ]
 }
