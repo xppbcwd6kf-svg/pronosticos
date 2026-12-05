@@ -1283,6 +1283,13 @@
    "hora": "15:00"
   },
   {
+   "liga": "Liga Portugal",
+   "home": "Academico Viseu",
+   "away": "Arouca",
+   "fecha": "2026-12-11",
+   "hora": "15:15"
+  },
+  {
    "liga": "Championship",
    "home": "Preston",
    "away": "Middlesbrough",
@@ -1423,6 +1430,20 @@
    "hora": "10:15"
   },
   {
+   "liga": "Eredivisie",
+   "home": "Utrecht",
+   "away": "For Sittard",
+   "fecha": "2026-12-12",
+   "hora": "10:30"
+  },
+  {
+   "liga": "Liga Portugal",
+   "home": "Estoril",
+   "away": "Santa Clara",
+   "fecha": "2026-12-12",
+   "hora": "10:30"
+  },
+  {
    "liga": "Ligue 1",
    "home": "Paris SG",
    "away": "Paris SG",
@@ -1456,6 +1477,20 @@
    "away": "Ein Frankfurt",
    "fecha": "2026-12-12",
    "hora": "12:30"
+  },
+  {
+   "liga": "Eredivisie",
+   "home": "Heerenveen",
+   "away": "Go Ahead Eagles",
+   "fecha": "2026-12-12",
+   "hora": "12:45"
+  },
+  {
+   "liga": "Liga Portugal",
+   "home": "Maritimo",
+   "away": "Rio Ave",
+   "fecha": "2026-12-12",
+   "hora": "13:00"
   },
   {
    "liga": "Serie A",
@@ -1500,11 +1535,39 @@
    "hora": "15:00"
   },
   {
+   "liga": "Eredivisie",
+   "home": "Zwolle",
+   "away": "Excelsior",
+   "fecha": "2026-12-12",
+   "hora": "15:00"
+  },
+  {
+   "liga": "Eredivisie",
+   "home": "PSV Eindhoven",
+   "away": "Telstar",
+   "fecha": "2026-12-13",
+   "hora": "06:15"
+  },
+  {
    "liga": "Serie A",
    "home": "Lazio",
    "away": "Roma",
    "fecha": "2026-12-13",
    "hora": "06:30"
+  },
+  {
+   "liga": "Eredivisie",
+   "home": "Groningen",
+   "away": "Feyenoord",
+   "fecha": "2026-12-13",
+   "hora": "08:30"
+  },
+  {
+   "liga": "Eredivisie",
+   "home": "Willem II",
+   "away": "Den Haag",
+   "fecha": "2026-12-13",
+   "hora": "08:30"
   },
   {
    "liga": "Premier League",
