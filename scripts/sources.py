@@ -202,9 +202,11 @@ def _gd(col):
 
 def clubelo_fixtures():
     last = None
-    for url in ("http://api.clubelo.com/Fixtures", "https://api.clubelo.com/Fixtures") * 2:
+    for url in ("http://api.clubelo.com/Fixtures", "https://api.clubelo.com/Fixtures"):
         try:
-            rows = _csv(_get(url).text)
+            r = requests.get(url, headers=HEADERS, timeout=15)
+            r.raise_for_status()
+            rows = _csv(r.text)
             break
         except Exception as e:   # el servidor de ClubElo a veces tarda: se reintenta
             last = e
