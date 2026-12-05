@@ -70,6 +70,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mform input{font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);font-family:inherit;width:100%}
 .mform .bt{display:flex;gap:8px;margin-top:10px}.mform button{flex:1;border:0;border-radius:12px;padding:11px;font-weight:900;font-size:15px}
 .mform .sv{background:var(--lime);color:var(--navy)}.mform .cn{background:#e3e8ee;color:var(--navy)}
+.refr{margin:16px 16px 0;display:flex;flex-direction:column;align-items:center;gap:6px}
+#refr{width:100%;border:0;border-radius:16px;background:var(--lime);color:var(--navy);font:inherit;font-weight:900;font-size:16px;padding:13px}
+#refr:disabled{opacity:.6}.refr small{font-size:12.5px;color:var(--mut);text-align:center}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--navy);color:#fff;font-weight:800;font-size:14px;padding:10px 16px;border-radius:999px;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:90vw;text-align:center}
 .editb{display:block;margin:10px auto 0;border:1.5px dashed var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px}
 .manual{display:block;text-align:center;font-size:12px;color:var(--mut);font-weight:700;margin-top:4px}
 .p3{display:grid;gap:8px;margin-top:12px}
@@ -186,7 +190,7 @@ details{margin:8px 20px 20px;color:var(--mut);font-size:13.5px}summary{font-weig
   <div class="list" id="list"></div>
  </main>
  <main class="view" id="v-dest"><div class="mk" id="mk"></div><div class="sec-t" id="dest-t">Las opciones más probables</div><div class="list" id="dest"></div></main>
- <main class="view" id="v-acie"><div id="bt"></div><div class="tools"><div class="days" id="adays"></div></div><div class="sec-t" id="acie-t">Resultados recientes</div><div class="list" id="acie"></div></main>
+ <main class="view" id="v-acie"><div class="refr"><button id="refr">🔄 Actualizar resultados</button><small id="refr-t"></small></div><div id="bt"></div><div class="tools"><div class="days" id="adays"></div></div><div class="sec-t" id="acie-t">Resultados recientes</div><div class="list" id="acie"></div></main>
  <details id="how"><summary>Fuentes y cómo se calcula</summary>
   <div class="src" id="src"></div>
   <p><b>Resultado:</b> mezcla del modelo propio, las cuotas de las casas de apuestas y el ranking Elo (cuando está disponible).</p>
@@ -208,7 +212,7 @@ details{margin:8px 20px 20px;color:var(--mut);font-size:13.5px}summary{font-weig
 </div></nav>
 <script>
 {
-const D=__DATA__, META=__META__, GATE="__GATE__", SALT="__SALT__";
+let D=__DATA__, META=__META__;const GATE="__GATE__", SALT="__SALT__";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let L="Todas",Dy="Todos",Q="";
@@ -429,7 +433,26 @@ document.addEventListener('click',e=>{const f=e.target.closest('.fav-b');if(!f)r
 document.addEventListener('click',e=>{const b=e.target.closest('.open-b');if(!b)return;const m=b.closest('.m');m.classList.toggle('open');b.setAttribute('aria-expanded',m.classList.contains('open'))});
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));window.scrollTo(0,0)};
-$('upd').innerHTML='Actualizado<br>'+esc(META.updated);
+function nextRun(){const n=new Date(),t=new Date(n);t.setMinutes(7,0,0);if(t<=n)t.setHours(t.getHours()+1);
+  if(t.getHours()>0&&t.getHours()<9)t.setHours(9,7,0,0);return `${t.getHours()%12||12}:07 ${t.getHours()<12?'am':'pm'}`}
+function stamp(){$('upd').innerHTML='Actualizado<br>'+esc(META.updated);
+  $('refr-t').textContent=`Última actualización: ${META.updated} · próxima búsqueda de resultados: ${nextRun()}`}
+stamp();
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3500)}
+let busy=false;
+async function refreshData(manual){if(busy)return;busy=true;const b=$('refr');if(manual){b.disabled=true;b.textContent='Buscando resultados…'}
+  try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});const h=await r.text();
+    const i=h.indexOf('let D='),j=h.indexOf(';const GATE=',i);if(i<0||j<0)throw 0;
+    const body=h.slice(i+6,j),k=body.lastIndexOf(', META=');
+    const nd=JSON.parse(body.slice(0,k)),nm=JSON.parse(body.slice(k+7));
+    const before=(META.track||{}).total||0,after=(nm.track||{}).total||0,changed=nm.updated!==META.updated;
+    D=nd;META=nm;stamp();renderAll();
+    if(manual)toast(after>before?`✅ ${after-before} ${after-before===1?'resultado nuevo':'resultados nuevos'} calificados`:changed?'✅ Página actualizada':'Ya tienes lo más reciente. Los resultados nuevos llegan a las '+nextRun())}
+  catch(e){if(manual)toast('No se pudo actualizar. Revisa la conexión.')}
+  finally{busy=false;if(manual){b.disabled=false;b.textContent='🔄 Actualizar resultados'}}}
+$('refr').onclick=()=>refreshData(true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshData(false)});
+setInterval(()=>{if(!document.hidden)refreshData(false)},5*60*1000);
 {const b=META.backtest;if(b&&b.n)$('btline').textContent=` En la última prueba (${b.n} partidos de ${b.temporada}) el favorito ganó el ${b.acierto_ganador} % y el destacado acertó el ${(b.destacados_total||{}).pct} %.`;
  const w=META.pesos||{};$('pesos').textContent=`casas de apuestas ${w.casas??'—'} % en el resultado, xG ${w.xg??'—'} % en la fuerza de los equipos y casas ${w.goles_casas??'—'} % en los goles totales.`}
 $('src').innerHTML=Object.entries(META.sources||{}).map(([k,v])=>`<span class="${v.ok===true?'ok':v.ok===false?'ko':''}" title="${esc(v.detail)}"><i></i>${esc(k)}</span>`).join('');
