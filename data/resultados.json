@@ -701,6 +701,20 @@
    "fecha": "2026-12-06",
    "hg": 0,
    "ag": 1
+  },
+  {
+   "home": "Rio Ave",
+   "away": "Casa Pia",
+   "fecha": "2026-12-06",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "home": "Estrela",
+   "away": "Gil Vicente",
+   "fecha": "2026-12-06",
+   "hg": 1,
+   "ag": 0
   }
  ]
 }
