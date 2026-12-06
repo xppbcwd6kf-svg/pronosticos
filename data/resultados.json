@@ -750,6 +750,27 @@
    "fecha": "2026-12-06",
    "hg": 0,
    "ag": 3
+  },
+  {
+   "home": "Marseille",
+   "away": "Nice",
+   "fecha": "2026-12-06",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "home": "Milan",
+   "away": "Parma",
+   "fecha": "2026-12-06",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "home": "Famalicao",
+   "away": "Academico Viseu",
+   "fecha": "2026-12-06",
+   "hg": 3,
+   "ag": 1
   }
  ]
 }
