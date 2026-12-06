@@ -666,6 +666,34 @@
    "fecha": "2026-12-06",
    "hg": 3,
    "ag": 2
+  },
+  {
+   "home": "Lazio",
+   "away": "Atalanta",
+   "fecha": "2026-12-06",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "home": "Newcastle",
+   "away": "Sunderland",
+   "fecha": "2026-12-06",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "home": "Troyes",
+   "away": "Lyon",
+   "fecha": "2026-12-06",
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "home": "Everton",
+   "away": "Fulham",
+   "fecha": "2026-12-06",
+   "hg": 2,
+   "ag": 2
   }
  ]
 }
