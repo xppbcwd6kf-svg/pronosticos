@@ -715,6 +715,27 @@
    "fecha": "2026-12-06",
    "hg": 1,
    "ag": 0
+  },
+  {
+   "home": "Rennes",
+   "away": "Brest",
+   "fecha": "2026-12-06",
+   "hg": 4,
+   "ag": 3
+  },
+  {
+   "home": "Elversberg",
+   "away": "Stuttgart",
+   "fecha": "2026-12-06",
+   "hg": 5,
+   "ag": 2
+  },
+  {
+   "home": "Tottenham",
+   "away": "Arsenal",
+   "fecha": "2026-12-06",
+   "hg": 1,
+   "ag": 1
   }
  ]
 }
