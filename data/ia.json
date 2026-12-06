@@ -358,7 +358,11 @@
         3.0,
         3.0
       ],
-      "nota": "Clásico vallecaucano, fecha 5 del grupo B en el estadio del Cali, en simultáneo con Bucaramanga-Millonarios. América (5 pts, segundo por desempate) necesita ganar y que Millonarios no gane; el Cali (2 pts, sin victorias en el cuadrangular) ya está eliminado y juega por honor. América llega sin Jhon Murillo (lesión en el peroné) y ganó 2-1 la ida; arbitra Diego Ulloa. Mercado: Cali 40 %, empate 31 %, América 29 %."
+      "nota": "Clásico vallecaucano, fecha 5 del grupo B en el estadio del Cali, en simultáneo con Bucaramanga-Millonarios. América (5 pts, segundo por desempate) necesita ganar y que Millonarios no gane; el Cali (2 pts, sin victorias en el cuadrangular) ya está eliminado y juega por honor. América llega sin Jhon Murillo (lesión en el peroné) y ganó 2-1 la ida; arbitra Diego Ulloa. Mercado: Cali 40 %, empate 31 %, América 29 %.",
+      "resultado": {
+        "hg": 2,
+        "ag": 2
+      }
     },
     {
       "liga": "Liga BetPlay",
