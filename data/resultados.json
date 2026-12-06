@@ -596,6 +596,34 @@
       "fecha": "2026-12-05",
       "hg": 2,
       "ag": 0
+    },
+    {
+      "home": "Sanfrecce Hiroshima",
+      "away": "Vissel Kobe",
+      "fecha": "2026-12-06",
+      "hg": 0,
+      "ag": 1
+    },
+    {
+      "home": "Gamba Osaka",
+      "away": "Yokohama F. Marinos",
+      "fecha": "2026-12-06",
+      "hg": 0,
+      "ag": 0
+    },
+    {
+      "home": "Kashiwa Reysol",
+      "away": "Avispa Fukuoka",
+      "fecha": "2026-12-06",
+      "hg": 1,
+      "ag": 0
+    },
+    {
+      "home": "Machida",
+      "away": "Okayama",
+      "fecha": "2026-12-06",
+      "hg": 1,
+      "ag": 1
     }
   ]
 }

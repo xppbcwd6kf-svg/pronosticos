@@ -1,6 +1,6 @@
 {
   "nota": "Partidos de competiciones sin fuente gratuita de estadísticas, analizados por IA con información pública. Cada partido indica su liga.",
-  "actualizado": "2026-12-05",
+  "actualizado": "2026-12-06",
   "partidos": [
     {
       "liga": "Saudi Pro League",
@@ -389,6 +389,26 @@
       }
     },
     {
+      "liga": "Primera División Chile",
+      "home": "Universidad de Concepción",
+      "away": "Universidad Católica",
+      "fecha": "2026-12-06",
+      "hora": "10:00",
+      "xg": [
+        0.85,
+        1.8
+      ],
+      "corners": [
+        3.9,
+        5.7
+      ],
+      "cards": [
+        2.6,
+        2.2
+      ],
+      "nota": "Última fecha (30) en el Ester Roa, adelantada a las 12:00 de Chile. La UC es 3.ª con 52 puntos y +17 de diferencia; U. de Concepción es 16.ª con 26 puntos, -29 y tres partidos sin ganar (14 goles recibidos en ese tramo). La UC ganó 5-1 el duelo de junio; no se reportan bajas."
+    },
+    {
       "liga": "Copa de Brasil",
       "home": "Grêmio",
       "away": "Palmeiras",
@@ -547,6 +567,26 @@
         2.4
       ],
       "nota": "O'Higgins (13.º, 32 pts) necesita sumar para no depender de Cobresal y La Calera. Coquimbo (4.º, 44) ya tiene cupo a Libertadores por ganar la Copa de la Liga y el jueves 10 juega la vuelta de semifinal de Copa Chile perdiendo 0-2. O'Higgins empató 2-2 con Everton en la fecha anterior. Sin cuotas: estimación propia."
+    },
+    {
+      "liga": "Liga Pro Ecuador",
+      "home": "Barcelona SC",
+      "away": "Macará",
+      "fecha": "2026-12-06",
+      "hora": "16:30",
+      "xg": [
+        1.4,
+        1.0
+      ],
+      "corners": [
+        5.5,
+        4.0
+      ],
+      "cards": [
+        2.5,
+        2.5
+      ],
+      "nota": "Fecha 9 del primer hexagonal en el Monumental: Macará ya es vicecampeón con cupo directo a Libertadores y Barcelona ya no alcanza la Libertadores, así que hay poco en juego y Macará podría rotar. Barcelona perdió 3-1 en casa con Aucas y Macará cayó 2-0 ante Liga de Quito. En la ida del hexagonal Macará ganó 3-0 con doblete de Franco Posse."
     },
     {
       "liga": "Primera División Uruguay",
@@ -2247,6 +2287,26 @@
         2.3
       ],
       "nota": "Fecha 15, en el Al-Awwal Park: Al Nassr es 2.º con 34 puntos y le ganó 1-0 a Al Qadsiah con un gol de cabeza de Ronaldo; en casa saca 2,6 puntos por partido. Al Shabab es 8.º, pero viene en buena racha (WDWWW). Al Nassr juega el martes en Doha contra Al Gharafa y sigue sin Iñigo Martínez (rodilla; lo reemplaza Simakan). Todavía no hay cuotas; la estimación le da cerca del 70 %."
+    },
+    {
+      "liga": "Liga 1 Perú",
+      "home": "Alianza Lima",
+      "away": "Universitario",
+      "fecha": "2026-12-13",
+      "hora": "17:00",
+      "xg": [
+        1.15,
+        0.9
+      ],
+      "corners": [
+        5.1,
+        4.2
+      ],
+      "cards": [
+        3.0,
+        3.1
+      ],
+      "nota": "Final de vuelta de la Liga 1 2026 en Matute (se cambió de las 15:00 a las 17:00); la ida es el 8 de diciembre en el Monumental y aquí se define el campeón. Clásico con mucha tensión: se esperan pocos goles y muchas tarjetas. Estimación provisional, a revisar con el resultado de la ida."
     }
   ]
 }
