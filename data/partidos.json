@@ -2,13 +2,6 @@
  "nota": "Generado por el robot: próximos partidos con datos. La IA escribe sus previas en data/notas.json usando estos nombres exactos.",
  "partidos": [
   {
-   "liga": "Liga MX",
-   "home": "Cruz Azul",
-   "away": "Toluca",
-   "fecha": "2026-12-05",
-   "hora": "22:00"
-  },
-  {
    "liga": "J1 League Japón",
    "home": "Sanfrecce Hiroshima",
    "away": "Vissel Kobe",
@@ -872,7 +865,7 @@
   {
    "liga": "Ligue 1",
    "home": "Paris SG",
-   "away": "Paris SG",
+   "away": "Paris FC",
    "fecha": "2026-12-12",
    "hora": "11:15"
   },
