@@ -374,7 +374,11 @@
     2.8,
     2.8
    ],
-   "nota": "Millonarios (8 pts, líder) es finalista si gana y América no le gana al Cali; Bucaramanga (5 pts) necesita ganar para seguir con opciones. Millonarios no tendrá a Rodrigo Contreras (nueva sanción de Dimayor) ni a los lesionados Daniel Ruiz, Rodrigo Ureña y Andrey Estupiñán. Millonarios ganó 4-1 la ida en El Campín; arbitra Carlos Márquez. Mercado parejo: Bucaramanga 36 %, empate 30 %, Millonarios 34 %."
+   "nota": "Millonarios (8 pts, líder) es finalista si gana y América no le gana al Cali; Bucaramanga (5 pts) necesita ganar para seguir con opciones. Millonarios no tendrá a Rodrigo Contreras (nueva sanción de Dimayor) ni a los lesionados Daniel Ruiz, Rodrigo Ureña y Andrey Estupiñán. Millonarios ganó 4-1 la ida en El Campín; arbitra Carlos Márquez. Mercado parejo: Bucaramanga 36 %, empate 30 %, Millonarios 34 %.",
+   "resultado": {
+    "hg": 1,
+    "ag": 0
+   }
   },
   {
    "liga": "Copa de Brasil",
