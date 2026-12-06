@@ -117,7 +117,11 @@
     2.6,
     2.5
    ],
-   "nota": "Última fecha, todo simultáneo: Everton (5.º, 41 pts, DG +7) clasifica a Sudamericana con un empate si Limache no gana; Palestino (38) debe ganar y esperar. Palestino suma cuatro derrotas seguidas y Everton cinco sin ganar. Mercado parejo (2,50 / 3,45 / 2,40) y en los últimos seis cruces anotaron ambos con 3 o más goles."
+   "nota": "Última fecha, todo simultáneo: Everton (5.º, 41 pts, DG +7) clasifica a Sudamericana con un empate si Limache no gana; Palestino (38) debe ganar y esperar. Palestino suma cuatro derrotas seguidas y Everton cinco sin ganar. Mercado parejo (2,50 / 3,45 / 2,40) y en los últimos seis cruces anotaron ambos con 3 o más goles.",
+   "resultado": {
+    "hg": 0,
+    "ag": 3
+   }
   },
   {
    "liga": "Primera División Chile",
@@ -137,7 +141,11 @@
     2.4,
     2.6
    ],
-   "nota": "La Serena (6.º, 41 pts) llega con cinco partidos sin perder y le basta un empate si Limache no gana para ir a Sudamericana. Audax Italiano (33) quedaría a salvo del descenso con un empate. Sin cuotas confirmadas: estimación propia con ventaja local."
+   "nota": "La Serena (6.º, 41 pts) llega con cinco partidos sin perder y le basta un empate si Limache no gana para ir a Sudamericana. Audax Italiano (33) quedaría a salvo del descenso con un empate. Sin cuotas confirmadas: estimación propia con ventaja local.",
+   "resultado": {
+    "hg": 0,
+    "ag": 0
+   }
   },
   {
    "liga": "Primera División Chile",
@@ -157,7 +165,11 @@
     2.4,
     2.7
    ],
-   "nota": "Final directa por Sudamericana en Quillota: Limache tiene 40 puntos (DG +5) y Concepción 39; ambos deben ganar y mirar los otros resultados. Concepción llega con cuatro derrotas seguidas. Sin cuotas: estimación propia."
+   "nota": "Final directa por Sudamericana en Quillota: Limache tiene 40 puntos (DG +5) y Concepción 39; ambos deben ganar y mirar los otros resultados. Concepción llega con cuatro derrotas seguidas. Sin cuotas: estimación propia.",
+   "resultado": {
+    "hg": 1,
+    "ag": 0
+   }
   },
   {
    "liga": "Primera División Chile",
@@ -177,7 +189,11 @@
     2.5,
     2.4
    ],
-   "nota": "Ñublense (41 pts, DG -7) clasifica a Sudamericana si gana, o con empate si Concepción no le gana a Limache. Huachipato (37) ya no tiene opciones y no contará con el expulsado Lucas Molina. Sin cuotas: lo dejo parejo porque el visitante tiene mucho más en juego."
+   "nota": "Ñublense (41 pts, DG -7) clasifica a Sudamericana si gana, o con empate si Concepción no le gana a Limache. Huachipato (37) ya no tiene opciones y no contará con el expulsado Lucas Molina. Sin cuotas: lo dejo parejo porque el visitante tiene mucho más en juego.",
+   "resultado": {
+    "hg": 1,
+    "ag": 1
+   }
   },
   {
    "liga": "Primera División Paraguay",
@@ -245,7 +261,11 @@
     2.5,
     2.3
    ],
-   "nota": "Penúltima fecha del hexagonal: Liga (4.º, 57) debe ganar para seguir peleando el tercer cupo a Libertadores con Aucas (60). IDV ya es campeón (86 pts) y juega la final de la Copa Ecuador el día 10, posible rotación. Liga llevaba tres derrotas seguidas en casa; cuotas de operador 2,28 / 3,40 / 2,71."
+   "nota": "Penúltima fecha del hexagonal: Liga (4.º, 57) debe ganar para seguir peleando el tercer cupo a Libertadores con Aucas (60). IDV ya es campeón (86 pts) y juega la final de la Copa Ecuador el día 10, posible rotación. Liga llevaba tres derrotas seguidas en casa; cuotas de operador 2,28 / 3,40 / 2,71.",
+   "resultado": {
+    "hg": 2,
+    "ag": 1
+   }
   },
   {
    "liga": "Liga Pro Ecuador",
@@ -265,7 +285,11 @@
     2.6,
     2.5
    ],
-   "nota": "Aucas (3.º, 60) asegura el cupo Ecuador 3 a Libertadores si gana y Liga no le gana a IDV. Católica (55) ya tiene cupo como finalista de la Copa Ecuador y juega esa final el 10 de diciembre, por lo que podría dosificar. Aucas viene de ganarle 3-1 a Barcelona. Sin cuotas: estimación propia."
+   "nota": "Aucas (3.º, 60) asegura el cupo Ecuador 3 a Libertadores si gana y Liga no le gana a IDV. Católica (55) ya tiene cupo como finalista de la Copa Ecuador y juega esa final el 10 de diciembre, por lo que podría dosificar. Aucas viene de ganarle 3-1 a Barcelona. Sin cuotas: estimación propia.",
+   "resultado": {
+    "hg": 0,
+    "ag": 0
+   }
   },
   {
    "liga": "Liga FUTVE Venezuela",
