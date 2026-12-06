@@ -309,7 +309,12 @@
     2.6,
     2.8
    ],
-   "nota": "Ida de la final absoluta en Pueblo Nuevo (vuelta el 12 en Valencia): Táchira, campeón del Clausura y de la Copa Venezuela, llega con 15 partidos invicto con Recoba y le ganó a Carabobo 3-1 y 2-1 en los últimos cruces. Táchira pierde a Delvin Alfonzo y Fratta es duda; Carabobo tiene casi todo su once. Rodrigo Pollero (21 goles) es el goleador del torneo."
+   "nota": "Ida de la final absoluta en Pueblo Nuevo (vuelta el 12 en Valencia): Táchira, campeón del Clausura y de la Copa Venezuela, llega con 15 partidos invicto con Recoba y le ganó a Carabobo 3-1 y 2-1 en los últimos cruces. Táchira pierde a Delvin Alfonzo y Fratta es duda; Carabobo tiene casi todo su once. Rodrigo Pollero (21 goles) es el goleador del torneo.",
+   "resultado": {
+    "hg": 0,
+    "ag": 1,
+    "cards": 3
+   }
   },
   {
    "liga": "Copa Uruguay",
