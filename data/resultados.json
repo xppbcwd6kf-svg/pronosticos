@@ -1,6 +1,6 @@
 {
  "nota": "Resultados de partidos ya jugados que la IA busca la mañana siguiente, para calificar los aciertos sin esperar a la fuente de datos. Nombres exactos de data/partidos.json.",
- "actualizado": "2026-12-06",
+ "actualizado": "2026-12-07",
  "resultados": [
   {
    "home": "Chiba",
@@ -770,6 +770,13 @@
    "away": "Academico Viseu",
    "fecha": "2026-12-06",
    "hg": 3,
+   "ag": 1
+  },
+  {
+   "home": "Venezia",
+   "away": "Sassuolo",
+   "fecha": "2026-12-07",
+   "hg": 2,
    "ag": 1
   }
  ]
