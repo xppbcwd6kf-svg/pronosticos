@@ -1,6 +1,6 @@
 {
  "nota": "Resultados de partidos ya jugados que la IA busca la mañana siguiente, para calificar los aciertos sin esperar a la fuente de datos. Nombres exactos de data/partidos.json.",
- "actualizado": "2026-12-07",
+ "actualizado": "2026-12-08",
  "resultados": [
   {
    "home": "Chiba",
@@ -799,6 +799,111 @@
    "fecha": "2026-12-07",
    "hg": 4,
    "ag": 2
+  },
+  {
+   "home": "Villarreal",
+   "away": "Sabah",
+   "fecha": "2026-12-08",
+   "hg": 4,
+   "ag": 2
+  },
+  {
+   "home": "Viking",
+   "away": "Feyenoord",
+   "fecha": "2026-12-08",
+   "hg": 3,
+   "ag": 2
+  },
+  {
+   "home": "Wrexham",
+   "away": "Charlton",
+   "fecha": "2026-12-08",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "home": "Swansea",
+   "away": "Bolton",
+   "fecha": "2026-12-08",
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "home": "Blackburn",
+   "away": "Norwich",
+   "fecha": "2026-12-08",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "home": "West Brom",
+   "away": "Cardiff",
+   "fecha": "2026-12-08",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "home": "Millwall",
+   "away": "Sheffield United",
+   "fecha": "2026-12-08",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "home": "Bayern Múnich",
+   "away": "Slavia Praga",
+   "fecha": "2026-12-08",
+   "hg": 3,
+   "ag": 5
+  },
+  {
+   "home": "Birmingham",
+   "away": "Watford",
+   "fecha": "2026-12-08",
+   "hg": 3,
+   "ag": 3
+  },
+  {
+   "home": "Roma",
+   "away": "Sporting CP",
+   "fecha": "2026-12-08",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "home": "Barcelona",
+   "away": "Manchester City",
+   "fecha": "2026-12-08",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "home": "Napoli",
+   "away": "Club Brugge",
+   "fecha": "2026-12-08",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "home": "West Ham",
+   "away": "Middlesbrough",
+   "fecha": "2026-12-08",
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "home": "Manchester United",
+   "away": "RB Leipzig",
+   "fecha": "2026-12-08",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "home": "Aston Villa",
+   "away": "PSG",
+   "fecha": "2026-12-08",
+   "hg": 1,
+   "ag": 1
   }
  ]
 }

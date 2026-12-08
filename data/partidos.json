@@ -80,6 +80,13 @@
   },
   {
    "liga": "Championship",
+   "home": "QPR",
+   "away": "Southampton",
+   "fecha": "2026-12-08",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Championship",
    "home": "Birmingham",
    "away": "Watford",
    "fecha": "2026-12-08",
@@ -354,7 +361,7 @@
   {
    "liga": "Ligue 1",
    "home": "Paris SG",
-   "away": "Paris SG",
+   "away": "Paris FC",
    "fecha": "2026-12-12",
    "hora": "11:15"
   },
