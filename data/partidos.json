@@ -2,93 +2,65 @@
  "nota": "Generado por el robot: próximos partidos con datos. La IA escribe sus previas en data/notas.json usando estos nombres exactos.",
  "partidos": [
   {
-   "liga": "Liga 1 Rumania",
-   "home": "Sepsi Sf. Gheorghe",
-   "away": "Corvinul",
-   "fecha": "2026-12-07",
-   "hora": "10:00"
+   "liga": "Serie B",
+   "home": "Benevento",
+   "away": "Padova",
+   "fecha": "2026-12-08",
+   "hora": "06:30"
   },
   {
-   "liga": "Süper Lig",
-   "home": "Kasimpasa",
-   "away": "Goztep",
-   "fecha": "2026-12-07",
-   "hora": "12:00"
+   "liga": "Serie B",
+   "home": "Carrarese",
+   "away": "Pisa",
+   "fecha": "2026-12-08",
+   "hora": "09:00"
   },
   {
-   "liga": "Super League Grecia",
-   "home": "Panetolikos",
-   "away": "Atromitos",
-   "fecha": "2026-12-07",
-   "hora": "12:00"
+   "liga": "Serie B",
+   "home": "Vicenza",
+   "away": "Mantova",
+   "fecha": "2026-12-08",
+   "hora": "09:00"
   },
   {
-   "liga": "Serie A",
-   "home": "Venezia",
-   "away": "Sassuolo",
-   "fecha": "2026-12-07",
-   "hora": "12:30"
+   "liga": "Serie B",
+   "home": "Ascoli",
+   "away": "Juve Stabia",
+   "fecha": "2026-12-08",
+   "hora": "11:15"
   },
   {
-   "liga": "Superliga Dinamarca",
-   "home": "Viborg",
-   "away": "Sonderjyske",
-   "fecha": "2026-12-07",
-   "hora": "13:00"
-  },
-  {
-   "liga": "Ekstraklasa Polonia",
-   "home": "Wisla Plock",
-   "away": "Slask Wroclaw",
-   "fecha": "2026-12-07",
-   "hora": "13:00"
-  },
-  {
-   "liga": "Liga 1 Rumania",
-   "home": "Dinamo Bucuresti",
-   "away": "Otelul",
-   "fecha": "2026-12-07",
-   "hora": "13:00"
-  },
-  {
-   "liga": "Serie A",
-   "home": "Fiorentina",
-   "away": "Cagliari",
-   "fecha": "2026-12-07",
-   "hora": "14:45"
-  },
-  {
-   "liga": "Ligue 2",
-   "home": "Rodez",
-   "away": "Reims",
-   "fecha": "2026-12-07",
-   "hora": "14:45"
-  },
-  {
-   "liga": "LaLiga",
-   "home": "Sevilla",
-   "away": "Malaga",
-   "fecha": "2026-12-07",
-   "hora": "15:00"
-  },
-  {
-   "liga": "Premiership Escocia",
-   "home": "Hibernian",
-   "away": "Rangers",
-   "fecha": "2026-12-07",
-   "hora": "15:00"
-  },
-  {
-   "liga": "Liga Portugal",
-   "home": "Alverca",
-   "away": "Moreirense",
-   "fecha": "2026-12-07",
-   "hora": "15:15"
+   "liga": "Serie B",
+   "home": "Sampdoria",
+   "away": "Modena",
+   "fecha": "2026-12-08",
+   "hora": "13:30"
   },
   {
    "liga": "Championship",
    "home": "Blackburn",
    "away": "Norwich",
+   "fecha": "2026-12-08",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Championship",
+   "home": "Millwall",
+   "away": "Sheffield United",
+   "fecha": "2026-12-08",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Championship",
+   "home": "QPR",
+   "away": "Wolves",
+   "fecha": "2026-12-08",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Championship",
+   "home": "Swansea",
+   "away": "Bolton",
    "fecha": "2026-12-08",
    "hora": "14:45"
   },
@@ -108,24 +80,10 @@
   },
   {
    "liga": "Championship",
-   "home": "Millwall",
-   "away": "Sheffield United",
+   "home": "Birmingham",
+   "away": "Watford",
    "fecha": "2026-12-08",
-   "hora": "14:45"
-  },
-  {
-   "liga": "Championship",
-   "home": "Swansea",
-   "away": "Bolton",
-   "fecha": "2026-12-08",
-   "hora": "14:45"
-  },
-  {
-   "liga": "Championship",
-   "home": "QPR",
-   "away": "Southampton",
-   "fecha": "2026-12-08",
-   "hora": "14:45"
+   "hora": "15:00"
   },
   {
    "liga": "Championship",
@@ -135,16 +93,44 @@
    "hora": "15:00"
   },
   {
-   "liga": "Championship",
-   "home": "Birmingham",
-   "away": "Watford",
-   "fecha": "2026-12-08",
-   "hora": "15:00"
+   "liga": "Serie B",
+   "home": "Verona",
+   "away": "Avellino",
+   "fecha": "2026-12-09",
+   "hora": "13:00"
+  },
+  {
+   "liga": "Serie B",
+   "home": "Arezzo",
+   "away": "Cesena",
+   "fecha": "2026-12-09",
+   "hora": "14:00"
+  },
+  {
+   "liga": "Serie B",
+   "home": "Catanzaro",
+   "away": "Virtus Entella",
+   "fecha": "2026-12-09",
+   "hora": "14:00"
+  },
+  {
+   "liga": "Serie B",
+   "home": "Empoli",
+   "away": "Sudtirol",
+   "fecha": "2026-12-09",
+   "hora": "14:00"
+  },
+  {
+   "liga": "Serie B",
+   "home": "Palermo",
+   "away": "Cremonese",
+   "fecha": "2026-12-09",
+   "hora": "14:00"
   },
   {
    "liga": "Championship",
-   "home": "Preston",
-   "away": "Portsmouth",
+   "home": "Derby",
+   "away": "Bristol City",
    "fecha": "2026-12-09",
    "hora": "14:45"
   },
@@ -157,8 +143,8 @@
   },
   {
    "liga": "Championship",
-   "home": "Derby",
-   "away": "Bristol City",
+   "home": "Preston",
+   "away": "Portsmouth",
    "fecha": "2026-12-09",
    "hora": "14:45"
   },
@@ -168,6 +154,13 @@
    "away": "Burnley",
    "fecha": "2026-12-09",
    "hora": "15:00"
+  },
+  {
+   "liga": "Liga MX",
+   "home": "Cruz Azul",
+   "away": "Guadalajara Chivas",
+   "fecha": "2026-12-10",
+   "hora": "21:00"
   },
   {
    "liga": "Serie A",
@@ -361,7 +354,7 @@
   {
    "liga": "Ligue 1",
    "home": "Paris SG",
-   "away": "Paris FC",
+   "away": "Paris SG",
    "fecha": "2026-12-12",
    "hora": "11:15"
   },
