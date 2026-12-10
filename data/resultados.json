@@ -1,6 +1,6 @@
 {
  "nota": "Resultados de partidos ya jugados que la IA busca la mañana siguiente, para calificar los aciertos sin esperar a la fuente de datos. Nombres exactos de data/partidos.json.",
- "actualizado": "2026-12-08",
+ "actualizado": "2026-12-09",
  "resultados": [
   {
    "home": "Chiba",
@@ -902,6 +902,69 @@
    "home": "Aston Villa",
    "away": "PSG",
    "fecha": "2026-12-08",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "home": "Slovan Bratislava",
+   "away": "Shakhtar Donetsk",
+   "fecha": "2026-12-09",
+   "hg": 0,
+   "ag": 3
+  },
+  {
+   "home": "Real Betis",
+   "away": "Como",
+   "fecha": "2026-12-09",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "home": "LASK",
+   "away": "Fenerbahçe",
+   "fecha": "2026-12-09",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "home": "Borussia Dortmund",
+   "away": "Inter",
+   "fecha": "2026-12-09",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "home": "Liverpool",
+   "away": "Porto",
+   "fecha": "2026-12-09",
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "home": "Lens",
+   "away": "Bodø/Glimt",
+   "fecha": "2026-12-09",
+   "hg": 4,
+   "ag": 0
+  },
+  {
+   "home": "Arsenal",
+   "away": "Real Madrid",
+   "fecha": "2026-12-09",
+   "hg": 2,
+   "ag": 4
+  },
+  {
+   "home": "Stuttgart",
+   "away": "Lille",
+   "fecha": "2026-12-09",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "home": "PSV",
+   "away": "Atlético de Madrid",
+   "fecha": "2026-12-09",
    "hg": 1,
    "ag": 1
   }
