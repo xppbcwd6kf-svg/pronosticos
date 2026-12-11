@@ -2,69 +2,6 @@
  "nota": "Generado por el robot: próximos partidos con datos. La IA escribe sus previas en data/notas.json usando estos nombres exactos.",
  "partidos": [
   {
-   "liga": "Serie B",
-   "home": "Verona",
-   "away": "Avellino",
-   "fecha": "2026-12-09",
-   "hora": "13:00"
-  },
-  {
-   "liga": "Serie B",
-   "home": "Arezzo",
-   "away": "Cesena",
-   "fecha": "2026-12-09",
-   "hora": "14:00"
-  },
-  {
-   "liga": "Serie B",
-   "home": "Catanzaro",
-   "away": "Virtus Entella",
-   "fecha": "2026-12-09",
-   "hora": "14:00"
-  },
-  {
-   "liga": "Serie B",
-   "home": "Empoli",
-   "away": "Sudtirol",
-   "fecha": "2026-12-09",
-   "hora": "14:00"
-  },
-  {
-   "liga": "Serie B",
-   "home": "Palermo",
-   "away": "Cremonese",
-   "fecha": "2026-12-09",
-   "hora": "14:00"
-  },
-  {
-   "liga": "Championship",
-   "home": "Derby",
-   "away": "Bristol City",
-   "fecha": "2026-12-09",
-   "hora": "14:45"
-  },
-  {
-   "liga": "Championship",
-   "home": "Lincoln",
-   "away": "Stoke",
-   "fecha": "2026-12-09",
-   "hora": "14:45"
-  },
-  {
-   "liga": "Championship",
-   "home": "Preston",
-   "away": "Portsmouth",
-   "fecha": "2026-12-09",
-   "hora": "14:45"
-  },
-  {
-   "liga": "Championship",
-   "home": "Southampton",
-   "away": "Burnley",
-   "fecha": "2026-12-09",
-   "hora": "15:00"
-  },
-  {
    "liga": "Liga MX",
    "home": "Cruz Azul",
    "away": "Guadalajara Chivas",
@@ -263,7 +200,7 @@
   {
    "liga": "Ligue 1",
    "home": "Paris SG",
-   "away": "Paris SG",
+   "away": "Paris FC",
    "fecha": "2026-12-12",
    "hora": "11:15"
   },
@@ -560,6 +497,41 @@
    "away": "Sp Braga",
    "fecha": "2026-12-14",
    "hora": "15:15"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Frosinone",
+   "away": "Lazio",
+   "fecha": "2026-12-18",
+   "hora": "12:30"
+  },
+  {
+   "liga": "Eredivisie",
+   "home": "Telstar",
+   "away": "Willem II",
+   "fecha": "2026-12-18",
+   "hora": "14:00"
+  },
+  {
+   "liga": "Bundesliga",
+   "home": "Bayern Munich",
+   "away": "Werder Bremen",
+   "fecha": "2026-12-18",
+   "hora": "14:30"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Lecce",
+   "away": "Inter",
+   "fecha": "2026-12-18",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Championship",
+   "home": "West Brom",
+   "away": "Sheffield United",
+   "fecha": "2026-12-18",
+   "hora": "15:00"
   }
  ]
 }
