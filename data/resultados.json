@@ -1002,6 +1002,27 @@
    "fecha": "2026-12-11",
    "hg": 1,
    "ag": 1
+  },
+  {
+   "home": "Preston",
+   "away": "Middlesbrough",
+   "fecha": "2026-12-12",
+   "hg": 1,
+   "ag": 3
+  },
+  {
+   "home": "Stoke",
+   "away": "West Brom",
+   "fecha": "2026-12-12",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "home": "QPR",
+   "away": "Watford",
+   "fecha": "2026-12-12",
+   "hg": 3,
+   "ag": 2
   }
  ]
 }
