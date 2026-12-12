@@ -1,6 +1,6 @@
 {
  "nota": "Resultados de partidos ya jugados que la IA busca la mañana siguiente, para calificar los aciertos sin esperar a la fuente de datos. Nombres exactos de data/partidos.json.",
- "actualizado": "2026-12-09",
+ "actualizado": "2026-12-12",
  "resultados": [
   {
    "home": "Chiba",
@@ -965,6 +965,41 @@
    "home": "PSV",
    "away": "Atlético de Madrid",
    "fecha": "2026-12-09",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "home": "Udinese",
+   "away": "Frosinone",
+   "fecha": "2026-12-11",
+   "hg": 2,
+   "ag": 3
+  },
+  {
+   "home": "Auxerre",
+   "away": "Toulouse",
+   "fecha": "2026-12-11",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "home": "Bolton",
+   "away": "Wrexham",
+   "fecha": "2026-12-11",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "home": "Elche",
+   "away": "Sevilla",
+   "fecha": "2026-12-11",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "home": "Academico Viseu",
+   "away": "Arouca",
+   "fecha": "2026-12-11",
    "hg": 1,
    "ag": 1
   }
