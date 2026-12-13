@@ -1,6 +1,6 @@
 {
  "nota": "Resultados de partidos ya jugados que la IA busca la mañana siguiente, para calificar los aciertos sin esperar a la fuente de datos. Nombres exactos de data/partidos.json.",
- "actualizado": "2026-12-12",
+ "actualizado": "2026-12-13",
  "resultados": [
   {
    "home": "Chiba",
@@ -1240,6 +1240,139 @@
    "fecha": "2026-12-12",
    "hg": 1,
    "ag": 1
+  },
+  {
+   "home": "PSV Eindhoven",
+   "away": "Telstar",
+   "fecha": "2026-12-13",
+   "hg": 4,
+   "ag": 1
+  },
+  {
+   "home": "Lazio",
+   "away": "Roma",
+   "fecha": "2026-12-13",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "home": "Willem II",
+   "away": "Den Haag",
+   "fecha": "2026-12-13",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "home": "Groningen",
+   "away": "Feyenoord",
+   "fecha": "2026-12-13",
+   "hg": 6,
+   "ag": 5
+  },
+  {
+   "home": "Arsenal",
+   "away": "Bournemouth",
+   "fecha": "2026-12-13",
+   "hg": 4,
+   "ag": 1
+  },
+  {
+   "home": "Lincoln",
+   "away": "Norwich",
+   "fecha": "2026-12-13",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "home": "Inter",
+   "away": "Torino",
+   "fecha": "2026-12-13",
+   "hg": 3,
+   "ag": 3
+  },
+  {
+   "home": "Sunderland",
+   "away": "Tottenham",
+   "fecha": "2026-12-13",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "home": "Lorient",
+   "away": "Lille",
+   "fecha": "2026-12-13",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "home": "Brighton",
+   "away": "Everton",
+   "fecha": "2026-12-13",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "home": "Mainz",
+   "away": "Freiburg",
+   "fecha": "2026-12-13",
+   "hg": 1,
+   "ag": 4
+  },
+  {
+   "home": "Casa Pia",
+   "away": "Nacional",
+   "fecha": "2026-12-13",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "home": "Moreirense",
+   "away": "Famalicao",
+   "fecha": "2026-12-13",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "home": "Rennes",
+   "away": "Monaco",
+   "fecha": "2026-12-13",
+   "hg": 4,
+   "ag": 2
+  },
+  {
+   "home": "Hoffenheim",
+   "away": "Bayern Munich",
+   "fecha": "2026-12-13",
+   "hg": 3,
+   "ag": 1
+  },
+  {
+   "home": "Coventry",
+   "away": "Aston Villa",
+   "fecha": "2026-12-13",
+   "hg": 0,
+   "ag": 6
+  },
+  {
+   "home": "Parma",
+   "away": "Fiorentina",
+   "fecha": "2026-12-13",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "home": "Sociedad",
+   "away": "Getafe",
+   "fecha": "2026-12-13",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "home": "Werder Bremen",
+   "away": "Leverkusen",
+   "fecha": "2026-12-13",
+   "hg": 0,
+   "ag": 3
   }
  ]
 }
