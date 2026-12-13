@@ -1023,6 +1023,223 @@
    "fecha": "2026-12-12",
    "hg": 3,
    "ag": 2
+  },
+  {
+   "home": "Levante",
+   "away": "Alaves",
+   "fecha": "2026-12-12",
+   "hg": 3,
+   "ag": 3
+  },
+  {
+   "home": "Cagliari",
+   "away": "Venezia",
+   "fecha": "2026-12-12",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "home": "Paderborn",
+   "away": "Elversberg",
+   "fecha": "2026-12-12",
+   "hg": 1,
+   "ag": 4
+  },
+  {
+   "home": "FC Koln",
+   "away": "RB Leipzig",
+   "fecha": "2026-12-12",
+   "hg": 4,
+   "ag": 1
+  },
+  {
+   "home": "Stuttgart",
+   "away": "Union Berlin",
+   "fecha": "2026-12-12",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "home": "Dortmund",
+   "away": "Augsburg",
+   "fecha": "2026-12-12",
+   "hg": 4,
+   "ag": 2
+  },
+  {
+   "home": "Liverpool",
+   "away": "Leeds",
+   "fecha": "2026-12-12",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "home": "Sheffield United",
+   "away": "Burnley",
+   "fecha": "2026-12-12",
+   "hg": 3,
+   "ag": 0
+  },
+  {
+   "home": "Ipswich",
+   "away": "Newcastle",
+   "fecha": "2026-12-12",
+   "hg": 0,
+   "ag": 3
+  },
+  {
+   "home": "West Ham",
+   "away": "Bristol City",
+   "fecha": "2026-12-12",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "home": "Cardiff",
+   "away": "Southampton",
+   "fecha": "2026-12-12",
+   "hg": 4,
+   "ag": 1
+  },
+  {
+   "home": "Blackburn",
+   "away": "Derby",
+   "fecha": "2026-12-12",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "home": "Portsmouth",
+   "away": "Birmingham",
+   "fecha": "2026-12-12",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "home": "Charlton",
+   "away": "Swansea",
+   "fecha": "2026-12-12",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "home": "Fulham",
+   "away": "Brentford",
+   "fecha": "2026-12-12",
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "home": "Villarreal",
+   "away": "Vallecano",
+   "fecha": "2026-12-12",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "home": "Utrecht",
+   "away": "For Sittard",
+   "fecha": "2026-12-12",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "home": "Estoril",
+   "away": "Santa Clara",
+   "fecha": "2026-12-12",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "home": "Lecce",
+   "away": "Sassuolo",
+   "fecha": "2026-12-12",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "home": "M'gladbach",
+   "away": "Ein Frankfurt",
+   "fecha": "2026-12-12",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "home": "Man City",
+   "away": "Chelsea",
+   "fecha": "2026-12-12",
+   "hg": 3,
+   "ag": 3
+  },
+  {
+   "home": "Malaga",
+   "away": "Barcelona",
+   "fecha": "2026-12-12",
+   "hg": 0,
+   "ag": 6
+  },
+  {
+   "home": "Heerenveen",
+   "away": "Go Ahead Eagles",
+   "fecha": "2026-12-12",
+   "hg": 3,
+   "ag": 0
+  },
+  {
+   "home": "Maritimo",
+   "away": "Rio Ave",
+   "fecha": "2026-12-12",
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "home": "Brest",
+   "away": "Troyes",
+   "fecha": "2026-12-12",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "home": "Como",
+   "away": "Bologna",
+   "fecha": "2026-12-12",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "home": "Angers",
+   "away": "Strasbourg",
+   "fecha": "2026-12-12",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "home": "Le Havre",
+   "away": "Le Mans",
+   "fecha": "2026-12-12",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "home": "Nice",
+   "away": "Lens",
+   "fecha": "2026-12-12",
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "home": "Zwolle",
+   "away": "Excelsior",
+   "fecha": "2026-12-12",
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "home": "Betis",
+   "away": "Santander",
+   "fecha": "2026-12-12",
+   "hg": 1,
+   "ag": 1
   }
  ]
 }
