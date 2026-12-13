@@ -240,13 +240,6 @@
    "hora": "10:00"
   },
   {
-   "liga": "Championship",
-   "home": "Southampton",
-   "away": "Millwall",
-   "fecha": "2026-12-12",
-   "hora": "10:00"
-  },
-  {
    "liga": "Pro League Bélgica",
    "home": "Kortrijk",
    "away": "Lommel SK",
@@ -334,13 +327,6 @@
    "liga": "Ligue 1",
    "home": "Paris SG",
    "away": "Paris FC",
-   "fecha": "2026-12-12",
-   "hora": "11:15"
-  },
-  {
-   "liga": "Ligue 1",
-   "home": "Paris SG",
-   "away": "Paris SG",
    "fecha": "2026-12-12",
    "hora": "11:15"
   },
@@ -1505,6 +1491,76 @@
    "away": "Stuttgart",
    "fecha": "2026-12-20",
    "hora": "09:30"
+  },
+  {
+   "liga": "Liga Portugal",
+   "home": "Nacional",
+   "away": "Moreirense",
+   "fecha": "2026-12-20",
+   "hora": "10:30"
+  },
+  {
+   "liga": "Eredivisie",
+   "home": "Go Ahead Eagles",
+   "away": "Ajax",
+   "fecha": "2026-12-20",
+   "hora": "10:45"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Arsenal",
+   "away": "Man United",
+   "fecha": "2026-12-20",
+   "hora": "11:30"
+  },
+  {
+   "liga": "Bundesliga",
+   "home": "Union Berlin",
+   "away": "Hoffenheim",
+   "fecha": "2026-12-20",
+   "hora": "11:30"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Genoa",
+   "away": "Udinese",
+   "fecha": "2026-12-20",
+   "hora": "12:00"
+  },
+  {
+   "liga": "LaLiga",
+   "home": "Getafe",
+   "away": "Levante",
+   "fecha": "2026-12-20",
+   "hora": "12:30"
+  },
+  {
+   "liga": "LaLiga",
+   "home": "Alaves",
+   "away": "Elche",
+   "fecha": "2026-12-20",
+   "hora": "12:30"
+  },
+  {
+   "liga": "Bundesliga",
+   "home": "Schalke 04",
+   "away": "M'gladbach",
+   "fecha": "2026-12-20",
+   "hora": "13:30"
+  },
+  {
+   "liga": "Eredivisie",
+   "home": "PSV Eindhoven",
+   "away": "Zwolle",
+   "fecha": "2026-12-20",
+   "hora": "14:00"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Atalanta",
+   "away": "Napoli",
+   "fecha": "2026-12-20",
+   "hora": "14:45"
   }
  ]
 }
