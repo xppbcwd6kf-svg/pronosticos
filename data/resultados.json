@@ -1394,6 +1394,20 @@
    "fecha": "2026-12-13",
    "hg": 2,
    "ag": 1
+  },
+  {
+   "home": "Lyon",
+   "away": "Marseille",
+   "fecha": "2026-12-13",
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "home": "Napoli",
+   "away": "Milan",
+   "fecha": "2026-12-13",
+   "hg": 1,
+   "ag": 1
   }
  ]
 }
