@@ -2,34 +2,6 @@
  "nota": "Generado por el robot: próximos partidos con datos. La IA escribe sus previas en data/notas.json usando estos nombres exactos.",
  "partidos": [
   {
-   "liga": "J1 League Japón",
-   "home": "Gamba Osaka",
-   "away": "Kashiwa Reysol",
-   "fecha": "2026-12-16",
-   "hora": "05:00"
-  },
-  {
-   "liga": "J1 League Japón",
-   "home": "Kashima Antlers",
-   "away": "Machida",
-   "fecha": "2026-12-16",
-   "hora": "05:00"
-  },
-  {
-   "liga": "Super League Grecia",
-   "home": "Atromitos",
-   "away": "AEK",
-   "fecha": "2026-12-16",
-   "hora": "12:00"
-  },
-  {
-   "liga": "Ekstraklasa Polonia",
-   "home": "Jagiellonia",
-   "away": "Pogon Szczecin",
-   "fecha": "2026-12-16",
-   "hora": "14:00"
-  },
-  {
    "liga": "Ekstraklasa Polonia",
    "home": "Wisla Plock",
    "away": "Lech Poznan",
