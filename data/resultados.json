@@ -1618,6 +1618,20 @@
    "fecha": "2026-12-19",
    "hg": 1,
    "ag": 1
+  },
+  {
+   "home": "RB Leipzig",
+   "away": "Dortmund",
+   "fecha": "2026-12-19",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "home": "Liverpool",
+   "away": "Tottenham",
+   "fecha": "2026-12-19",
+   "hg": 2,
+   "ag": 1
   }
  ]
 }
