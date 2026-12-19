@@ -1527,6 +1527,20 @@
    "fecha": "2026-12-19",
    "hg": 3,
    "ag": 2
+  },
+  {
+   "home": "Elversberg",
+   "away": "Hamburg",
+   "fecha": "2026-12-19",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "home": "Leverkusen",
+   "away": "Ein Frankfurt",
+   "fecha": "2026-12-19",
+   "hg": 4,
+   "ag": 1
   }
  ]
 }
