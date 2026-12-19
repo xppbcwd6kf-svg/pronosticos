@@ -1513,6 +1513,20 @@
    "fecha": "2026-12-19",
    "hg": 4,
    "ag": 1
+  },
+  {
+   "home": "Mainz",
+   "away": "FC Koln",
+   "fecha": "2026-12-19",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "home": "Augsburg",
+   "away": "Paderborn",
+   "fecha": "2026-12-19",
+   "hg": 3,
+   "ag": 2
   }
  ]
 }
