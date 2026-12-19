@@ -1541,6 +1541,41 @@
    "fecha": "2026-12-19",
    "hg": 4,
    "ag": 1
+  },
+  {
+   "home": "Bournemouth",
+   "away": "Coventry",
+   "fecha": "2026-12-19",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "home": "Burnley",
+   "away": "Stoke",
+   "fecha": "2026-12-19",
+   "hg": 3,
+   "ag": 3
+  },
+  {
+   "home": "Middlesbrough",
+   "away": "Portsmouth",
+   "fecha": "2026-12-19",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "home": "Wrexham",
+   "away": "QPR",
+   "fecha": "2026-12-19",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "home": "Southampton",
+   "away": "Blackburn",
+   "fecha": "2026-12-19",
+   "hg": 3,
+   "ag": 2
   }
  ]
 }
