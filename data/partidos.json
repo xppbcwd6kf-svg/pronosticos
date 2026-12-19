@@ -2,118 +2,6 @@
  "nota": "Generado por el robot: próximos partidos con datos. La IA escribe sus previas en data/notas.json usando estos nombres exactos.",
  "partidos": [
   {
-   "liga": "Liga 1 Rumania",
-   "home": "Farul Constanta",
-   "away": "FC Arges",
-   "fecha": "2026-12-18",
-   "hora": "10:00"
-  },
-  {
-   "liga": "Süper Lig",
-   "home": "Amedspor",
-   "away": "Goztep",
-   "fecha": "2026-12-18",
-   "hora": "12:00"
-  },
-  {
-   "liga": "Süper Lig",
-   "home": "Kasimpasa",
-   "away": "Fenerbahce",
-   "fecha": "2026-12-18",
-   "hora": "12:00"
-  },
-  {
-   "liga": "Serie A",
-   "home": "Frosinone",
-   "away": "Lazio",
-   "fecha": "2026-12-18",
-   "hora": "12:30"
-  },
-  {
-   "liga": "2. Bundesliga",
-   "home": "Cottbus",
-   "away": "Holstein Kiel",
-   "fecha": "2026-12-18",
-   "hora": "12:30"
-  },
-  {
-   "liga": "2. Bundesliga",
-   "home": "Nurnberg",
-   "away": "Osnabruck",
-   "fecha": "2026-12-18",
-   "hora": "12:30"
-  },
-  {
-   "liga": "Liga 1 Rumania",
-   "home": "CFR Cluj",
-   "away": "Corvinul",
-   "fecha": "2026-12-18",
-   "hora": "13:00"
-  },
-  {
-   "liga": "Eredivisie",
-   "home": "Telstar",
-   "away": "Willem II",
-   "fecha": "2026-12-18",
-   "hora": "14:00"
-  },
-  {
-   "liga": "Bundesliga",
-   "home": "Bayern Munich",
-   "away": "Werder Bremen",
-   "fecha": "2026-12-18",
-   "hora": "14:30"
-  },
-  {
-   "liga": "Serie B",
-   "home": "Verona",
-   "away": "Cremonese",
-   "fecha": "2026-12-18",
-   "hora": "14:30"
-  },
-  {
-   "liga": "Serie A",
-   "home": "Lecce",
-   "away": "Inter",
-   "fecha": "2026-12-18",
-   "hora": "14:45"
-  },
-  {
-   "liga": "Pro League Bélgica",
-   "home": "Antwerp",
-   "away": "Oud-Heverlee Leuven",
-   "fecha": "2026-12-18",
-   "hora": "14:45"
-  },
-  {
-   "liga": "Championship",
-   "home": "West Brom",
-   "away": "Sheffield United",
-   "fecha": "2026-12-18",
-   "hora": "15:00"
-  },
-  {
-   "liga": "MLS",
-   "home": "Vancouver Whitecaps",
-   "away": "New England Revolution",
-   "fecha": "2026-12-18",
-   "hora": "21:00"
-  },
-  {
-   "liga": "J1 League Japón",
-   "home": "Chiba",
-   "away": "Cerezo Osaka",
-   "fecha": "2026-12-18",
-   "hora": "23:00"
-  },
-  {
-   "liga": "J1 League Japón",
-   "home": "Kyoto",
-   "away": "Okayama",
-   "fecha": "2026-12-18",
-   "hora": "23:00"
-  },
-  {
    "liga": "J1 League Japón",
    "home": "Mito",
    "away": "FC Tokyo",
@@ -1148,6 +1036,13 @@
    "away": "Man City",
    "fecha": "2026-12-26",
    "hora": "15:00"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Coventry",
+   "away": "Chelsea",
+   "fecha": "2026-12-27",
+   "hora": "09:00"
   }
  ]
 }
