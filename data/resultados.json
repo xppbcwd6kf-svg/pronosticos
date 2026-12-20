@@ -1695,6 +1695,20 @@
    "fecha": "2026-12-20",
    "hg": 3,
    "ag": 2
+  },
+  {
+   "home": "Feyenoord",
+   "away": "Twente",
+   "fecha": "2026-12-20",
+   "hg": 1,
+   "ag": 4
+  },
+  {
+   "home": "Cambuur",
+   "away": "Groningen",
+   "fecha": "2026-12-20",
+   "hg": 1,
+   "ag": 2
   }
  ]
 }
