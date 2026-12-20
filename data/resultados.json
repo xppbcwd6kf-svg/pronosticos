@@ -1,6 +1,6 @@
 {
  "nota": "Resultados de partidos ya jugados que la IA busca la mañana siguiente, para calificar los aciertos sin esperar a la fuente de datos. Nombres exactos de data/partidos.json.",
- "actualizado": "2026-12-19",
+ "actualizado": "2026-12-20",
  "resultados": [
   {
    "home": "Chiba",
@@ -1681,6 +1681,13 @@
    "fecha": "2026-12-19",
    "hg": 1,
    "ag": 1
+  },
+  {
+   "home": "Fiorentina",
+   "away": "Bologna",
+   "fecha": "2026-12-20",
+   "hg": 1,
+   "ag": 3
   }
  ]
 }
