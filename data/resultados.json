@@ -1828,6 +1828,20 @@
    "fecha": "2026-12-20",
    "hg": 1,
    "ag": 0
+  },
+  {
+   "home": "Atalanta",
+   "away": "Napoli",
+   "fecha": "2026-12-20",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "home": "La Coruna",
+   "away": "Real Madrid",
+   "fecha": "2026-12-20",
+   "hg": 0,
+   "ag": 3
   }
  ]
 }
