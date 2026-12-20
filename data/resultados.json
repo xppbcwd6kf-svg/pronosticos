@@ -1772,6 +1772,20 @@
    "fecha": "2026-12-20",
    "hg": 0,
    "ag": 0
+  },
+  {
+   "home": "Arsenal",
+   "away": "Man United",
+   "fecha": "2026-12-20",
+   "hg": 3,
+   "ag": 2
+  },
+  {
+   "home": "Union Berlin",
+   "away": "Hoffenheim",
+   "fecha": "2026-12-20",
+   "hg": 1,
+   "ag": 5
   }
  ]
 }
