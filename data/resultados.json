@@ -1730,6 +1730,20 @@
    "fecha": "2026-12-20",
    "hg": 2,
    "ag": 0
+  },
+  {
+   "home": "Sunderland",
+   "away": "Crystal Palace",
+   "fecha": "2026-12-20",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "home": "Tottenham",
+   "away": "Everton",
+   "fecha": "2026-12-20",
+   "hg": 2,
+   "ag": 1
   }
  ]
 }
