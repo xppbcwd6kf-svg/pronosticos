@@ -1709,6 +1709,27 @@
    "fecha": "2026-12-20",
    "hg": 1,
    "ag": 2
+  },
+  {
+   "home": "Venezia",
+   "away": "Monza",
+   "fecha": "2026-12-20",
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "home": "Brighton",
+   "away": "Ipswich",
+   "fecha": "2026-12-20",
+   "hg": 4,
+   "ag": 0
+  },
+  {
+   "home": "Torino",
+   "away": "Cagliari",
+   "fecha": "2026-12-20",
+   "hg": 2,
+   "ag": 0
   }
  ]
 }
