@@ -2,53 +2,25 @@
  "nota": "Generado por el robot: próximos partidos con datos. La IA escribe sus previas en data/notas.json usando estos nombres exactos.",
  "partidos": [
   {
-   "liga": "Süper Lig",
-   "home": "Trabzonspor",
-   "away": "Kocaelispor",
-   "fecha": "2026-12-21",
-   "hora": "12:00"
-  },
-  {
-   "liga": "Liga 1 Rumania",
-   "home": "Univ. Craiova",
-   "away": "Otelul",
-   "fecha": "2026-12-21",
-   "hora": "13:00"
-  },
-  {
-   "liga": "Liga Portugal",
-   "home": "Rio Ave",
-   "away": "Benfica",
-   "fecha": "2026-12-21",
-   "hora": "13:45"
-  },
-  {
-   "liga": "Premier League",
-   "home": "Chelsea",
-   "away": "Aston Villa",
-   "fecha": "2026-12-21",
-   "hora": "15:00"
-  },
-  {
-   "liga": "LaLiga",
-   "home": "Ath Bilbao",
-   "away": "Betis",
-   "fecha": "2026-12-21",
-   "hora": "15:00"
-  },
-  {
-   "liga": "Liga Portugal",
-   "home": "Famalicao",
-   "away": "Porto",
-   "fecha": "2026-12-21",
-   "hora": "15:45"
-  },
-  {
    "liga": "Liga Portugal",
    "home": "Sp Braga",
    "away": "Academico Viseu",
    "fecha": "2026-12-22",
    "hora": "13:45"
+  },
+  {
+   "liga": "Liga Portugal",
+   "home": "Sp Lisbon",
+   "away": "Estoril",
+   "fecha": "2026-12-22",
+   "hora": "15:45"
+  },
+  {
+   "liga": "Super League Grecia",
+   "home": "Olympiakos",
+   "away": "AEK",
+   "fecha": "2026-12-23",
+   "hora": "13:00"
   },
   {
    "liga": "Premier League",
