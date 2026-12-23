@@ -2,20 +2,6 @@
  "nota": "Generado por el robot: próximos partidos con datos. La IA escribe sus previas en data/notas.json usando estos nombres exactos.",
  "partidos": [
   {
-   "liga": "Liga Portugal",
-   "home": "Sp Braga",
-   "away": "Academico Viseu",
-   "fecha": "2026-12-22",
-   "hora": "13:45"
-  },
-  {
-   "liga": "Liga Portugal",
-   "home": "Sp Lisbon",
-   "away": "Estoril",
-   "fecha": "2026-12-22",
-   "hora": "15:45"
-  },
-  {
    "liga": "Super League Grecia",
    "home": "Olympiakos",
    "away": "AEK",
