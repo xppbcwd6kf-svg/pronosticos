@@ -623,6 +623,111 @@
    "away": "Sheffield United",
    "fecha": "2027-01-01",
    "hora": "12:30"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Leeds",
+   "away": "Everton",
+   "fecha": "2027-01-01",
+   "hora": "15:00"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Cagliari",
+   "away": "Genoa",
+   "fecha": "2027-01-02",
+   "hora": "06:30"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Brighton",
+   "away": "Man United",
+   "fecha": "2027-01-02",
+   "hora": "07:30"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Torino",
+   "away": "Venezia",
+   "fecha": "2027-01-02",
+   "hora": "09:00"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Fiorentina",
+   "away": "Lazio",
+   "fecha": "2027-01-02",
+   "hora": "09:00"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Brentford",
+   "away": "Crystal Palace",
+   "fecha": "2027-01-02",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Arsenal",
+   "away": "Ipswich",
+   "fecha": "2027-01-02",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Sunderland",
+   "away": "Hull",
+   "fecha": "2027-01-02",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Liverpool",
+   "away": "Coventry",
+   "fecha": "2027-01-02",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Tottenham",
+   "away": "Fulham",
+   "fecha": "2027-01-02",
+   "hora": "10:00"
+  },
+  {
+   "liga": "LaLiga",
+   "home": "Levante",
+   "away": "Valencia",
+   "fecha": "2027-01-02",
+   "hora": "10:15"
+  },
+  {
+   "liga": "Ligue 1",
+   "home": "Brest",
+   "away": "Marseille",
+   "fecha": "2027-01-02",
+   "hora": "11:00"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Roma",
+   "away": "Frosinone",
+   "fecha": "2027-01-02",
+   "hora": "12:00"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Bournemouth",
+   "away": "Aston Villa",
+   "fecha": "2027-01-02",
+   "hora": "12:30"
+  },
+  {
+   "liga": "LaLiga",
+   "home": "Sociedad",
+   "away": "Osasuna",
+   "fecha": "2027-01-02",
+   "hora": "12:30"
   }
  ]
 }
