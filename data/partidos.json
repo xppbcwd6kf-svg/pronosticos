@@ -728,6 +728,90 @@
    "away": "Osasuna",
    "fecha": "2027-01-02",
    "hora": "12:30"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Monza",
+   "away": "Milan",
+   "fecha": "2027-01-02",
+   "hora": "14:45"
+  },
+  {
+   "liga": "LaLiga",
+   "home": "Espanol",
+   "away": "Barcelona",
+   "fecha": "2027-01-02",
+   "hora": "15:00"
+  },
+  {
+   "liga": "Ligue 1",
+   "home": "Troyes",
+   "away": "Rennes",
+   "fecha": "2027-01-02",
+   "hora": "15:00"
+  },
+  {
+   "liga": "Ligue 1",
+   "home": "Toulouse",
+   "away": "Angers",
+   "fecha": "2027-01-02",
+   "hora": "15:00"
+  },
+  {
+   "liga": "Ligue 1",
+   "home": "Monaco",
+   "away": "Nice",
+   "fecha": "2027-01-02",
+   "hora": "15:00"
+  },
+  {
+   "liga": "Ligue 1",
+   "home": "Lorient",
+   "away": "Auxerre",
+   "fecha": "2027-01-02",
+   "hora": "15:00"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Inter",
+   "away": "Sassuolo",
+   "fecha": "2027-01-03",
+   "hora": "06:30"
+  },
+  {
+   "liga": "LaLiga",
+   "home": "Villarreal",
+   "away": "Sevilla",
+   "fecha": "2027-01-03",
+   "hora": "08:00"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Chelsea",
+   "away": "Newcastle",
+   "fecha": "2027-01-03",
+   "hora": "09:00"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Udinese",
+   "away": "Atalanta",
+   "fecha": "2027-01-03",
+   "hora": "09:00"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Como",
+   "away": "Lecce",
+   "fecha": "2027-01-03",
+   "hora": "09:00"
+  },
+  {
+   "liga": "Ligue 1",
+   "home": "Le Mans",
+   "away": "Lyon",
+   "fecha": "2027-01-03",
+   "hora": "09:00"
   }
  ]
 }
