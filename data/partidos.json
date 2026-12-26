@@ -854,6 +854,27 @@
    "away": "Napoli",
    "fecha": "2027-01-03",
    "hora": "12:00"
+  },
+  {
+   "liga": "LaLiga",
+   "home": "Malaga",
+   "away": "Elche",
+   "fecha": "2027-01-03",
+   "hora": "12:30"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Bologna",
+   "away": "Juventus",
+   "fecha": "2027-01-03",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Ligue 1",
+   "home": "Lens",
+   "away": "Paris SG",
+   "fecha": "2027-01-03",
+   "hora": "14:45"
   }
  ]
 }
