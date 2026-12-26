@@ -128,13 +128,6 @@
    "hora": "10:00"
   },
   {
-   "liga": "Championship",
-   "home": "Southampton",
-   "away": "Swansea",
-   "fecha": "2026-12-26",
-   "hora": "10:00"
-  },
-  {
    "liga": "Pro League Bélgica",
    "home": "Kortrijk",
    "away": "Cercle Brugge",
@@ -812,6 +805,41 @@
    "away": "Lyon",
    "fecha": "2027-01-03",
    "hora": "09:00"
+  },
+  {
+   "liga": "LaLiga",
+   "home": "Real Madrid",
+   "away": "Getafe",
+   "fecha": "2027-01-03",
+   "hora": "10:15"
+  },
+  {
+   "liga": "Liga Portugal",
+   "home": "Moreirense",
+   "away": "Academico Viseu",
+   "fecha": "2027-01-03",
+   "hora": "10:30"
+  },
+  {
+   "liga": "Ligue 1",
+   "home": "Paris SG",
+   "away": "Le Havre",
+   "fecha": "2027-01-03",
+   "hora": "11:15"
+  },
+  {
+   "liga": "Ligue 1",
+   "home": "Lille",
+   "away": "Strasbourg",
+   "fecha": "2027-01-03",
+   "hora": "11:15"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Man City",
+   "away": "Tottenham",
+   "fecha": "2027-01-03",
+   "hora": "11:30"
   }
  ]
 }
