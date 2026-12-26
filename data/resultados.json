@@ -1891,6 +1891,97 @@
    "fecha": "2026-12-26",
    "hg": 1,
    "ag": 0
+  },
+  {
+   "home": "Cardiff",
+   "away": "Millwall",
+   "fecha": "2026-12-26",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "home": "Ipswich",
+   "away": "Brentford",
+   "fecha": "2026-12-26",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "home": "West Ham",
+   "away": "Norwich",
+   "fecha": "2026-12-26",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "home": "Preston",
+   "away": "Derby",
+   "fecha": "2026-12-26",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "home": "QPR",
+   "away": "Bristol City",
+   "fecha": "2026-12-26",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "home": "Tottenham",
+   "away": "Bournemouth",
+   "fecha": "2026-12-26",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "home": "Portsmouth",
+   "away": "Watford",
+   "fecha": "2026-12-26",
+   "hg": 4,
+   "ag": 4
+  },
+  {
+   "home": "Blackburn",
+   "away": "Birmingham",
+   "fecha": "2026-12-26",
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "home": "Everton",
+   "away": "Sunderland",
+   "fecha": "2026-12-26",
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "home": "Lincoln",
+   "away": "West Brom",
+   "fecha": "2026-12-26",
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "home": "Fulham",
+   "away": "Brighton",
+   "fecha": "2026-12-26",
+   "hg": 0,
+   "ag": 4
+  },
+  {
+   "home": "Charlton",
+   "away": "Southampton",
+   "fecha": "2026-12-26",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "home": "Stoke",
+   "away": "Wrexham",
+   "fecha": "2026-12-26",
+   "hg": 1,
+   "ag": 2
   }
  ]
 }

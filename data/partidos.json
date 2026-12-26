@@ -128,6 +128,13 @@
    "hora": "10:00"
   },
   {
+   "liga": "Championship",
+   "home": "Southampton",
+   "away": "Swansea",
+   "fecha": "2026-12-26",
+   "hora": "10:00"
+  },
+  {
    "liga": "Pro League Bélgica",
    "home": "Kortrijk",
    "away": "Cercle Brugge",
@@ -822,7 +829,7 @@
   },
   {
    "liga": "Ligue 1",
-   "home": "Paris SG",
+   "home": "Paris FC",
    "away": "Le Havre",
    "fecha": "2027-01-03",
    "hora": "11:15"
@@ -840,6 +847,13 @@
    "away": "Tottenham",
    "fecha": "2027-01-03",
    "hora": "11:30"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Parma",
+   "away": "Napoli",
+   "fecha": "2027-01-03",
+   "hora": "12:00"
   }
  ]
 }
