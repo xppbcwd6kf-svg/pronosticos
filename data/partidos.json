@@ -100,13 +100,6 @@
    "hora": "11:30"
   },
   {
-   "liga": "Premier League",
-   "home": "Man United",
-   "away": "Tottenham",
-   "fecha": "2026-12-27",
-   "hora": "11:30"
-  },
-  {
    "liga": "Pro League Bélgica",
    "home": "Gent",
    "away": "Antwerp",
@@ -612,7 +605,7 @@
   },
   {
    "liga": "Ligue 1",
-   "home": "Paris SG",
+   "home": "Paris FC",
    "away": "Le Havre",
    "fecha": "2027-01-03",
    "hora": "11:15"
@@ -658,6 +651,20 @@
    "away": "Paris SG",
    "fecha": "2027-01-03",
    "hora": "14:45"
+  },
+  {
+   "liga": "LaLiga",
+   "home": "Betis",
+   "away": "Alaves",
+   "fecha": "2027-01-04",
+   "hora": "15:00"
+  },
+  {
+   "liga": "Liga Portugal",
+   "home": "Estoril",
+   "away": "Maritimo",
+   "fecha": "2027-01-04",
+   "hora": "15:15"
   }
  ]
 }
