@@ -100,13 +100,6 @@
    "hora": "11:30"
   },
   {
-   "liga": "Premier League",
-   "home": "Man United",
-   "away": "Tottenham",
-   "fecha": "2026-12-27",
-   "hora": "11:30"
-  },
-  {
    "liga": "Pro League Bélgica",
    "home": "Gent",
    "away": "Antwerp",
@@ -612,7 +605,7 @@
   },
   {
    "liga": "Ligue 1",
-   "home": "Paris FC",
+   "home": "Paris SG",
    "away": "Le Havre",
    "fecha": "2027-01-03",
    "hora": "11:15"
