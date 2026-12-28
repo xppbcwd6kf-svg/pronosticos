@@ -2,132 +2,6 @@
  "nota": "Generado por el robot: próximos partidos con datos. La IA escribe sus previas en data/notas.json usando estos nombres exactos.",
  "partidos": [
   {
-   "liga": "Serie B",
-   "home": "Modena",
-   "away": "Palermo",
-   "fecha": "2026-12-27",
-   "hora": "06:30"
-  },
-  {
-   "liga": "Premiership Escocia",
-   "home": "Hearts",
-   "away": "Hibernian",
-   "fecha": "2026-12-27",
-   "hora": "07:00"
-  },
-  {
-   "liga": "Pro League Bélgica",
-   "home": "Anderlecht",
-   "away": "St Truiden",
-   "fecha": "2026-12-27",
-   "hora": "07:30"
-  },
-  {
-   "liga": "Premier League",
-   "home": "Coventry",
-   "away": "Chelsea",
-   "fecha": "2026-12-27",
-   "hora": "09:00"
-  },
-  {
-   "liga": "Serie B",
-   "home": "Arezzo",
-   "away": "Vicenza",
-   "fecha": "2026-12-27",
-   "hora": "09:00"
-  },
-  {
-   "liga": "Serie B",
-   "home": "Catanzaro",
-   "away": "Empoli",
-   "fecha": "2026-12-27",
-   "hora": "09:00"
-  },
-  {
-   "liga": "Serie B",
-   "home": "Cremonese",
-   "away": "Ascoli",
-   "fecha": "2026-12-27",
-   "hora": "09:00"
-  },
-  {
-   "liga": "Serie B",
-   "home": "Mantova",
-   "away": "Padova",
-   "fecha": "2026-12-27",
-   "hora": "09:00"
-  },
-  {
-   "liga": "Serie B",
-   "home": "Sudtirol",
-   "away": "Carrarese",
-   "fecha": "2026-12-27",
-   "hora": "09:00"
-  },
-  {
-   "liga": "Serie B",
-   "home": "Virtus Entella",
-   "away": "Benevento",
-   "fecha": "2026-12-27",
-   "hora": "09:00"
-  },
-  {
-   "liga": "Pro League Bélgica",
-   "home": "Genk",
-   "away": "Lommel SK",
-   "fecha": "2026-12-27",
-   "hora": "10:00"
-  },
-  {
-   "liga": "Liga Portugal",
-   "home": "Santa Clara",
-   "away": "Estrela",
-   "fecha": "2026-12-27",
-   "hora": "10:30"
-  },
-  {
-   "liga": "Serie B",
-   "home": "Cesena",
-   "away": "Pisa",
-   "fecha": "2026-12-27",
-   "hora": "11:15"
-  },
-  {
-   "liga": "Premier League",
-   "home": "Man United",
-   "away": "Nott'm Forest",
-   "fecha": "2026-12-27",
-   "hora": "11:30"
-  },
-  {
-   "liga": "Pro League Bélgica",
-   "home": "Gent",
-   "away": "Antwerp",
-   "fecha": "2026-12-27",
-   "hora": "12:30"
-  },
-  {
-   "liga": "Pro League Bélgica",
-   "home": "Mechelen",
-   "away": "Waregem",
-   "fecha": "2026-12-27",
-   "hora": "13:15"
-  },
-  {
-   "liga": "Serie B",
-   "home": "Sampdoria",
-   "away": "Verona",
-   "fecha": "2026-12-27",
-   "hora": "13:30"
-  },
-  {
-   "liga": "Premier League",
-   "home": "Crystal Palace",
-   "away": "Arsenal",
-   "fecha": "2026-12-27",
-   "hora": "14:00"
-  },
-  {
    "liga": "Liga Portugal",
    "home": "Maritimo",
    "away": "Sp Braga",
@@ -665,6 +539,55 @@
    "away": "Maritimo",
    "fecha": "2027-01-04",
    "hora": "15:15"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Genoa",
+   "away": "Monza",
+   "fecha": "2027-01-05",
+   "hora": "12:30"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Venezia",
+   "away": "Roma",
+   "fecha": "2027-01-05",
+   "hora": "12:30"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Arsenal",
+   "away": "Brentford",
+   "fecha": "2027-01-05",
+   "hora": "14:30"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Brighton",
+   "away": "Bournemouth",
+   "fecha": "2027-01-05",
+   "hora": "14:30"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Tottenham",
+   "away": "Hull",
+   "fecha": "2027-01-05",
+   "hora": "14:30"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Everton",
+   "away": "Aston Villa",
+   "fecha": "2027-01-05",
+   "hora": "14:30"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Milan",
+   "away": "Fiorentina",
+   "fecha": "2027-01-05",
+   "hora": "14:45"
   }
  ]
 }
