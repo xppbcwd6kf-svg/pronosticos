@@ -2,27 +2,6 @@
  "nota": "Generado por el robot: próximos partidos con datos. La IA escribe sus previas en data/notas.json usando estos nombres exactos.",
  "partidos": [
   {
-   "liga": "Liga Portugal",
-   "home": "Maritimo",
-   "away": "Sp Braga",
-   "fecha": "2026-12-28",
-   "hora": "13:00"
-  },
-  {
-   "liga": "Liga Portugal",
-   "home": "Gil Vicente",
-   "away": "Arouca",
-   "fecha": "2026-12-28",
-   "hora": "13:45"
-  },
-  {
-   "liga": "Liga Portugal",
-   "home": "Porto",
-   "away": "Nacional",
-   "fecha": "2026-12-28",
-   "hora": "15:45"
-  },
-  {
    "liga": "Championship",
    "home": "Wrexham",
    "away": "Blackburn",
@@ -52,8 +31,15 @@
   },
   {
    "liga": "Championship",
-   "home": "West Brom",
-   "away": "Preston",
+   "home": "Bristol City",
+   "away": "Stoke",
+   "fecha": "2026-12-29",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Championship",
+   "home": "Burnley",
+   "away": "Lincoln",
    "fecha": "2026-12-29",
    "hora": "14:45"
   },
@@ -61,6 +47,27 @@
    "liga": "Championship",
    "home": "Derby",
    "away": "Sheffield United",
+   "fecha": "2026-12-29",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Championship",
+   "home": "Middlesbrough",
+   "away": "Bolton",
+   "fecha": "2026-12-29",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Championship",
+   "home": "Millwall",
+   "away": "Portsmouth",
+   "fecha": "2026-12-29",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Championship",
+   "home": "Norwich",
+   "away": "Charlton",
    "fecha": "2026-12-29",
    "hora": "14:45"
   },
@@ -74,42 +81,21 @@
   {
    "liga": "Championship",
    "home": "Watford",
+   "away": "Wolves",
+   "fecha": "2026-12-29",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Championship",
+   "home": "West Brom",
+   "away": "Preston",
+   "fecha": "2026-12-29",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Championship",
+   "home": "Watford",
    "away": "Southampton",
-   "fecha": "2026-12-29",
-   "hora": "14:45"
-  },
-  {
-   "liga": "Championship",
-   "home": "Norwich",
-   "away": "Charlton",
-   "fecha": "2026-12-29",
-   "hora": "14:45"
-  },
-  {
-   "liga": "Championship",
-   "home": "Burnley",
-   "away": "Lincoln",
-   "fecha": "2026-12-29",
-   "hora": "14:45"
-  },
-  {
-   "liga": "Championship",
-   "home": "Middlesbrough",
-   "away": "Bolton",
-   "fecha": "2026-12-29",
-   "hora": "14:45"
-  },
-  {
-   "liga": "Championship",
-   "home": "Bristol City",
-   "away": "Stoke",
-   "fecha": "2026-12-29",
-   "hora": "14:45"
-  },
-  {
-   "liga": "Championship",
-   "home": "Millwall",
-   "away": "Portsmouth",
    "fecha": "2026-12-29",
    "hora": "14:45"
   },
@@ -135,11 +121,11 @@
    "hora": "15:15"
   },
   {
-   "liga": "Premier League",
-   "home": "Fulham",
-   "away": "Arsenal",
-   "fecha": "2026-12-30",
-   "hora": "14:30"
+   "liga": "Liga Portugal",
+   "home": "Benfica",
+   "away": "Sp Lisbon",
+   "fecha": "2026-12-29",
+   "hora": "15:45"
   },
   {
    "liga": "Premier League",
@@ -150,8 +136,15 @@
   },
   {
    "liga": "Premier League",
-   "home": "Newcastle",
-   "away": "Tottenham",
+   "home": "Crystal Palace",
+   "away": "Bournemouth",
+   "fecha": "2026-12-30",
+   "hora": "14:30"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Fulham",
+   "away": "Arsenal",
    "fecha": "2026-12-30",
    "hora": "14:30"
   },
@@ -164,10 +157,59 @@
   },
   {
    "liga": "Premier League",
-   "home": "Crystal Palace",
-   "away": "Bournemouth",
+   "home": "Newcastle",
+   "away": "Nott'm Forest",
    "fecha": "2026-12-30",
    "hora": "14:30"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Newcastle",
+   "away": "Tottenham",
+   "fecha": "2026-12-30",
+   "hora": "14:30"
+  },
+  {
+   "liga": "Premiership Escocia",
+   "home": "Aberdeen",
+   "away": "Motherwell",
+   "fecha": "2026-12-30",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Premiership Escocia",
+   "home": "Dundee United",
+   "away": "Celtic",
+   "fecha": "2026-12-30",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Premiership Escocia",
+   "home": "Hibernian",
+   "away": "St Mirren",
+   "fecha": "2026-12-30",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Premiership Escocia",
+   "home": "Kilmarnock",
+   "away": "Falkirk",
+   "fecha": "2026-12-30",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Premiership Escocia",
+   "home": "Rangers",
+   "away": "Dundee",
+   "fecha": "2026-12-30",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Premiership Escocia",
+   "home": "St Johnstone",
+   "away": "Hearts",
+   "fecha": "2026-12-30",
+   "hora": "14:45"
   },
   {
    "liga": "Premier League",
@@ -479,7 +521,7 @@
   },
   {
    "liga": "Ligue 1",
-   "home": "Paris SG",
+   "home": "Paris FC",
    "away": "Le Havre",
    "fecha": "2027-01-03",
    "hora": "11:15"
@@ -595,6 +637,34 @@
    "away": "Liverpool",
    "fecha": "2027-01-05",
    "hora": "15:15"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Juventus",
+   "away": "Torino",
+   "fecha": "2027-01-06",
+   "hora": "06:30"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Frosinone",
+   "away": "Bologna",
+   "fecha": "2027-01-06",
+   "hora": "09:00"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Lecce",
+   "away": "Parma",
+   "fecha": "2027-01-06",
+   "hora": "09:00"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Atalanta",
+   "away": "Como",
+   "fecha": "2027-01-06",
+   "hora": "12:00"
   }
  ]
 }
