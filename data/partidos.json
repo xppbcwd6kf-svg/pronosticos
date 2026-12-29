@@ -94,13 +94,6 @@
   },
   {
    "liga": "Championship",
-   "home": "Watford",
-   "away": "Southampton",
-   "fecha": "2026-12-29",
-   "hora": "14:45"
-  },
-  {
-   "liga": "Championship",
    "home": "Birmingham",
    "away": "Cardiff",
    "fecha": "2026-12-29",
@@ -521,7 +514,7 @@
   },
   {
    "liga": "Ligue 1",
-   "home": "Paris FC",
+   "home": "Paris SG",
    "away": "Le Havre",
    "fecha": "2027-01-03",
    "hora": "11:15"
@@ -665,6 +658,34 @@
    "away": "Como",
    "fecha": "2027-01-06",
    "hora": "12:00"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Fulham",
+   "away": "Tottenham",
+   "fecha": "2027-01-06",
+   "hora": "14:30"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Crystal Palace",
+   "away": "Chelsea",
+   "fecha": "2027-01-06",
+   "hora": "14:30"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Ipswich",
+   "away": "Coventry",
+   "fecha": "2027-01-06",
+   "hora": "14:30"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Lazio",
+   "away": "Inter",
+   "fecha": "2027-01-06",
+   "hora": "14:45"
   }
  ]
 }
