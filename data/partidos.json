@@ -37,13 +37,6 @@
    "hora": "14:30"
   },
   {
-   "liga": "Premier League",
-   "home": "Newcastle",
-   "away": "Tottenham",
-   "fecha": "2026-12-30",
-   "hora": "14:30"
-  },
-  {
    "liga": "Premiership Escocia",
    "home": "Aberdeen",
    "away": "Motherwell",
@@ -581,6 +574,20 @@
    "away": "Udinese",
    "fecha": "2027-01-07",
    "hora": "12:30"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Napoli",
+   "away": "Cagliari",
+   "fecha": "2027-01-07",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Man United",
+   "away": "Newcastle",
+   "fecha": "2027-01-07",
+   "hora": "15:00"
   }
  ]
 }
