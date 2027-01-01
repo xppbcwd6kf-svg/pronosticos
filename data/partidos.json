@@ -4,28 +4,28 @@
   {
    "liga": "Championship",
    "home": "Millwall",
+   "away": "Wolves",
+   "fecha": "2027-01-01",
+   "hora": "07:30"
+  },
+  {
+   "liga": "Championship",
+   "home": "Millwall",
    "away": "Southampton",
    "fecha": "2027-01-01",
    "hora": "07:30"
   },
   {
    "liga": "Championship",
-   "home": "Middlesbrough",
-   "away": "Preston",
+   "home": "Birmingham",
+   "away": "Portsmouth",
    "fecha": "2027-01-01",
    "hora": "10:00"
   },
   {
    "liga": "Championship",
-   "home": "Southampton",
-   "away": "Cardiff",
-   "fecha": "2027-01-01",
-   "hora": "10:00"
-  },
-  {
-   "liga": "Championship",
-   "home": "Watford",
-   "away": "QPR",
+   "home": "Bristol City",
+   "away": "West Ham",
    "fecha": "2027-01-01",
    "hora": "10:00"
   },
@@ -38,15 +38,8 @@
   },
   {
    "liga": "Championship",
-   "home": "Birmingham",
-   "away": "Portsmouth",
-   "fecha": "2027-01-01",
-   "hora": "10:00"
-  },
-  {
-   "liga": "Championship",
-   "home": "West Brom",
-   "away": "Stoke",
+   "home": "Middlesbrough",
+   "away": "Preston",
    "fecha": "2027-01-01",
    "hora": "10:00"
   },
@@ -59,6 +52,13 @@
   },
   {
    "liga": "Championship",
+   "home": "Southampton",
+   "away": "Cardiff",
+   "fecha": "2027-01-01",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Championship",
    "home": "Swansea",
    "away": "Charlton",
    "fecha": "2027-01-01",
@@ -66,15 +66,22 @@
   },
   {
    "liga": "Championship",
-   "home": "Wrexham",
-   "away": "Bolton",
+   "home": "Watford",
+   "away": "QPR",
    "fecha": "2027-01-01",
    "hora": "10:00"
   },
   {
    "liga": "Championship",
-   "home": "Bristol City",
-   "away": "West Ham",
+   "home": "West Brom",
+   "away": "Stoke",
+   "fecha": "2027-01-01",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Championship",
+   "home": "Wrexham",
+   "away": "Bolton",
    "fecha": "2027-01-01",
    "hora": "10:00"
   },
@@ -107,11 +114,18 @@
    "hora": "07:30"
   },
   {
-   "liga": "Serie A",
-   "home": "Torino",
-   "away": "Venezia",
+   "liga": "Premiership Escocia",
+   "home": "Dundee",
+   "away": "Dundee United",
    "fecha": "2027-01-02",
-   "hora": "09:00"
+   "hora": "07:30"
+  },
+  {
+   "liga": "LaLiga",
+   "home": "Vallecano",
+   "away": "Ath Madrid",
+   "fecha": "2027-01-02",
+   "hora": "08:00"
   },
   {
    "liga": "Serie A",
@@ -121,11 +135,11 @@
    "hora": "09:00"
   },
   {
-   "liga": "Premier League",
-   "home": "Brentford",
-   "away": "Crystal Palace",
+   "liga": "Serie A",
+   "home": "Torino",
+   "away": "Venezia",
    "fecha": "2027-01-02",
-   "hora": "10:00"
+   "hora": "09:00"
   },
   {
    "liga": "Premier League",
@@ -136,8 +150,8 @@
   },
   {
    "liga": "Premier League",
-   "home": "Sunderland",
-   "away": "Hull",
+   "home": "Brentford",
+   "away": "Crystal Palace",
    "fecha": "2027-01-02",
    "hora": "10:00"
   },
@@ -150,8 +164,43 @@
   },
   {
    "liga": "Premier League",
+   "home": "Nott'm Forest",
+   "away": "Fulham",
+   "fecha": "2027-01-02",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Premier League",
+   "home": "Sunderland",
+   "away": "Hull",
+   "fecha": "2027-01-02",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Premier League",
    "home": "Tottenham",
    "away": "Fulham",
+   "fecha": "2027-01-02",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Premiership Escocia",
+   "home": "Falkirk",
+   "away": "Hibernian",
+   "fecha": "2027-01-02",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Premiership Escocia",
+   "home": "Hearts",
+   "away": "Kilmarnock",
+   "fecha": "2027-01-02",
+   "hora": "10:00"
+  },
+  {
+   "liga": "Premiership Escocia",
+   "home": "Motherwell",
+   "away": "St Johnstone",
    "fecha": "2027-01-02",
    "hora": "10:00"
   },
@@ -191,6 +240,48 @@
    "hora": "12:30"
   },
   {
+   "liga": "Ligue 2",
+   "home": "Clermont",
+   "away": "Pau FC",
+   "fecha": "2027-01-02",
+   "hora": "13:00"
+  },
+  {
+   "liga": "Ligue 2",
+   "home": "Dijon",
+   "away": "Nantes",
+   "fecha": "2027-01-02",
+   "hora": "13:00"
+  },
+  {
+   "liga": "Ligue 2",
+   "home": "Dunkerque",
+   "away": "Boulogne",
+   "fecha": "2027-01-02",
+   "hora": "13:00"
+  },
+  {
+   "liga": "Ligue 2",
+   "home": "Grenoble",
+   "away": "Sochaux",
+   "fecha": "2027-01-02",
+   "hora": "13:00"
+  },
+  {
+   "liga": "Ligue 2",
+   "home": "Montpellier",
+   "away": "Guingamp",
+   "fecha": "2027-01-02",
+   "hora": "13:00"
+  },
+  {
+   "liga": "Ligue 2",
+   "home": "Rodez",
+   "away": "Red Star",
+   "fecha": "2027-01-02",
+   "hora": "13:00"
+  },
+  {
    "liga": "Serie A",
    "home": "Monza",
    "away": "Milan",
@@ -206,15 +297,8 @@
   },
   {
    "liga": "Ligue 1",
-   "home": "Troyes",
-   "away": "Rennes",
-   "fecha": "2027-01-02",
-   "hora": "15:00"
-  },
-  {
-   "liga": "Ligue 1",
-   "home": "Toulouse",
-   "away": "Angers",
+   "home": "Lorient",
+   "away": "Auxerre",
    "fecha": "2027-01-02",
    "hora": "15:00"
   },
@@ -227,10 +311,24 @@
   },
   {
    "liga": "Ligue 1",
-   "home": "Lorient",
-   "away": "Auxerre",
+   "home": "Toulouse",
+   "away": "Angers",
    "fecha": "2027-01-02",
    "hora": "15:00"
+  },
+  {
+   "liga": "Ligue 1",
+   "home": "Troyes",
+   "away": "Rennes",
+   "fecha": "2027-01-02",
+   "hora": "15:00"
+  },
+  {
+   "liga": "Liga Portugal",
+   "home": "Sp Lisbon",
+   "away": "Santa Clara",
+   "fecha": "2027-01-02",
+   "hora": "15:30"
   },
   {
    "liga": "Serie A",
@@ -238,6 +336,13 @@
    "away": "Sassuolo",
    "fecha": "2027-01-03",
    "hora": "06:30"
+  },
+  {
+   "liga": "Premiership Escocia",
+   "home": "Rangers",
+   "away": "Celtic",
+   "fecha": "2027-01-03",
+   "hora": "07:00"
   },
   {
    "liga": "LaLiga",
@@ -255,15 +360,15 @@
   },
   {
    "liga": "Serie A",
-   "home": "Udinese",
-   "away": "Atalanta",
+   "home": "Como",
+   "away": "Lecce",
    "fecha": "2027-01-03",
    "hora": "09:00"
   },
   {
    "liga": "Serie A",
-   "home": "Como",
-   "away": "Lecce",
+   "home": "Udinese",
+   "away": "Atalanta",
    "fecha": "2027-01-03",
    "hora": "09:00"
   },
@@ -273,6 +378,13 @@
    "away": "Lyon",
    "fecha": "2027-01-03",
    "hora": "09:00"
+  },
+  {
+   "liga": "Premiership Escocia",
+   "home": "St Mirren",
+   "away": "Aberdeen",
+   "fecha": "2027-01-03",
+   "hora": "09:30"
   },
   {
    "liga": "LaLiga",
@@ -290,15 +402,22 @@
   },
   {
    "liga": "Ligue 1",
-   "home": "Paris SG",
+   "home": "Lille",
+   "away": "Strasbourg",
+   "fecha": "2027-01-03",
+   "hora": "11:15"
+  },
+  {
+   "liga": "Ligue 1",
+   "home": "Paris FC",
    "away": "Le Havre",
    "fecha": "2027-01-03",
    "hora": "11:15"
   },
   {
    "liga": "Ligue 1",
-   "home": "Lille",
-   "away": "Strasbourg",
+   "home": "Paris SG",
+   "away": "Le Havre",
    "fecha": "2027-01-03",
    "hora": "11:15"
   },
@@ -324,6 +443,13 @@
    "hora": "12:30"
   },
   {
+   "liga": "LaLiga",
+   "home": "Santander",
+   "away": "Ath Bilbao",
+   "fecha": "2027-01-03",
+   "hora": "12:30"
+  },
+  {
    "liga": "Serie A",
    "home": "Bologna",
    "away": "Juventus",
@@ -335,6 +461,41 @@
    "home": "Lens",
    "away": "Paris SG",
    "fecha": "2027-01-03",
+   "hora": "14:45"
+  },
+  {
+   "liga": "LaLiga",
+   "home": "Celta",
+   "away": "La Coruna",
+   "fecha": "2027-01-03",
+   "hora": "15:00"
+  },
+  {
+   "liga": "Liga Portugal",
+   "home": "Guimaraes",
+   "away": "Rio Ave",
+   "fecha": "2027-01-03",
+   "hora": "15:30"
+  },
+  {
+   "liga": "Ligue 2",
+   "home": "Annecy",
+   "away": "St Etienne",
+   "fecha": "2027-01-04",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Ligue 2",
+   "home": "Metz",
+   "away": "Nancy",
+   "fecha": "2027-01-04",
+   "hora": "14:45"
+  },
+  {
+   "liga": "Ligue 2",
+   "home": "Reims",
+   "away": "Laval",
+   "fecha": "2027-01-04",
    "hora": "14:45"
   },
   {
@@ -490,6 +651,97 @@
    "away": "Newcastle",
    "fecha": "2027-01-07",
    "hora": "15:00"
+  },
+  {
+   "liga": "Eredivisie",
+   "home": "Twente",
+   "away": "For Sittard",
+   "fecha": "2027-01-08",
+   "hora": "14:00"
+  },
+  {
+   "liga": "Bundesliga",
+   "home": "Dortmund",
+   "away": "Mainz",
+   "fecha": "2027-01-08",
+   "hora": "14:30"
+  },
+  {
+   "liga": "LaLiga",
+   "home": "Elche",
+   "away": "Getafe",
+   "fecha": "2027-01-08",
+   "hora": "15:00"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Monza",
+   "away": "Frosinone",
+   "fecha": "2027-01-09",
+   "hora": "09:00"
+  },
+  {
+   "liga": "Bundesliga",
+   "home": "Stuttgart",
+   "away": "Augsburg",
+   "fecha": "2027-01-09",
+   "hora": "09:30"
+  },
+  {
+   "liga": "Bundesliga",
+   "home": "FC Koln",
+   "away": "Freiburg",
+   "fecha": "2027-01-09",
+   "hora": "09:30"
+  },
+  {
+   "liga": "Bundesliga",
+   "home": "Ein Frankfurt",
+   "away": "Schalke 04",
+   "fecha": "2027-01-09",
+   "hora": "09:30"
+  },
+  {
+   "liga": "Bundesliga",
+   "home": "Hoffenheim",
+   "away": "Elversberg",
+   "fecha": "2027-01-09",
+   "hora": "09:30"
+  },
+  {
+   "liga": "Bundesliga",
+   "home": "Paderborn",
+   "away": "RB Leipzig",
+   "fecha": "2027-01-09",
+   "hora": "09:30"
+  },
+  {
+   "liga": "Eredivisie",
+   "home": "Sparta Rotterdam",
+   "away": "Excelsior",
+   "fecha": "2027-01-09",
+   "hora": "10:30"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Roma",
+   "away": "Milan",
+   "fecha": "2027-01-09",
+   "hora": "12:00"
+  },
+  {
+   "liga": "Bundesliga",
+   "home": "M'gladbach",
+   "away": "Bayern Munich",
+   "fecha": "2027-01-09",
+   "hora": "12:30"
+  },
+  {
+   "liga": "Eredivisie",
+   "home": "Zwolle",
+   "away": "Utrecht",
+   "fecha": "2027-01-09",
+   "hora": "12:45"
   }
  ]
 }
