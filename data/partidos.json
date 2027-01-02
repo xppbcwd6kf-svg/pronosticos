@@ -408,13 +408,6 @@
    "hora": "11:15"
   },
   {
-   "liga": "Ligue 1",
-   "home": "Paris SG",
-   "away": "Le Havre",
-   "fecha": "2027-01-03",
-   "hora": "11:15"
-  },
-  {
    "liga": "Premier League",
    "home": "Man City",
    "away": "Tottenham",
@@ -735,6 +728,34 @@
    "away": "Utrecht",
    "fecha": "2027-01-09",
    "hora": "12:45"
+  },
+  {
+   "liga": "Eredivisie",
+   "home": "Willem II",
+   "away": "Ajax",
+   "fecha": "2027-01-09",
+   "hora": "14:00"
+  },
+  {
+   "liga": "Serie A",
+   "home": "Bologna",
+   "away": "Genoa",
+   "fecha": "2027-01-09",
+   "hora": "14:45"
+  },
+  {
+   "liga": "LaLiga",
+   "home": "Real Madrid",
+   "away": "Levante",
+   "fecha": "2027-01-09",
+   "hora": "15:00"
+  },
+  {
+   "liga": "Eredivisie",
+   "home": "AZ Alkmaar",
+   "away": "Heerenveen",
+   "fecha": "2027-01-09",
+   "hora": "15:00"
   }
  ]
 }

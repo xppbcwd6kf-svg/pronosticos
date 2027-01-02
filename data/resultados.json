@@ -1,6 +1,6 @@
 {
  "nota": "Resultados de partidos ya jugados que la IA busca la mañana siguiente, para calificar los aciertos sin esperar a la fuente de datos. Nombres exactos de data/partidos.json.",
- "actualizado": "2026-12-30",
+ "actualizado": "2027-01-01",
  "resultados": [
   {
    "home": "Chiba",
@@ -2220,6 +2220,90 @@
    "fecha": "2026-12-30",
    "hg": 2,
    "ag": 2
+  },
+  {
+   "home": "West Brom",
+   "away": "Stoke",
+   "fecha": "2027-01-01",
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "home": "Watford",
+   "away": "QPR",
+   "fecha": "2027-01-01",
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "home": "Swansea",
+   "away": "Charlton",
+   "fecha": "2027-01-01",
+   "hg": 3,
+   "ag": 1
+  },
+  {
+   "home": "Derby",
+   "away": "Blackburn",
+   "fecha": "2027-01-01",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "home": "Middlesbrough",
+   "away": "Preston",
+   "fecha": "2027-01-01",
+   "hg": 7,
+   "ag": 1
+  },
+  {
+   "home": "Southampton",
+   "away": "Cardiff",
+   "fecha": "2027-01-01",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "home": "Bristol City",
+   "away": "West Ham",
+   "fecha": "2027-01-01",
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "home": "Norwich",
+   "away": "Lincoln",
+   "fecha": "2027-01-01",
+   "hg": 3,
+   "ag": 0
+  },
+  {
+   "home": "Wrexham",
+   "away": "Bolton",
+   "fecha": "2027-01-01",
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "home": "Birmingham",
+   "away": "Portsmouth",
+   "fecha": "2027-01-01",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "home": "Burnley",
+   "away": "Sheffield United",
+   "fecha": "2027-01-01",
+   "hg": 4,
+   "ag": 2
+  },
+  {
+   "home": "Leeds",
+   "away": "Everton",
+   "fecha": "2027-01-01",
+   "hg": 3,
+   "ag": 1
   }
  ]
 }
